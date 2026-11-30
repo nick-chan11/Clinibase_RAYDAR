@@ -6,6 +6,33 @@ import { Err, Piece } from '../motion/components.jsx';
 import { ImportButton, ImportNote } from './Import.jsx';
 import { TestEntry, TestIdentity } from './TestMode.jsx';
 import { TravelButton } from './Travel.jsx';
+import { useState } from 'react';
+
+/* 2.12: height in cm, or in feet and inches converted to cm (as RAYDAR Combined's Quick Check did: "use ft/in",
+   to one decimal place). The choice is shared with the pre-screen's height question (S.ftin). */
+const toCm = (ft, inch) => { const f = parseFloat(ft), i = parseFloat(inch); if (isNaN(f) && isNaN(i)) return ''; return String(Math.round(((isNaN(f) ? 0 : f) * 12 + (isNaN(i) ? 0 : i)) * 2.54 * 10) / 10); };
+const fromCm = (cm) => { const t = parseFloat(cm) / 2.54; if (!(t > 0)) return ['', '']; let f = Math.floor(t / 12), i = Math.round((t - f * 12) * 10) / 10; if (i >= 12) { f += 1; i = 0; } return [String(f), String(i)]; };
+function HeightBox() {
+  const [fi, setFi] = useState(() => fromCm(S.ht));
+  const setFtIn = (ft, inch) => { setFi([ft, inch]); upd(() => { S.ht = toCm(ft, inch); }); };
+  const toggle = () => { if (!S.ftin) setFi(fromCm(S.ht)); upd(() => { S.ftin = !S.ftin; }); };
+  return (
+    <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
+      {S.ftin ? (
+        <>
+          <input type="number" inputMode="numeric" aria-label="Height, feet" placeholder="ft" min="2" max="8" value={fi[0]} style={{ width: 48 }} onChange={(e) => setFtIn(e.target.value, fi[1])} />
+          <span className="mut" style={{ fontSize: 11.5 }}>ft</span>
+          <input type="number" inputMode="decimal" aria-label="Height, inches" placeholder="in" min="0" max="11.9" step="0.5" value={fi[1]} style={{ width: 52 }} onChange={(e) => setFtIn(fi[0], e.target.value)} />
+          <span className="mut" style={{ fontSize: 11.5 }}>in</span>
+          <span className="mut" style={{ fontSize: 11.5, minWidth: 54, fontVariantNumeric: 'tabular-nums' }}>{S.ht ? '= ' + S.ht + ' cm' : ''}</span>
+        </>
+      ) : (
+        <input type="number" inputMode="decimal" aria-label="Height in cm" placeholder="cm" value={S.ht} style={{ width: 60 }} onChange={(e) => upd(() => (S.ht = e.target.value))} />
+      )}
+      <button type="button" className="lnk" style={{ fontSize: 11.5, whiteSpace: 'nowrap' }} onClick={toggle}>{S.ftin ? 'use cm' : 'use ft / in'}</button>
+    </span>
+  );
+}
 
 export function Identity() {
   const e = S.err;
@@ -127,7 +154,7 @@ export function QuickCheck() {
       <Row label="Weight and height">
         <span style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
           <input type="number" inputMode="decimal" aria-label="Weight in kg" placeholder="kg" value={S.wt} style={{ width: 60 }} onChange={(e) => upd(() => (S.wt = e.target.value))} />
-          <input type="number" inputMode="decimal" aria-label="Height in cm" placeholder="cm" value={S.ht} style={{ width: 60 }} onChange={(e) => upd(() => (S.ht = e.target.value))} />
+          <HeightBox />
           <span className="mut" style={{ fontSize: 12, minWidth: 52, fontVariantNumeric: 'tabular-nums' }}>{b != null ? 'BMI ' + b : ''}</span>
         </span>
       </Row>

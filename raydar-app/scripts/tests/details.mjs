@@ -124,6 +124,19 @@ await page.locator('.row', { hasText: 'Travel to the study sites' }).locator('.t
 check(await page.inputValue('.tv-pop [data-f="tvpc"]') === '2019', 'every other Travel list shows the new postcode too');
 await page.keyboard.press('Escape');
 
+// 11. Quick check: height in feet and inches, converted to cm (as RAYDAR Combined did)
+await page.evaluate(() => { const R = window.raydar; R.act('new'); const S = R.S; S.pid = 'p123456_0000'; S.dob = '1970-06-15'; S.match = true; R.act('confirm'); S.wt = '75'; R.commit(); });
+await page.waitForTimeout(200);
+await page.click('button:has-text("use ft / in")'); await page.waitForTimeout(100);
+await page.fill('[aria-label="Height, feet"]', '5'); await page.fill('[aria-label="Height, inches"]', '8'); await page.waitForTimeout(100);
+const h = await page.evaluate(() => ({ ht: window.raydar.S.ht, bmi: window.raydar.bmi() }));
+check(h.ht === '172.7' && h.bmi === 25.1, '5 ft 8 in → 172.7 cm, BMI 25.1 at 75 kg', h);
+check(/= 172\.7 cm/.test(await page.locator('.row', { hasText: 'Weight and height' }).innerText()), 'the converted cm shows beside feet and inches');
+await page.click('button:has-text("use cm")'); await page.waitForTimeout(100);
+check(await page.inputValue('[aria-label="Height in cm"]') === '172.7', 'back in cm, the box shows 172.7');
+await page.click('button:has-text("use ft / in")'); await page.waitForTimeout(100);
+check(await page.inputValue('[aria-label="Height, feet"]') === '5' && await page.inputValue('[aria-label="Height, inches"]') === '8', 'and back in ft / in, 5 and 8');
+
 check(!errors.length, 'no page errors', errors);
 await browser.close();
 await srv.close();

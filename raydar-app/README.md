@@ -25,6 +25,9 @@ A component-based port of `RAYDAR_2.2.html`, built to use the full charles-ux-an
   Not now) sits between the box and the results. The med log then says how many from the list still need details,
   and "Fill in details, one by one" opens each in turn ("Save and next"; Cancel stops) (`fillNext` in
   `src/engine/store.js`).
+- **Height in feet and inches in Quick check**, as in RAYDAR Combined: "use ft / in" beside the height box; feet
+  and inches convert to cm to one decimal place (shown beside them) and the BMI follows. The choice is shared with
+  the pre-screen's height question (`HeightBox`, `src/views/Intake.jsx`).
 - **Medications search shows only what was typed.** The list's own words are searched only when RAYDAR doesn't
   recognise the name, on item names from the start of a word, never the eSource heading above an item (typing "me"
   used to bring up OLX's Minoxidil items through "Some examples include:").

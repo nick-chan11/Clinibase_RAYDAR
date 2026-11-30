@@ -17,7 +17,7 @@ for (const sex of ['f', 'm']) {
       S.sex = sex; S.wt = '75'; S.ht = '172'; if (sex === 'f') S.preg = 'n'; R.act('norest'); S.meds = 'n'; S.smoke = 'n';
       R.act('start:' + code);
       const s = R.S.study;
-      if (s.cohorts) { const c = s.cohorts.find((c) => R.cStat(c) === 'open'); if (c) R.act('avail:' + s.c + ':' + c.id); R.act('dok'); }
+      if (s.cohorts) { const c = s.cohorts.find((c) => R.cStat(c) === 'open') || s.cohorts[0]; if (c) R.act('avail:' + s.c + ':' + c.id); R.act('dok'); } // no open cohort (its dates have passed): the first, so the questions are still tested
       R.act('read'); R.act('startq'); R.commit();
     }, [code, sex]);
     await page.waitForTimeout(120);
