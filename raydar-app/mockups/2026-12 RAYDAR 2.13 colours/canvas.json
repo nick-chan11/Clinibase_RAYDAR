@@ -1,0 +1,18 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-12-01T11:10:00Z"},
+  "title": "RAYDAR 2.13 colour mockups",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 1080, "title": "Light: a question", "expand": "fill"},
+    "Dark.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1080, "title": "Dark: a question", "expand": "fill"},
+    "Identity.dc.html": {"x": 0, "y": 1200, "w": 1440, "h": 900, "title": "Light: identity check (email full width)", "expand": "fill"},
+    "IdentityDark.dc.html": {"x": 1520, "y": 1200, "w": 1440, "h": 900, "title": "Dark: identity check", "expand": "fill"}
+  },
+  "order": ["Main.dc.html", "Dark.dc.html", "Identity.dc.html", "IdentityDark.dc.html"],
+  "notes": {
+    "head": {"x": 0, "y": -300, "text": "RAYDAR 2.13 · Clinibase colours, light and dark", "kind": "title1", "maxW": 2960}
+  },
+  "designSystems": []
+}
