@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "charles-design-tips": {
+      "source": "LemonFace0309/charles-skills",
+      "commit": "a9c346011af525ebee56a6dc0e5e7d736577f7f2",
+      "sourceType": "github",
+      "skillPath": "skills/drops/charles-design-tips/SKILL.md",
+      "computedHash": "0ebeceb028a7e4a45efebe7aa2b95350bbbe64e6bbdebac399637d232da94b1d"
+    }
+  }
+}
