@@ -42,7 +42,7 @@ export function Header() {
     <div className="bar">
       <span className="cblogo"><ClinibaseLogo /></span>
       <span className="brand" title={RAYDAR_VERSION}>
-        RAYDAR <span style={{ color: 'var(--text-accent)' }}>2.12</span>
+        RAYDAR <span className="ver">2.13</span>
       </span>
       {S.tm ? (
         <span className="pill tmpill" style={{ cursor: 'default' }}>
@@ -66,7 +66,8 @@ export function Header() {
       ) : null}
       <span className="slim-hide"><SitePicker /></span>
       <span className="only-slim mut" style={{ fontSize: 13, whiteSpace: 'nowrap' }}>{slimLine()}</span>
-      <span style={{ flex: 1 }} />
+      {/* 2.13: the actions stay together; when the line is full they move to a second line, at the right */}
+      <span className="hact">
       <button className={'slim-hide pill ' + (S.discard ? 'bad' : 'ib')} {...A('discard')} title="Clear this call and start again" style={S.discard ? null : { color: 'var(--text-danger)' }}>
         <Ic n="ti-trash" /> {S.discard ? 'Click again to discard' : 'Discard'}
       </button>
@@ -81,6 +82,7 @@ export function Header() {
         <HBtn a="theme" ic={'ti-' + (S.dark ? 'sun' : 'moon')} tip={S.dark ? 'Switch to light mode' : 'Switch to dark mode'} />
       </span>
       <button className="pill pri" {...A('go:finish')}>Finish call</button>
+      </span>
     </div>
   );
 }
@@ -113,7 +115,7 @@ const STEPS = [['id', 'Identity'], ['qc', 'Quick check'], ['ps', 'Pre-screen'], 
 /** Steps: the underline slides to the current step, finished steps swap their number for a check. */
 export function Steps() {
   const ix = STEPS.findIndex((x) => x[0] === S.stage), n = nextStep();
-  // 2.4: once this stage is done, the next step's number pulses twice to point the way
+  // 2.4: once this stage is done, the next step's number lights up once to point the way (2.13: one short ring)
   const ready = n ? STEPS.findIndex((x) => x[1] === n.to) : -1;
   return (
     <div className="stepsrow" style={{ display: 'flex', gap: 4, marginTop: 8 }}>
@@ -124,8 +126,8 @@ export function Steps() {
           {...A('go:' + x[0])}
           aria-current={i === ix ? 'step' : undefined}
           style={{
-            flex: 1, border: 0, borderBottom: '2px solid ' + (i < ix ? 'var(--border-success)' : 'var(--border)'), borderRadius: 0, position: 'relative',
-            color: i === ix ? 'var(--text-primary)' : 'var(--text-secondary)', fontWeight: i === ix ? 500 : 400,
+            flex: 1, border: 0, borderBottom: '3px solid ' + (i < ix ? 'var(--border-success)' : 'var(--border)'), borderRadius: 0, position: 'relative',
+            color: i === ix ? 'var(--text-primary)' : 'var(--text-secondary)', fontWeight: i === ix ? 600 : 400,
           }}
         >
           <span className={'sn ' + (i < ix ? 'done' : i === ix ? 'cur' : '') + (i === ready ? ' ready' : '')}>
@@ -137,7 +139,7 @@ export function Steps() {
             <motion.span
               layoutId="step-underline"
               transition={tr(DUR.move, 'io')}
-              style={{ position: 'absolute', left: 0, right: 0, bottom: -2, height: 2, background: 'var(--border-accent)' }}
+              style={{ position: 'absolute', left: 0, right: 0, bottom: -3, height: 3, background: 'var(--border-accent)' }}
             />
           ) : null}
         </button>

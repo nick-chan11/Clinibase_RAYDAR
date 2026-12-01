@@ -116,12 +116,12 @@ export function ListField({ options, inputProps }) {
 export function MedLine({ e }) {
   if (e.t === 'hx' || e.auto) return null;
   const r = resolve(e.n);
-  if (r) return <div className="mut" style={{ fontSize: 11 }}>→ {describe(r)}</div>;
+  if (r) return <div className="mut" style={{ fontSize: 12 }}>→ {describe(r)}</div>;
   const c = close(e.n, 2);
   return (
-    <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
+    <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
       <span className="pill bdg" style={{ background: 'var(--surface-1)' }}>Not recognised</span>{' '}
-      {c.length ? <>Did you mean {c.map((x, i) => <span key={x.name}>{i ? ' or ' : ''}<button className="lnk" style={{ fontSize: 11 }} onClick={() => upd(() => { e.n = x.label; })}>{x.label}</button></span>)}? </> : null}
+      {c.length ? <>Did you mean {c.map((x, i) => <span key={x.name}>{i ? ' or ' : ''}<button className="lnk" style={{ fontSize: 12 }} onClick={() => upd(() => { e.n = x.label; })}>{x.label}</button></span>)}? </> : null}
       Check the spelling, or raise an enquiry.
     </div>
   );
@@ -183,7 +183,7 @@ function LookRow({ x, on, study, onPick, id }) {
   return (
     <div id={id} role="option" aria-selected={on} className={'lrow' + (on ? ' on' : '')} onMouseDown={(e) => { e.preventDefault(); onPick(); }}>
       <div className="lrow-h">
-        <span style={{ minWidth: 0 }}><B>{cap(x.label)}</B> <span className="mut" style={{ fontSize: 11 }}>{x.type === 'b' ? 'brand' : x.type === 'a' ? 'also called' : 'ingredient'}</span></span>
+        <span style={{ minWidth: 0 }}><B>{cap(x.label)}</B> <span className="mut" style={{ fontSize: 12 }}>{x.type === 'b' ? 'brand' : x.type === 'a' ? 'also called' : 'ingredient'}</span></span>
         {RES_PILL(m)}
       </div>
       {!on ? (sub ? <div className="mut lrow-s">{sub}</div> : null) : (
@@ -197,12 +197,12 @@ function LookRow({ x, on, study, onPick, id }) {
           {m ? (
             <div className={'lhit ' + (m.o === 'd' ? 'd' : '')}>
               {m.via === 'words' ? 'Matches the words of ' : ''}<B>{m.n}</B>{m.it && m.it.win ? <span className="mut"> · {windowWords(m.it.win)}</span> : null}
-              {m.why ? <div style={{ fontSize: 11 }}>{m.why}.</div> : null}
-              <div className="mut" style={{ fontSize: 11, fontStyle: 'italic' }}>eSource: {m.w}{m.conf ? '' : ' · RAYDAR\'s reading, not yet confirmed by TST'}</div>
+              {m.why ? <div style={{ fontSize: 12 }}>{m.why}.</div> : null}
+              <div className="mut" style={{ fontSize: 12, fontStyle: 'italic' }}>eSource: {m.w}{m.conf ? '' : ' · RAYDAR\'s reading, not yet confirmed by TST'}</div>
             </div>
           ) : <div className="lhit none">Not on {study.c}'s list. Not listed doesn't mean allowed: check the questions and raise an enquiry if unsure.</div>}
           <div>
-            {logged ? <span className="mut" style={{ fontSize: 11 }}><Ic n="ti-check" /> In the med log</span> : (
+            {logged ? <span className="mut" style={{ fontSize: 12 }}><Ic n="ti-check" /> In the med log</span> : (
               <button className="lnk" style={{ fontSize: 12 }} onMouseDown={(e) => e.stopPropagation()} onClick={() => upd(() => { S.log.push(Object.assign(EF(), { t: 'med', n: cap(x.label), src: 'Prohibited list search', f: false })); })}><Ic n="ti-plus" /> Add to med log</button>
             )}
           </div>
@@ -223,7 +223,7 @@ export function MedLookup({ q, study }) {
     return (
       <div className="mlook">
         <div style={{ fontSize: 12 }}><B>RAYDAR doesn't recognise "{t}".</B></div>
-        <div className="mut" style={{ fontSize: 11, marginTop: 3 }}>No medicine starts with it and nothing is spelt close to it. Check the spelling with the participant, or raise an enquiry. The list's own words are searched below.</div>
+        <div className="mut" style={{ fontSize: 12, marginTop: 3 }}>No medicine starts with it and nothing is spelt close to it. Check the spelling with the participant, or raise an enquiry. The list's own words are searched below.</div>
       </div>
     );
   }

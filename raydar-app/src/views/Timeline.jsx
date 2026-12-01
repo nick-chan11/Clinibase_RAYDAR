@@ -84,7 +84,7 @@ export function VisitTimeline({ s }) {
         </tbody>
       </table>
       </div>
-      {P.sched.note ? <p className="mut" style={{ fontSize: 11, margin: 0 }}>Schedule: {P.sched.note}</p> : null}
+      {P.sched.note ? <p className="mut" style={{ fontSize: 12, margin: 0 }}>Schedule: {P.sched.note}</p> : null}
     </div>
   );
 }

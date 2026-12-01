@@ -5,6 +5,8 @@
    with the eSource's own words). */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { AnimatePresence, motion } from 'motion/react';
+import { tr } from '../motion/tokens.js';
 import { S, upd } from '../engine/store.js';
 import { SETTINGS, BUILT_SETTINGS } from '../esource/studies.js';
 import { Ic } from './ui.jsx';
@@ -103,7 +105,7 @@ export function TravelButton({ s, places, label, className, title }) {
       const w = Math.min(440, window.innerWidth - 24), h = p ? p.offsetHeight : 240;
       const left = Math.max(12, Math.min(b.left, window.innerWidth - w - 12));
       const below = b.bottom + 6 + h <= window.innerHeight - 8 || b.top - 6 - h < 8;
-      setPos({ left, top: below ? b.bottom + 6 : b.top - 6 - h, width: w });
+      setPos({ left, top: below ? b.bottom + 6 : b.top - 6 - h, width: w, below, ox: Math.max(0, b.left - left + 16) });
     };
     place();
     const raf = requestAnimationFrame(place);
@@ -117,8 +119,12 @@ export function TravelButton({ s, places, label, className, title }) {
       <button type="button" className={className || 'pill tv-btn'} aria-expanded={open} title={title || 'Travel time in Google Maps'} onClick={() => setOpen((v) => !v)}>
         <Ic n="ti-route" /> {label || 'Travel'}
       </button>
-      {open && root ? createPortal(
-        <div className="tv-pop" ref={popRef} role="dialog" aria-label="Travel time" style={pos ? { left: pos.left, top: pos.top, width: pos.width } : { visibility: 'hidden' }}>
+      {root ? createPortal(
+        // 2.13: grows out of its button (200ms) and fades back (150ms), both ease-out
+        <AnimatePresence>{open ? (
+        <motion.div className="tv-pop" ref={popRef} role="dialog" aria-label="Travel time"
+          initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1, transition: tr(0.2) }} exit={{ opacity: 0, scale: 0.97, transition: tr(0.15) }}
+          style={pos ? { left: pos.left, top: pos.top, width: pos.width, transformOrigin: pos.ox + 'px ' + (pos.below ? 'top' : 'bottom') } : { visibility: 'hidden' }}>
           <PostcodeBox />
           <div className="tv-h mut">By car or public transport opens Google Maps in its own window.</div>
           {L.length ? L.map((p) => (
@@ -130,7 +136,8 @@ export function TravelButton({ s, places, label, className, title }) {
               {okPostcode(S.pc) ? <Modes p={p} /> : null}
             </div>
           )) : <div className="mut">No address for this study yet. Add the site's address in RAYDAR study settings.json.</div>}
-        </div>, root
+        </motion.div>
+        ) : null}</AnimatePresence>, root
       ) : null}
     </span>
   );

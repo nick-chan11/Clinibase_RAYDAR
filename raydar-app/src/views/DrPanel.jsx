@@ -90,14 +90,14 @@ export function DrPanel() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 8, gap: 6, flexWrap: 'wrap' }}>
         <span style={{ fontSize: 13, fontWeight: 500 }}>
           Enquiry text{' '}
-          <span style={{ fontSize: 11, fontWeight: 400, fontStyle: 'italic', color: 'var(--text-' + (ed ? 'warning' : 'secondary') + ')' }}>
+          <span style={{ fontSize: 12, fontWeight: 400, fontStyle: 'italic', color: 'var(--text-' + (ed ? 'warning' : 'secondary') + ')' }}>
             {ed ? 'edited by you, no longer updates automatically' : 'updates as you log items. Click into it to edit'}
           </span>
         </span>
         {ed ? <button className="lnk" {...A('dre:regen')} style={{ fontSize: 12 }}>Rebuild from the list</button> : null}
       </div>
       <textarea id="dreTxt" spellCheck={false} aria-label="Enquiry text" value={txt} onChange={(e) => upd(() => (S.dre.txt = e.target.value))}
-        style={{ width: '100%', minHeight: 220, marginTop: 4, fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: 1.5, padding: 10, boxSizing: 'border-box', background: 'var(--surface-1)', border: '.5px solid var(--border-strong)', borderRadius: 'var(--radius)', resize: 'vertical' }} />
+        style={{ width: '100%', minHeight: 220, marginTop: 4, fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: 1.5, padding: 10, boxSizing: 'border-box', background: 'var(--surface-1)', border: '1px solid var(--border-strong)', borderRadius: 'var(--radius)', resize: 'vertical' }} />
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 6, marginTop: 8, alignItems: 'center' }}>
         <CopyButton getText={() => (S.dre.txt != null ? S.dre.txt : drText())} />
         <button className="pill pri" {...A('dre:send')}>Send to chat ↗</button>

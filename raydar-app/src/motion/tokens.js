@@ -4,7 +4,7 @@
  * ───────────────────────────────────────────────────────────── */
 export const EASE = {
   out: [0.32, 0.72, 0, 1], // appearing, responding to input
-  in: [0.55, 0, 1, 0.45], // leaving
+  in: [0.32, 0.72, 0, 1], // leaving: 2.13 uses ease-out here too (a slow start reads as lag; never ease-in)
   io: [0.77, 0, 0.175, 1], // moving or resizing on screen
 };
 
@@ -20,7 +20,7 @@ export const DUR = {
   rowIn: 0.24,
   rowOut: 0.15,
   shake: 0.36,
-  qIn: 0.22, // next question slides in
+  qIn: 0.16, // next question rises in (2.13: shown at once when answered with a key)
   qInDelay: 0.05, // ...just after the answered one starts leaving, so the two barely overlap
   qOut: 0.1, // answered question slides out
   promptIn: 0.24, // "next step" prompt rises in
@@ -82,10 +82,12 @@ export const STAGE_EXIT = () => ({ opacity: 0, y: -8, transition: tr(DUR.stageOu
  * ───────────────────────────────────────────────────────────── */
 export const SLIDE = 16;
 export const QSLIDE = {
-  enter: (d) => ({ opacity: 0, x: SLIDE * d }),
-  center: () => ({ opacity: 1, x: 0, pointerEvents: 'auto', transition: tr(DUR.qIn, 'out', { delay: DUR.qInDelay }) }),
+  // 2.13: c = { d: 1 forward or -1 back, now: answered with a key }. A key answer shows the next question at once
+  // (keyboard actions repeat faster than any animation); a click gets a quick 6px rise.
+  enter: (c) => (c.now ? { opacity: 1, y: 0 } : { opacity: 0, y: (SLIDE / 2.67) * c.d }),
+  center: (c) => ({ opacity: 1, y: 0, pointerEvents: 'auto', transition: c.now ? { duration: 0 } : tr(DUR.qIn, 'out', { delay: DUR.qInDelay }) }),
   // the leaving copy can't be clicked
-  exit: (d) => ({ opacity: 0, x: -SLIDE * d, pointerEvents: 'none', transition: tr(DUR.qOut, 'in') }),
+  exit: (c) => ({ opacity: 0, y: c.now ? 0 : -(SLIDE / 2.67) * c.d, pointerEvents: 'none', transition: c.now ? { duration: 0 } : tr(DUR.qOut, 'in') }),
 };
 
 /* Rows that arrive on their own (list grows, item added): 40ms apart, first 6 only */

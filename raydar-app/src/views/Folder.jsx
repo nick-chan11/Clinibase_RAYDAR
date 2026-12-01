@@ -33,7 +33,7 @@ export function FolderTool() {
       <input ref={pick} type="file" webkitdirectory="" directory="" multiple hidden onChange={(e) => { const f = e.target.files; e.target.value = ''; run(usePicked(f)); }} />
       {FOLDER.busy ? <p className="mut" style={{ fontSize: 12 }}>Reading the folder…</p> : null}
       {msg || FOLDER.msg ? <p role="status" style={{ fontSize: 12, margin: '8px 0 0' }}>{msg || FOLDER.msg}</p> : null}
-      {!canOpenFolders() && st !== 'file' ? <p className="mut" style={{ fontSize: 11, margin: '8px 0 0' }}>This browser can read a folder but not remember it, so choose it each time. Chrome remembers it.</p> : null}
+      {!canOpenFolders() && st !== 'file' ? <p className="mut" style={{ fontSize: 12, margin: '8px 0 0' }}>This browser can read a folder but not remember it, so choose it each time. Chrome remembers it.</p> : null}
     </div>
   );
 }

@@ -68,12 +68,12 @@ export function Seg({ k, opts, cur }) {
 }
 
 export function Badge({ p }) {
-  if (!p) return <span className="mut" style={{ fontSize: 11 }}>Not on the list</span>;
+  if (!p) return <span className="mut" style={{ fontSize: 12 }}>Not on the list</span>;
   const c = p.o === 'x' ? 'bad' : p.o === 'd' ? 'warn' : 'ok', l = p.pm ? 'Possible match, check' : p.o === 'x' ? 'Excluded' : p.o === 'd' ? 'Doctor check' : 'OK';
   return (
     <>
-      <span className={'pill bdg ' + c}>{l}</span> <span className="mut" style={{ fontSize: 11 }}>{p.n} · {p.w}</span>
-      {p.why ? <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>{p.why}.</div> : null}
+      <span className={'pill bdg ' + c}>{l}</span> <span className="mut" style={{ fontSize: 12 }}>{p.n} · {p.w}</span>
+      {p.why ? <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{p.why}.</div> : null}
     </>
   );
 }
@@ -82,7 +82,7 @@ export function FuHint({ q }) {
   const labs = q.a && q.a.length ? followUpLabels(q) : [];
   if (!labs.length) return null;
   return (
-    <p style={{ fontSize: 11, margin: '6px 0 0', color: 'var(--text-accent)' }}>
+    <p style={{ fontSize: 12, margin: '6px 0 0', color: 'var(--text-accent)' }}>
       <Ic n="ti-corner-down-right" /> Answering{' '}
       {labs.map((l, i) => <span key={l}>{i ? ' or ' : ''}<B>{l}</B></span>)} opens a follow-up question
     </p>
@@ -122,7 +122,7 @@ export function PanelHead({ id, title, sub, right }) {
     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
       <ColToggle id={id} shut={c} name={typeof title === 'string' ? title : ''} />
       <button className="lnk coltitle" {...A('col:' + id)} tabIndex={-1} style={{ textDecoration: 'none', color: 'var(--text-primary)', fontSize: 13, fontWeight: 500, textAlign: 'left' }}>{title}</button>
-      {sub ? <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>{sub}</span> : null}
+      {sub ? <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{sub}</span> : null}
       <span style={{ flex: 1 }} />
       {right}
     </div>
@@ -137,7 +137,7 @@ export function Panel({ id, title, sub, right, children, rs, style }) {
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         <ColToggle id={id} shut={c} name={typeof title === 'string' ? title : ''} />
         <button className="lnk coltitle" {...A('col:' + id)} tabIndex={-1} style={{ textDecoration: 'none', color: 'var(--text-primary)', fontSize: 15, fontWeight: 500, textAlign: 'left' }}>{title}</button>
-        {sub ? <span style={{ fontSize: 11, color: 'var(--text-secondary)', marginLeft: 4 }}>{sub}</span> : null}
+        {sub ? <span style={{ fontSize: 12, color: 'var(--text-secondary)', marginLeft: 4 }}>{sub}</span> : null}
         <span style={{ flex: 1 }} />
         {right}
       </div>

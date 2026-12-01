@@ -21,15 +21,15 @@ function HeightBox() {
       {S.ftin ? (
         <>
           <input type="number" inputMode="numeric" aria-label="Height, feet" placeholder="ft" min="2" max="8" value={fi[0]} style={{ width: 48 }} onChange={(e) => setFtIn(e.target.value, fi[1])} />
-          <span className="mut" style={{ fontSize: 11.5 }}>ft</span>
+          <span className="mut" style={{ fontSize: 12 }}>ft</span>
           <input type="number" inputMode="decimal" aria-label="Height, inches" placeholder="in" min="0" max="11.9" step="0.5" value={fi[1]} style={{ width: 52 }} onChange={(e) => setFtIn(fi[0], e.target.value)} />
-          <span className="mut" style={{ fontSize: 11.5 }}>in</span>
-          <span className="mut" style={{ fontSize: 11.5, minWidth: 54, fontVariantNumeric: 'tabular-nums' }}>{S.ht ? '= ' + S.ht + ' cm' : ''}</span>
+          <span className="mut" style={{ fontSize: 12 }}>in</span>
+          <span className="mut" style={{ fontSize: 12, minWidth: 54, fontVariantNumeric: 'tabular-nums' }}>{S.ht ? '= ' + S.ht + ' cm' : ''}</span>
         </>
       ) : (
         <input type="number" inputMode="decimal" aria-label="Height in cm" placeholder="cm" value={S.ht} style={{ width: 60 }} onChange={(e) => upd(() => (S.ht = e.target.value))} />
       )}
-      <button type="button" className="lnk" style={{ fontSize: 11.5, whiteSpace: 'nowrap' }} onClick={toggle}>{S.ftin ? 'use cm' : 'use ft / in'}</button>
+      <button type="button" className="lnk" style={{ fontSize: 12, whiteSpace: 'nowrap' }} onClick={toggle}>{S.ftin ? 'use cm' : 'use ft / in'}</button>
     </span>
   );
 }
@@ -90,7 +90,7 @@ export function Identity() {
           </span>
         </div>
       </Piece>
-      <Piece as="p" className="mut" style={{ fontSize: 11.5, margin: '8px 0 0', display: 'flex', gap: 6 }}>
+      <Piece as="p" className="mut" style={{ fontSize: 12, margin: '8px 0 0', display: 'flex', gap: 6 }}>
         <Ic n="ti-lock" /><span>Name, phone and email stay on this screen to check against the CTMS profile. They are never saved to the PDF, the callback file or the Dr enquiry, and clear when the call ends. Only the postcode is sent to Google Maps, when you check travel.</span>
       </Piece>
       <Piece>
@@ -98,7 +98,7 @@ export function Identity() {
           <input type="checkbox" data-f="match" checked={S.match} onChange={(ev) => upd(() => { S.match = ev.target.checked; delete S.err.match; })} />{' '}
           Name, phone and email match the profile
         </label>
-        {detailsLeft().length ? <span className="mut" style={{ fontSize: 12, marginLeft: 10 }}>Still needed: {detailsLeft().join(', ')}. You can carry on, but fill these in before booking.</span> : null}
+        {detailsLeft().length ? <span style={{ display: 'block', fontSize: 12.5, color: 'var(--text-warning)', paddingLeft: 26, marginTop: 2 }}>Still needed: {detailsLeft().join(', ')}. You can carry on, but fill these in before booking.</span> : null}
         <Err msg={e.match} />
         <Err msg={e.id} />
       </Piece>
@@ -159,7 +159,7 @@ export function QuickCheck() {
         </span>
       </Row>
       {/* 2.11: travel, optional; never rules a study in or out */}
-      <Row label={<>Travel to the study sites <span className="mut" style={{ fontWeight: 400, fontSize: 12 }}>· optional{/^\d{4}$/.test(S.pc) ? ' · from ' + S.pc : ''}</span><div className="mut" style={{ fontWeight: 400, fontSize: 11.5 }}>Opens travel times in Google Maps. Doesn't rule any study in or out.</div></>}>
+      <Row label={<>Travel to the study sites <span className="mut" style={{ fontWeight: 400, fontSize: 12 }}>· optional{/^\d{4}$/.test(S.pc) ? ' · from ' + S.pc : ''}</span><div className="mut" style={{ fontWeight: 400, fontSize: 12 }}>Opens travel times in Google Maps. Doesn't rule any study in or out.</div></>}>
         <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <TravelButton s={S.study} label="Check travel" />
           <Seg k="tvOk" opts={[['ok', 'OK'], ['far', 'Too far', 'warn']]} cur={S.tvOk} />

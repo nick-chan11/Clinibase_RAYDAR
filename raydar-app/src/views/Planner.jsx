@@ -41,28 +41,28 @@ function Timeline({ shown, z, B, X }) {
     const D = DD(d);
     if (D.getDate() === 1) {
       grid.push(<div key={'g' + d} style={{ position: 'absolute', top: 0, bottom: 0, left: X(d), borderLeft: '1px solid var(--border-strong)' }} />);
-      ticks.push(<span key={'m' + d} style={{ position: 'absolute', left: X(d) + 3, top: 0, fontSize: 11, fontWeight: 500, whiteSpace: 'nowrap' }}>{D.toLocaleDateString('en-AU', { month: 'short', year: 'numeric' })}</span>);
+      ticks.push(<span key={'m' + d} style={{ position: 'absolute', left: X(d) + 3, top: 0, fontSize: 12, fontWeight: 500, whiteSpace: 'nowrap' }}>{D.toLocaleDateString('en-AU', { month: 'short', year: 'numeric' })}</span>);
     }
     if (z > 8 && D.getDay() === 1)
-      ticks.push(<span key={'w' + d} style={{ position: 'absolute', left: X(d), top: 15, fontSize: 11, whiteSpace: 'nowrap', color: 'var(--text-secondary)', borderLeft: '1px solid var(--border)', paddingLeft: 2 }}>{D.getDate()}</span>);
+      ticks.push(<span key={'w' + d} style={{ position: 'absolute', left: X(d), top: 15, fontSize: 12, whiteSpace: 'nowrap', color: 'var(--text-secondary)', borderLeft: '1px solid var(--border)', paddingLeft: 2 }}>{D.getDate()}</span>);
   }
-  const labels = [<div key="hd" style={{ height: 32, fontSize: 11, color: 'var(--text-secondary)', display: 'flex', alignItems: 'flex-end', paddingBottom: 3 }}>Cohort</div>];
+  const labels = [<div key="hd" style={{ height: 32, fontSize: 12, color: 'var(--text-secondary)', display: 'flex', alignItems: 'flex-end', paddingBottom: 3 }}>Cohort</div>];
   const tracks = [];
   rows.forEach((r, ri) => {
     const h = RH(r);
     if (r.h) {
       const e = ev(r.s);
       labels.push(
-        <div key={'h' + ri} style={{ height: h, display: 'flex', alignItems: 'center', gap: 4, borderTop: '.5px solid var(--border-strong)', overflow: 'hidden', whiteSpace: 'nowrap' }}>
+        <div key={'h' + ri} style={{ height: h, display: 'flex', alignItems: 'center', gap: 4, borderTop: '1px solid var(--border-strong)', overflow: 'hidden', whiteSpace: 'nowrap' }}>
           <span className="dot" style={{ background: COL[e[0]], margin: 0 }} /><span className="mono" style={{ fontWeight: 500 }}>{r.s.c}</span>
-          {r.s.sample ? <span className="mut" style={{ fontSize: 11 }}>sample</span> : null}
+          {r.s.sample ? <span className="mut" style={{ fontSize: 12 }}>sample</span> : null}
         </div>
       );
-      tracks.push(<div key={'h' + ri} style={{ height: h, borderTop: '.5px solid var(--border-strong)' }} />);
+      tracks.push(<div key={'h' + ri} style={{ height: h, borderTop: '1px solid var(--border-strong)' }} />);
       return;
     }
     if (r.e) {
-      labels.push(<div key={'e' + ri} style={{ height: h, fontSize: 11 }} className="mut">No open cohorts</div>);
+      labels.push(<div key={'e' + ri} style={{ height: h, fontSize: 12 }} className="mut">No open cohorts</div>);
       tracks.push(<div key={'e' + ri} style={{ height: h }} />);
       return;
     }
@@ -72,7 +72,7 @@ function Timeline({ shown, z, B, X }) {
       <div key={s.c + c.id} role="button" tabIndex={0} {...A('psel:' + s.c + ':' + c.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act('psel:' + s.c + ':' + c.id); } }}
         style={{ height: h, cursor: 'pointer', overflow: 'hidden', lineHeight: 1.3, paddingTop: 3, background: sel ? 'var(--bg-accent)' : undefined }}>
         <div style={{ fontSize: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{on ? <><Ic n="ti-user-check" style={{ color: 'var(--text-accent)' }} /> </> : null}{c.n}</div>
-        <div style={{ fontSize: 11, whiteSpace: 'nowrap' }}><span style={{ color: kColor(k), fontWeight: 500 }}>{K[0]}</span> <span className="mut">· {ty.nights ? ty.nights + ' nights' : 'day visit'}</span></div>
+        <div style={{ fontSize: 12, whiteSpace: 'nowrap' }}><span style={{ color: kColor(k), fontWeight: 500 }}>{K[0]}</span> <span className="mut">· {ty.nights ? ty.nights + ' nights' : 'day visit'}</span></div>
       </div>
     );
     tracks.push(
@@ -92,8 +92,8 @@ function Timeline({ shown, z, B, X }) {
     );
   });
   return (
-    <div style={{ display: 'flex', marginTop: 10, border: '.5px solid var(--border)', borderRadius: 'var(--radius)' }}>
-      <div style={{ width: 150, flexShrink: 0, padding: '0 6px', borderRight: '.5px solid var(--border-strong)' }}>{labels}</div>
+    <div style={{ display: 'flex', marginTop: 10, border: '1px solid var(--border)', borderRadius: 'var(--radius)' }}>
+      <div style={{ width: 150, flexShrink: 0, padding: '0 6px', borderRight: '1px solid var(--border-strong)' }}>{labels}</div>
       <div id="tlScroll" ref={sc} style={{ flex: 1, overflowX: 'auto', overflowY: 'hidden' }} onScroll={(e) => (S.sx = e.currentTarget.scrollLeft)}>
         <div id="tlIn" style={{ width: W, position: 'relative' }}>
           <div style={{ height: 32, position: 'relative' }}>{ticks}</div>
@@ -132,7 +132,7 @@ function Detail() {
       </div>
       {vrow('stay', c.in === c.out ? 'Day 1 visit' : 'In clinic', c.in, c.out, st === 'open' ? (stayHit(c) ? 'clash' : 'ok') : null)}
       {c.v.map((v) => vrow(v.d + v.l, v.l, vS(v), vE(v), st === 'open' ? vStat(v) : null))}
-      {ty.note ? <div className="mut" style={{ fontSize: 11 }}>{ty.note}</div> : null}
+      {ty.note ? <div className="mut" style={{ fontSize: 12 }}>{ty.note}</div> : null}
     </div>
   );
 }
@@ -213,7 +213,7 @@ export function Planner() {
                         <span className="cs">{x.s.c.split('-')[0]}</span>{cn(x.c.n)}{on ? <Ic n="ti-user-check" /> : null}
                       </button>
                     );
-                  }) : <span className="mut" style={{ fontSize: 11, fontStyle: 'italic' }}>None</span>}
+                  }) : <span className="mut" style={{ fontSize: 12, fontStyle: 'italic' }}>None</span>}
                 </div>
               </div>
             );
@@ -221,7 +221,7 @@ export function Planner() {
         </div>
       ) : null}
       {shown.length ? <Timeline shown={shown} z={z} B={B} X={X} /> : <p className="mut" style={{ fontSize: 12, margin: '10px 0 0' }}>No studies selected. Click a study above to compare it.</p>}
-      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 8, fontSize: 11 }} className="mut">
+      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 8, fontSize: 12 }} className="mut">
         <span>{sw('var(--fill-success)', { border: '1.5px solid var(--text-primary)' })}Available</span>
         <span data-tip={'Caution\nA follow-up window partly overlaps away dates. Check with the team.'} style={{ cursor: 'help' }}>{sw('var(--fill-warning)', { border: '1.5px solid var(--text-primary)' })}Caution</span>
         <span data-tip={'Clash\nThe stay, or a whole follow-up window, overlaps away dates.'} style={{ cursor: 'help' }}>{sw('var(--fill-danger)', { border: '1.5px solid var(--text-primary)' })}Clash</span>

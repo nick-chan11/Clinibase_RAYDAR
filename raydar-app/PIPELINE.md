@@ -1,3 +1,6 @@
+**RAYDAR 2.13 is built** (Clinibase colours light and dark, clearer text, navy header, motion fixes, common brands);
+see "New in 2.13" in `README.md`.
+
 # RAYDAR pipeline
 
 **RAYDAR 2.10 is built** (search S1, test mode T1, branding A, Frequency, the Mounjaro fix); see "New in 2.10" in

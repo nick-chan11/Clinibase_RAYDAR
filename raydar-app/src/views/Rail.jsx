@@ -25,7 +25,7 @@ export function Studies() {
   const sub = <><span style={{ color: 'var(--text-success)' }}>{n('yes')}</span> · <span style={{ color: 'var(--text-warning)' }}>{n('check')}</span> · {n('no')}</>;
   return (
     <Panel id="stud" title="Pivotable studies" sub={sub} right={SITE.city !== 'all' || Object.values(SITE.off).some(Boolean) ? (
-      <button className={'pill ' + (S.railAll ? 'tag' : '')} {...A('railall')} aria-pressed={S.railAll} style={{ fontSize: 11, cursor: 'pointer' }} title="Show every site here, whatever the header says">{S.railAll ? 'All sites' : 'Header site'}</button>
+      <button className={'pill ' + (S.railAll ? 'tag' : '')} {...A('railall')} aria-pressed={S.railAll} style={{ fontSize: 12, cursor: 'pointer' }} title="Show every site here, whatever the header says">{S.railAll ? 'All sites' : 'Header site'}</button>
     ) : null}>
       <div style={{ position: 'relative' }}>
         <AnimatePresence initial={false} mode="popLayout">
@@ -34,19 +34,19 @@ export function Studies() {
             return (
               <Row key={x.s.c} i={i} className="row" style={{ padding: '5px 0', background: 'var(--surface-2)' }} title={x.s.d + ' · ' + x.s.site}>
                 <div style={{ minWidth: 0 }}>
-                  <div className="mono" style={{ fontWeight: 500 }}><span className="dot" style={{ background: COL[x.r[0]] }} />{x.s.c} <span className={'sitetag site-' + x.s.city + (x.s.site === 'Veritus' ? '-v' : '')}>{x.s.siteLabel}</span>{x.off ? <span className="mut" style={{ fontSize: 11 }}> · outside the site filter</span> : null}<TravelButton s={x.s} label="Travel" className="tv-link" /></div>
-                  <div style={{ fontSize: 11, color: TXT[x.r[0]], whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{x.r[1]}</div>
-                  {no ? <div className="mut" style={{ fontSize: 11 }}>{x.s.sched ? 'Earliest Day 1' : no.in === no.out ? 'Next Day 1' : 'Next stay'} <button className="lnk" style={{ fontSize: 11 }} {...A('jump:' + x.s.c + ':' + no.id)}>{fmt(no.in)}</button></div> : null}
+                  <div className="mono" style={{ fontWeight: 500 }}><span className="dot" style={{ background: COL[x.r[0]] }} />{x.s.c} <span className={'sitetag site-' + x.s.city + (x.s.site === 'Veritus' ? '-v' : '')}>{x.s.siteLabel}</span>{x.off ? <span className="mut" style={{ fontSize: 12 }}> · outside the site filter</span> : null}<TravelButton s={x.s} label="Travel" className="tv-link" /></div>
+                  <div style={{ fontSize: 12, color: TXT[x.r[0]], whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{x.r[1]}</div>
+                  {no ? <div className="mut" style={{ fontSize: 12 }}>{x.s.sched ? 'Earliest Day 1' : no.in === no.out ? 'Next Day 1' : 'Next stay'} <button className="lnk" style={{ fontSize: 12 }} {...A('jump:' + x.s.c + ':' + no.id)}>{fmt(no.in)}</button></div> : null}
                 </div>
                 {cur ? <span className="pill tag">Screening</span> : (
-                  <button className="pill" style={{ fontSize: 11 }} {...A('start:' + x.s.c)}>{x.r[0] === 'no' ? 'View' : inPs ? 'Switch' : 'Start'}</button>
+                  <button className="pill" style={{ fontSize: 12 }} {...A('start:' + x.s.c)}>{x.r[0] === 'no' ? 'View' : inPs ? 'Switch' : 'Start'}</button>
                 )}
               </Row>
             );
           })}
         </AnimatePresence>
       </div>
-      <button className="pill wide" {...A('all')} aria-expanded={S.all} style={{ marginTop: 4, width: '100%', fontSize: 11 }}>{S.all ? 'Show fewer' : 'Show all ' + r.length}</button>
+      <button className="pill wide" {...A('all')} aria-expanded={S.all} style={{ marginTop: 4, width: '100%', fontSize: 12 }}>{S.all ? 'Show fewer' : 'Show all ' + r.length}</button>
     </Panel>
   );
 }
@@ -70,7 +70,7 @@ export function ProPanel() {
       id="pro" title="Prohibited list" rs
       sub={hits.length ? <B style={{ color: 'var(--text-danger)' }}>{hits.length} possible match{hits.length > 1 ? 'es' : ''}</B> : ''}
       right={
-        <select aria-label="Study" value={code} onChange={(e) => upd(() => (S.proS = e.target.value))} style={{ height: 26, fontSize: 11, width: 'auto', maxWidth: 140, padding: '0 4px' }}>
+        <select aria-label="Study" value={code} onChange={(e) => upd(() => (S.proS = e.target.value))} style={{ height: 26, fontSize: 12, width: 'auto', maxWidth: 140, padding: '0 4px' }}>
           {shown.map((x) => <option key={x.c}>{x.c}</option>)}
         </select>
       }
@@ -101,13 +101,13 @@ export function ProPanel() {
             <div style={{ marginTop: 6 }}>
               {(notes[tab] || []).map((n) => (
                 <div key={n.name} style={{ marginBottom: 8 }}>
-                  <div className="mut" style={{ fontSize: 11, marginBottom: 2 }}>From the eSource: {n.title}</div>
+                  <div className="mut" style={{ fontSize: 12, marginBottom: 2 }}>From the eSource: {n.title}</div>
                   <HtmlBlocks blocks={[n]} style={{ fontSize: 12 }} />
                 </div>
               ))}
               {(P[tab] || []).some((p) => p.from === 'q') ? (
                 <div style={{ marginTop: 4 }}>
-                  <div className="mut" style={{ fontSize: 11, marginBottom: 2 }}>From the questions</div>
+                  <div className="mut" style={{ fontSize: 12, marginBottom: 2 }}>From the questions</div>
                   {(P[tab] || []).filter((p) => p.from === 'q').map((p) => (
                     <div key={p.src + p.n} className="row" style={{ padding: '4px 0', alignItems: 'flex-start' }}>
                       <span style={{ fontSize: 12, minWidth: 0 }}>{p.n}</span>
@@ -120,7 +120,7 @@ export function ProPanel() {
             </div>
           )}
           </>}
-          <p className="mut" style={{ fontSize: 11, margin: '4px 0 0' }}>{tab === 'med' ? 'Brand names, ingredients and drug groups are recognised (Australian Medicines Terminology and PBS). A match is a prompt to check, not an answer.' : 'Logged conditions that share words with this list show as a possible match, to check with the participant.'}</p>
+          <p className="mut" style={{ fontSize: 12, margin: '4px 0 0' }}>{tab === 'med' ? 'Brand names, ingredients and drug groups are recognised (Australian Medicines Terminology and PBS). A match is a prompt to check, not an answer.' : 'Logged conditions that share words with this list show as a possible match, to check with the participant.'}</p>
         </>
       )}
     </Panel>

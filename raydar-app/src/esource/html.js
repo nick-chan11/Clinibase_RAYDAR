@@ -27,6 +27,19 @@ function cleanStyle(style) {
   return out.join(';');
 }
 
+/** 2.13: a text colour dark enough to vanish on a dark page (e.g. #333 or rgb(33, 37, 41)), from the eSource editor */
+function darkInk(style) {
+  if (/background-color/.test(style)) return false;
+  const m = /(?:^|;)color:([^;]+)/.exec(style);
+  if (!m) return false;
+  const c = m[1].trim().toLowerCase().replace(/\s+/g, '');
+  let r, g, b, h = /^#([0-9a-f]{3}|[0-9a-f]{6})$/.exec(c), x = /^rgba?\((\d+),(\d+),(\d+)/.exec(c);
+  if (h) { const v = h[1].length === 3 ? h[1].split('').map((d) => d + d) : h[1].match(/../g); [r, g, b] = v.map((d) => parseInt(d, 16)); }
+  else if (x) [r, g, b] = [x[1], x[2], x[3]].map(Number);
+  else return false;
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 90;
+}
+
 const cache = new Map();
 
 /** Sanitised HTML string, safe to render. */
@@ -48,7 +61,7 @@ export function sanitize(html) {
       if (!TAGS.has(tag)) { copy(n, into); return; } // unknown wrapper: keep its text
       const e = outDoc.createElement(tag);
       const st = cleanStyle(n.getAttribute('style'));
-      if (st) e.setAttribute('style', st);
+      if (st) { e.setAttribute('style', st); if (darkInk(st)) e.setAttribute('data-ink', 'dark'); }
       if (tag === 'a') {
         const href = n.getAttribute('href') || '';
         if (/^https?:\/\//i.test(href)) { e.setAttribute('href', href); e.setAttribute('target', '_blank'); e.setAttribute('rel', 'noopener noreferrer'); }

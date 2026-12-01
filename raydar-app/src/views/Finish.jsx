@@ -51,7 +51,7 @@ function Saved({ k }) {
         <button className="pill pri" {...A('new')}>Start next call <Ic n="ti-arrow-right" /> <span className="k">{keyName('cont')}</span></button>
         <button className="pill" {...A('unsave')}><Ic n="ti-arrow-back-up" /> Wrong outcome? Change it</button>
       </Piece>
-      <Piece as="p" className="mut" style={{ fontSize: 11, margin: '8px 0 0' }}>Changing it keeps every answer. The corrected PDF is marked as a revision and names the file it replaces; delete the first one from CTMS.</Piece>
+      <Piece as="p" className="mut" style={{ fontSize: 12, margin: '8px 0 0' }}>Changing it keeps every answer. The corrected PDF is marked as a revision and names the file it replaces; delete the first one from CTMS.</Piece>
     </div>
   );
 }
@@ -104,8 +104,8 @@ export function Finish() {
         {O.map((x) => (
           <button key={x[0]} role="radio" aria-checked={k === x[0]} {...A('fin:' + x[0])} className={'pill wide ' + x[2]}
             style={{ textAlign: 'left', padding: 10, outline: k === x[0] ? '2px solid var(--border-accent)' : 'none', outlineOffset: 1, ...(x[2] ? null : { background: 'var(--surface-1)' }) }}>
-            <span style={{ fontWeight: 500 }}>{x[1]}</span>{sg === x[0] ? <span className="mut" style={{ fontSize: 11 }}> · suggested</span> : null}
-            <br /><span style={{ fontSize: 11 }}>{x[3]}</span>
+            <span style={{ fontWeight: 500 }}>{x[1]}</span>{sg === x[0] ? <span className="mut" style={{ fontSize: 12 }}> · suggested</span> : null}
+            <br /><span style={{ fontSize: 12 }}>{x[3]}</span>
           </button>
         ))}
       </Piece>
@@ -116,7 +116,7 @@ export function Finish() {
             {[['hold', 'Hold the booking', 'Saved as a callback: Doctor enquiry pending'], ['book', 'Book now', 'Cancel if the doctor says no']].map((x) => (
               <button key={x[0]} role="radio" aria-checked={S.drMode === x[0]} {...A('drmode:' + x[0])} className="pill wide"
                 style={{ textAlign: 'left', padding: 8, background: 'var(--surface-1)', outline: S.drMode === x[0] ? '2px solid var(--border-accent)' : 'none', outlineOffset: 1 }}>
-                <span style={{ fontWeight: 500 }}>{x[1]}</span><br /><span className="mut" style={{ fontSize: 11 }}>{x[2]}</span>
+                <span style={{ fontWeight: 500 }}>{x[1]}</span><br /><span className="mut" style={{ fontSize: 12 }}>{x[2]}</span>
               </button>
             ))}
           </div>

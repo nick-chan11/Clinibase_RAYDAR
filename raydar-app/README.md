@@ -1,6 +1,28 @@
-# RAYDAR 2.12 (React + Motion)
+# RAYDAR 2.13 (React + Motion)
 
 A component-based port of `RAYDAR_2.2.html`, built to use the full charles-ux-animation skill.
+
+## New in 2.13
+
+From the design review (charles-design-tips) and motion review (charles-ux-animation); mockups in
+`mockups/2026-12 RAYDAR 2.13 colours/` (https://claude.ai/artifact/S8w9qBzuLjGcuY3LQkL1m9).
+
+- **Clinibase colours, light and dark.** New colour settings at the top of `src/styles.css` (`:root` and `#rd.dk`):
+  blue-grey page, white cards with a soft three-layer shadow, navy text, Clinibase Blue for lines and focus only.
+  Every text colour reads at 4.5:1 or more. In dark mode Clinibase Blue is toned down about 28% so it doesn't glow.
+- **Clearer text.** 14px base (from 13), nothing under 12px, 1px borders (from 0.5px), answer buttons 48px tall,
+  the big Say question set as a heading (22px, tighter lines), buttons with more room at the sides.
+- **Navy header** with the white Clinibase logo and a Clinibase Blue line; Finish call in Clinibase Blue. The actions
+  stay together and move to a second line, at the right, when the line is full (one line in the slim header).
+- **Steps:** the current step is a filled navy number over a Clinibase Blue line; finished steps green.
+- **Dark mode:** eSource text with its own near-black colour (e.g. "These include the following:") now reads.
+  `src/esource/html.js` marks it; the wording is untouched.
+- **Identity check:** date of birth as wide as the other boxes; "Still needed" sits under the checkbox.
+- **Common brands** from the PBS items file (see the medicines notes below).
+- **Motion:** a key answer shows the next question at once (a click gets a quick 160ms rise); the next step lights
+  up once (0.5s, Clinibase Blue) instead of pulsing twice; the Travel box grows from its button; "Add these to the
+  med log?" and the med log fill-in strip open smoothly; exits ease out (never ease in); press 97%; 40px click area
+  around small icon buttons.
 
 ## New in 2.12
 

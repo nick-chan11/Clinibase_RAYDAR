@@ -139,17 +139,25 @@ export const Row = forwardRef(function Row({ i = 0, children, className, style, 
 });
 
 /**
- * QSlide (RAYDAR 2.4): the answered question slides out while the next one slides in, both at once,
+ * QSlide (RAYDAR 2.4): the answered question leaves while the next one rises in, both at once (2.13: at once by key),
  * so nothing waits on the animation. `dir` is 1 going forward and -1 going back.
  * Children should subscribe to the store themselves so the leaving copy shows the answer just picked.
  */
+// 2.13: was the last input a key? (a pointer press resets it)
+let viaKey = false;
+if (typeof window !== 'undefined') {
+  window.addEventListener('keydown', () => { viaKey = true; }, true);
+  window.addEventListener('pointerdown', () => { viaKey = false; }, true);
+}
+
 export function QSlide({ k, dir = 1, children }) {
+  const c = { d: dir, now: viaKey };
   return (
     <div style={{ position: 'relative' }}>
-      <AnimatePresence mode="popLayout" initial={false} custom={dir}>
+      <AnimatePresence mode="popLayout" initial={false} custom={c}>
         <motion.div
           key={k}
-          custom={dir}
+          custom={c}
           variants={QSLIDE}
           initial="enter"
           animate="center"

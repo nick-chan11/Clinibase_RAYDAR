@@ -35,13 +35,13 @@ export function ProRows({ Pl, types, q, limit, quiet }) {
           <div className="row" key={p.t + p.n} style={{ padding: '5px 0', alignItems: 'flex-start' }}>
             <div style={{ minWidth: 0 }}>
               <div style={{ fontSize: 12 }}>{p.n}{hit ? <> <span className="pill tag" style={{ padding: '0 5px' }}>Logged</span></> : null}</div>
-              <div className="mut" style={{ fontSize: 11 }}>{p.w}</div>
+              <div className="mut" style={{ fontSize: 12 }}>{p.w}</div>
             </div>
             <span className={'pill bdg ' + c}>{l}</span>
           </div>
         );
       })}
-      {limit && !q && tot > limit ? <p className="mut" style={{ fontSize: 11, margin: '4px 0 0' }}>{tot - limit} more. Search to filter.</p> : null}
+      {limit && !q && tot > limit ? <p className="mut" style={{ fontSize: 12, margin: '4px 0 0' }}>{tot - limit} more. Search to filter.</p> : null}
     </>
   );
 }
@@ -54,7 +54,7 @@ export function Form({ pre, rows, t, wide }) {
     <>
       <AnimatePresence initial={false} mode="popLayout">
         {rows.map((F, ri) => (
-          <Row key={keyOf(F)} i={0} style={ri ? { borderTop: '.5px dashed var(--border-strong)', paddingTop: 6, marginTop: 6 } : null}>
+          <Row key={keyOf(F)} i={0} style={ri ? { borderTop: '1px dashed var(--border-strong)', paddingTop: 6, marginTop: 6 } : null}>
             {rows.length > 1 ? (
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 2 }}>
                 <span style={{ fontSize: 12, fontWeight: 500 }}>{TL[t]} {ri + 1}</span>
@@ -103,14 +103,14 @@ export const ERow = forwardRef(function ERow({ e, pre, showBadge, i }, ref) {
         {parts.length ? (
           <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{parts.join(' · ')}</div>
         ) : (
-          <button className="lnk" {...A(pre + 'edit:' + idx)} style={{ fontSize: 11, color: 'var(--text-warning)' }}>Add details</button>
+          <button className="lnk" {...A(pre + 'edit:' + idx)} style={{ fontSize: 12, color: 'var(--text-warning)' }}>Add details</button>
         )}
         <MedLine e={e} />
         <div>
           {showBadge ? <Badge p={p} /> : p ? <><span className={'pill bdg ' + (p.o === 'x' ? 'bad' : p.o === 'd' ? 'warn' : 'ok')}>{p.pm ? 'Possible match, check' : p.o === 'x' ? 'Excluded' : p.o === 'd' ? 'Doctor check' : 'OK'}</span> </> : null}
-          {p && p.why && !showBadge ? <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>{p.why}. <span className="mut">{p.n}</span></div> : null}
-          {p ? <button className="lnk" {...A('notmatch:' + idx + ':' + encodeURIComponent(p.n))} style={{ fontSize: 11, marginLeft: 6 }} title="RAYDAR matched this by name; say so if it's wrong">Not a match</button> : null}
-          <span style={{ fontSize: 11, color: 'var(--text-muted)', marginLeft: 6, fontStyle: 'italic' }}>{e.src}</span>
+          {p && p.why && !showBadge ? <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{p.why}. <span className="mut">{p.n}</span></div> : null}
+          {p ? <button className="lnk" {...A('notmatch:' + idx + ':' + encodeURIComponent(p.n))} style={{ fontSize: 12, marginLeft: 6 }} title="RAYDAR matched this by name; say so if it's wrong">Not a match</button> : null}
+          <span style={{ fontSize: 12, color: 'var(--text-muted)', marginLeft: 6, fontStyle: 'italic' }}>{e.src}</span>
         </div>
       </div>
       <div style={{ display: 'flex', flexShrink: 0 }}>
@@ -154,7 +154,7 @@ export function MedLog({ c }) {
               </div>
             );
           })}
-          <div style={{ marginTop: 10, borderTop: '.5px solid var(--border-strong)', paddingTop: 8 }}>
+          <div style={{ marginTop: 10, borderTop: '1px solid var(--border-strong)', paddingTop: 8 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 6, flexWrap: 'wrap' }}>
               <span style={{ fontSize: 13, fontWeight: 500 }}>Add {c === 'hx' ? 'conditions or events' : 'items'}</span>
               {c === 'hx' ? null : (
@@ -166,7 +166,7 @@ export function MedLog({ c }) {
             </div>
             <Form pre={pre} rows={rows} t={t} wide />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginTop: 6 }}>
-              <span style={{ fontSize: 11, color: 'var(--text-secondary)', fontStyle: 'italic' }}>Only the {t === 'hx' ? 'condition' : 'name'} is required. Blank rows are ignored.</span>
+              <span style={{ fontSize: 12, color: 'var(--text-secondary)', fontStyle: 'italic' }}>Only the {t === 'hx' ? 'condition' : 'name'} is required. Blank rows are ignored.</span>
               <button className="pill" {...A('madd:' + c)}><Ic n="ti-plus" /> {ed ? 'Save' : 'Add to list'}</button>
             </div>
             <Err msg={err} />
@@ -207,12 +207,14 @@ export function LogPanelBody() {
     <>
       {S.log.length ? null : <p className="mut" style={{ fontSize: 12, margin: 0, fontStyle: 'italic' }}>Nothing logged yet. Items follow you through the call.</p>}
       {/* 2.12: medicines added from "Check a list" with no details yet */}
-      {todo && !open ? (
-        <div className="lc-ask" style={{ marginTop: 6 }}>
-          <span><B>{todo} from the list still need{todo === 1 ? 's' : ''} details.</B> <span className="mut">Dosage, frequency and route.</span></span>
-          <button className="pill pri" {...A('fillstart')}>Fill in details, one by one</button>
-        </div>
-      ) : null}
+      <Expander open={!!todo && !open}>
+        {todo ? (
+          <div className="lc-ask" style={{ marginTop: 6 }}>
+            <span><B>{todo} from the list still need{todo === 1 ? 's' : ''} details.</B> <span className="mut">Dosage, frequency and route.</span></span>
+            <button className="pill pri" {...A('fillstart')}>Fill in details, one by one</button>
+          </div>
+        ) : null}
+      </Expander>
       {grp('med')}{grp('otc')}{grp('hx')}
       <Expander open={!open}>
         <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
@@ -221,15 +223,15 @@ export function LogPanelBody() {
         </div>
       </Expander>
       <Expander open={open}>
-        <div style={{ marginTop: 8, borderTop: '.5px solid var(--border-strong)', paddingTop: 8 }}>
+        <div style={{ marginTop: 8, borderTop: '1px solid var(--border-strong)', paddingTop: 8 }}>
           <div className="seg" style={{ display: 'flex', marginBottom: 6 }}>
             {[['med', 'Meds'], ['otc', 'Supps/OTC'], ['hx', 'History']].map(([k, l]) => (
               <button key={k} style={{ flex: 1, minWidth: 0, padding: '4px 2px' }} {...A('lt:' + k)} className={t === k ? 'sel' : ''}>{l}</button>
             ))}
           </div>
-          {S.filling ? <p className="lc-filling">Details for a medicine from the list{todo ? <> · {todo} more after this</> : null}. Save goes to the next; Cancel stops.</p> : null}
+          <Expander open={!!S.filling}><p className="lc-filling">Details for a medicine from the list{todo ? <> · {todo} more after this</> : null}. Save goes to the next; Cancel stops.</p></Expander>
           <Form pre="r" rows={S.f} t={t} />
-          <p style={{ fontSize: 11, margin: '4px 0 0', fontStyle: 'italic' }} className="mut">Only the {t === 'hx' ? 'condition' : 'name'} is required. Blank rows are ignored.</p>
+          <p style={{ fontSize: 12, margin: '4px 0 0', fontStyle: 'italic' }} className="mut">Only the {t === 'hx' ? 'condition' : 'name'} is required. Blank rows are ignored.</p>
           <Err msg={S.logErr} />
           <div style={{ display: 'flex', gap: 6, marginTop: 6 }}>
             <button className="pill wide" {...A('logform')} style={{ flex: 1 }}>Cancel</button>

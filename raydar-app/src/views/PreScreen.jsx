@@ -21,7 +21,7 @@ function useLatest(v) {
 }
 
 /* ---------------- Before questions: dates and study information ---------------- */
-const Say = () => <div style={{ fontSize: 11, fontWeight: 500, color: 'var(--text-accent)' }}><Ic n="ti-microphone" /> Say</div>;
+const Say = () => <div style={{ fontSize: 12, fontWeight: 500, color: 'var(--text-accent)' }}><Ic n="ti-microphone" /> Say</div>;
 const voice = { fontFamily: 'var(--font-voice)', fontSize: 15, lineHeight: 1.55, margin: '0 0 8px' };
 const h3 = { fontSize: 14, fontWeight: 500, margin: '8px 0 2px' };
 
@@ -73,23 +73,23 @@ function CohortCompare({ s }) {
     ['Note', (c) => (s.types[c.t].note ? 'Yes' : '-')],
   ];
   const dif = F.map((f) => new Set(cs.map(f[1])).size > 1);
-  const line = { fontSize: 11, display: 'flex', justifyContent: 'space-between', gap: 4 };
+  const line = { fontSize: 12, display: 'flex', justifyContent: 'space-between', gap: 4 };
   return (
     <>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(130px,1fr))', gap: 8 }}>
         {cs.map((c) => {
           const on = avl(s.c)[c.id], k = cKey(c), K = rk(k);
           return (
-            <div key={c.id} style={{ border: on ? '2px solid var(--border-accent)' : '.5px solid var(--border)', borderRadius: 'var(--radius)', padding: '8px 10px', background: 'var(--surface-2)' }}>
+            <div key={c.id} style={{ border: on ? '2px solid var(--border-accent)' : '1px solid var(--border)', borderRadius: 'var(--radius)', padding: '8px 10px', background: 'var(--surface-2)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 4, alignItems: 'baseline' }}>
                 <span style={{ fontWeight: 500, fontSize: 12 }}>{c.n}</span>
                 {S.away.length ? <span className={'pill bdg ' + K[1]}>{K[0]}</span> : null}
               </div>
-              <div style={line}><span className="mut">In clinic</span><button className="lnk dif" style={{ fontSize: 11 }} {...A('jump:' + s.c + ':' + c.id)}>{fmtR(c.in, c.out)}</button></div>
+              <div style={line}><span className="mut">In clinic</span><button className="lnk dif" style={{ fontSize: 12 }} {...A('jump:' + s.c + ':' + c.id)}>{fmtR(c.in, c.out)}</button></div>
               {F.map((f, i) => (
                 <div key={f[0]} style={line}><span className="mut">{f[0]}</span><span className={dif[i] ? 'dif' : ''} style={{ textAlign: 'right' }}>{f[1](c)}</span></div>
               ))}
-              {k === 'clash' ? <div style={{ fontSize: 11, color: 'var(--text-danger)' }}>Clashes with away dates</div> : k === 'caution' ? <div style={{ fontSize: 11, color: 'var(--text-warning)' }}>Follow-up window partly overlaps away dates</div> : null}
+              {k === 'clash' ? <div style={{ fontSize: 12, color: 'var(--text-danger)' }}>Clashes with away dates</div> : k === 'caution' ? <div style={{ fontSize: 12, color: 'var(--text-warning)' }}>Follow-up window partly overlaps away dates</div> : null}
               <button className={'pill wide ' + (on ? 'tag' : '')} {...A('avail:' + s.c + ':' + c.id)} aria-pressed={!!on} style={{ width: '100%', marginTop: 6, cursor: 'pointer' }}>
                 {on ? <><Ic n="ti-check" /> Selected</> : 'Select'}
               </button>
@@ -97,7 +97,7 @@ function CohortCompare({ s }) {
           );
         })}
       </div>
-      <p className="mut" style={{ fontSize: 11, margin: '6px 0 0' }}>Values in blue differ between cohorts. Click a date to see it on the timeline. Dates were read from the study notes{s.cohorts.some((c) => c.closed) ? '; filled cohorts are hidden' : ''}.</p>
+      <p className="mut" style={{ fontSize: 12, margin: '6px 0 0' }}>Values in blue differ between cohorts. Click a date to see it on the timeline. Dates were read from the study notes{s.cohorts.some((c) => c.closed) ? '; filled cohorts are hidden' : ''}.</p>
     </>
   );
 }
@@ -150,7 +150,7 @@ function PreQ({ s }) {
           </>
         )}
       </Piece>
-      <Piece style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 12, borderTop: '.5px solid var(--border)', paddingTop: 10 }}>
+      <Piece style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 12, borderTop: '1px solid var(--border)', paddingTop: 10 }}>
         <span className="mut" style={{ fontSize: 12 }}>{sc.length ? 'Selected: ' + sc.map((c) => c.n).join(', ') : has ? 'No cohorts selected' : ''}</span>
         {preqDone() ? null : <button className="pill" {...A('startq')}>Start questions</button>}
       </Piece>
@@ -164,13 +164,13 @@ function PreQ({ s }) {
 export function SayBlock({ z, big }) {
   return z.ro ? (
     <>
-      <div style={{ fontSize: 11, fontWeight: 500, color: 'var(--text-secondary)', margin: '6px 0 2px' }}><Ic n="ti-eye-off" /> Recruiter check, don't read out</div>
+      <div style={{ fontSize: 12, fontWeight: 500, color: 'var(--text-secondary)', margin: '6px 0 2px' }}><Ic n="ti-eye-off" /> Recruiter check, don't read out</div>
       <p style={{ fontSize: big ? 15 : 13, fontWeight: 500, margin: 0, lineHeight: 1.45 }}><Emph t={z.t} /></p>
     </>
   ) : (
     <div className="say" style={big ? null : { marginTop: 6 }}>
       <div className="say-l"><Ic n="ti-microphone" /> Say</div>
-      <p className="say-t" style={{ fontSize: big ? 21 : 16, fontWeight: big ? 700 : 400, lineHeight: big ? 1.45 : 1.5 }}><Emph t={z.t} nums /></p>
+      <p className={'say-t' + (big ? ' big' : '')} style={big ? null : { fontSize: 16, fontWeight: 400, lineHeight: 1.5 }}><Emph t={z.t} nums /></p>
     </div>
   );
 }
@@ -178,7 +178,7 @@ export function SayBlock({ z, big }) {
 export function NoteBlock({ r, small }) {
   return (
     <div style={{ marginTop: 8, padding: '6px 10px', borderLeft: '3px solid var(--border-warning)', background: 'var(--surface-1)', borderRadius: 0 }}>
-      <div style={{ fontSize: 11, fontWeight: 500, color: 'var(--text-warning)' }}>Recruiter only</div>
+      <div style={{ fontSize: 12, fontWeight: 500, color: 'var(--text-warning)' }}>Recruiter only</div>
       <div style={{ fontSize: small ? 12 : 13, fontStyle: 'italic', lineHeight: 1.55, whiteSpace: 'pre-line' }}><Emph t={r} /></div>
     </div>
   );
@@ -214,12 +214,12 @@ function UpNext({ L, i }) {
   const nx = L.slice(i + 1).filter((z) => !S.out[z.id]).slice(0, 3);
   if (!nx.length) return null;
   return (
-    <div style={{ marginTop: 10, borderTop: '.5px solid var(--border)', paddingTop: 4 }}>
-      <PanelHead id="upnext" title="Up next" right={S.col.upnext ? null : <span className="mut" style={{ fontSize: 11 }}>click to preview</span>} />
+    <div style={{ marginTop: 10, borderTop: '1px solid var(--border)', paddingTop: 4 }}>
+      <PanelHead id="upnext" title="Up next" right={S.col.upnext ? null : <span className="mut" style={{ fontSize: 12 }}>click to preview</span>} />
       <Expander open={!S.col.upnext}>
         {nx.map((z) => (
           <div key={z.id} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '2px 0 2px 22px' }}>
-            <span className="mono" style={{ fontSize: 11, color: 'var(--text-secondary)', width: 30 }}>Q{L.indexOf(z) + 1}</span>
+            <span className="mono" style={{ fontSize: 12, color: 'var(--text-secondary)', width: 30 }}>Q{L.indexOf(z) + 1}</span>
             <button className="lnk" {...A('peek:' + z.id)} style={{ textDecoration: 'none', color: 'var(--text-primary)', flex: 1, minWidth: 0, textAlign: 'left', fontSize: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               <B>{z.s}</B> <span className="mut">· {short(z.t, 60)}</span>
             </button>
@@ -387,7 +387,7 @@ function OneMode({ L, i, q }) {
             </Expander>
           </>
         ) : null}
-        {S.tips ? <div style={{ fontSize: 11 }} className="mut"><i>{q.kind === 'multi' ? <>Tick what applies (keys {keyName('ans1')} to {keyName('ans4')}), then press <b style={{ fontWeight: 500 }}>{keyName('cont')}</b> to record.</> : q.kind === 'text' ? <>Type their answer and press <b style={{ fontWeight: 500 }}>Enter</b>.</> : q.kind === 'note' ? <>Read the note, then press <b style={{ fontWeight: 500 }}>{keyName('ans1')}</b>.</> : <>Tap an answer or press its key. <b style={{ fontWeight: 500 }}>{keyName('ans1')}</b> picks the {P.why === 'suggested' ? 'suggested answer' : 'answer that moves on'}.</>}</i></div> : null}
+        {S.tips ? <div style={{ fontSize: 12 }} className="mut"><i>{q.kind === 'multi' ? <>Tick what applies (keys {keyName('ans1')} to {keyName('ans4')}), then press <b style={{ fontWeight: 500 }}>{keyName('cont')}</b> to record.</> : q.kind === 'text' ? <>Type their answer and press <b style={{ fontWeight: 500 }}>Enter</b>.</> : q.kind === 'note' ? <>Read the note, then press <b style={{ fontWeight: 500 }}>{keyName('ans1')}</b>.</> : <>Tap an answer or press its key. <b style={{ fontWeight: 500 }}>{keyName('ans1')}</b> picks the {P.why === 'suggested' ? 'suggested answer' : 'answer that moves on'}.</>}</i></div> : null}
         {q.kind === 'multi' ? <MultiPick q={q} /> : q.kind === 'text' ? <TextAns q={q} focus /> : (
         <div className="ansrow">
           {q.a.map((b, j) => {
@@ -398,7 +398,7 @@ function OneMode({ L, i, q }) {
                 aria-keyshortcuts={ansSlot(q, j) < 4 ? keyName('ans' + (ansSlot(q, j) + 1)) : undefined}
                 style={isS ? { outline: '2px solid var(--border-' + (b[1] === 'x' ? 'danger' : b[1] === 'd' ? 'warning' : 'success') + ')', outlineOffset: 1 } : null}>
                 {picked ? <><Ic n="ti-check pop" /> </> : null}{b[0]}{S.tips ? <AnsKey q={q} j={j} /> : null}
-                {isS ? <><br /><span style={{ fontSize: 11 }} className="mut">suggested</span></> : null}
+                {isS ? <><br /><span style={{ fontSize: 12 }} className="mut">suggested</span></> : null}
               </button>
             );
           })}
@@ -459,7 +459,7 @@ function TextAns({ q, small, focus }) {
         : <input type="text" data-f="qt" data-q={q.id} aria-label={q.s} value={v} onChange={set} placeholder="Type their answer" autoFocus={!!focus} style={{ flex: 1, height: 34, fontSize: 13 }} />}
       <button className={'pill ' + (S.out[q.id] ? '' : 'pri')} {...A('anst:' + q.id)}>{S.out[q.id] ? 'Update' : 'Record'} <span className="k">Enter</span></button>
     </div>
-    {q.long && S.tips ? <div className="mut" style={{ fontSize: 11, marginTop: 2 }}>Shift+Enter for a new line</div> : null}
+    {q.long && S.tips ? <div className="mut" style={{ fontSize: 12, marginTop: 2 }}>Shift+Enter for a new line</div> : null}
     </>
   );
 }
@@ -510,18 +510,18 @@ function SectionRows({ sec }) {
         const full = z.carry || z.dates || z.hol || z.alc || z.auto;
         return (
           <div key={z.id} id={'qr-' + z.id} className={'qrow' + (cur ? ' qcur' : '')}
-            style={{ padding: '8px 8px 8px 10px', borderTop: '.5px solid var(--border)', scrollMarginTop: 120, ...(z.when ? { marginLeft: 22, borderLeft: '2px solid var(--border-accent)' } : null) }}>
+            style={{ padding: '8px 8px 8px 10px', borderTop: '1px solid var(--border)', scrollMarginTop: 120, ...(z.when ? { marginLeft: 22, borderLeft: '2px solid var(--border-accent)' } : null) }}>
             {/* 2.4: the "ask next" highlight glides from row to row */}
             {cur ? <motion.div layoutId={'qcur-' + sec} className="qcur-bg" aria-hidden="true" transition={{ layout: tr(DUR.move, 'io') }} /> : null}
             <div style={{ display: 'flex', gap: 8, position: 'relative' }}>
-              <span className="mono" style={{ fontSize: 11, color: 'var(--text-secondary)', paddingTop: 3, width: 28, flexShrink: 0 }}>Q{n}</span>
+              <span className="mono" style={{ fontSize: 12, color: 'var(--text-secondary)', paddingTop: 3, width: 28, flexShrink: 0 }}>Q{n}</span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 {cur && !o ? <div className="asknext"><Ic n="ti-arrow-big-right-filled" /> Ask next</div> : null}
                 {z.before ? <HtmlBlocks blocks={z.before} style={{ marginBottom: 4 }} /> : null}
                 {z.kind === 'note' ? <HtmlBlocks blocks={z.html} /> : z.ro ? <div style={{ fontSize: 13, fontWeight: 500 }}><Emph t={z.t} /></div> : <p className="say-t" style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.45, margin: 0 }}><Emph t={z.t} nums /></p>}
                 {z.r ? (
                   <>
-                    {noteOpen ? null : <button className="lnk" {...A('shownote:' + z.id)} style={{ fontSize: 11 }}>Recruiter note</button>}
+                    {noteOpen ? null : <button className="lnk" {...A('shownote:' + z.id)} style={{ fontSize: 12 }}>Recruiter note</button>}
                     <Expander open={noteOpen}><NoteBlock r={z.r} small /></Expander>
                   </>
                 ) : null}
@@ -577,7 +577,7 @@ function ListMode({ L, q }) {
   const dir = useDirection(si);
   return (
     <>
-      {S.tips ? <p style={{ fontSize: 11, margin: '0 0 4px', fontStyle: 'italic' }} className="mut">Answer in any order. The view follows the next question to ask. <b style={{ fontWeight: 500 }}>{keyName('ans1')}</b> answers it with the suggested answer, or the one that moves on.</p> : null}
+      {S.tips ? <p style={{ fontSize: 12, margin: '0 0 4px', fontStyle: 'italic' }} className="mut">Answer in any order. The view follows the next question to ask. <b style={{ fontWeight: 500 }}>{keyName('ans1')}</b> answers it with the suggested answer, or the one that moves on.</p> : null}
       <QSlide k={q.sec} dir={dir}><SectionRows sec={q.sec} /></QSlide>
     </>
   );
@@ -591,7 +591,7 @@ function Snippet({ z }) {
     const i = f[1].toLowerCase().indexOf(term);
     if (i >= 0 && (f[0] !== 'Say' || z.t.length > 70)) {
       const a = Math.max(0, i - 30), b = Math.min(f[1].length, i + term.length + 40);
-      return <div style={{ fontSize: 11, color: 'var(--text-secondary)', paddingLeft: 52 }}><i>{f[0]}:</i> {a ? '…' : ''}<Hl t={f[1].slice(a, b)} />{b < f[1].length ? '…' : ''}</div>;
+      return <div style={{ fontSize: 12, color: 'var(--text-secondary)', paddingLeft: 52 }}><i>{f[0]}:</i> {a ? '…' : ''}<Hl t={f[1].slice(a, b)} />{b < f[1].length ? '…' : ''}</div>;
     }
   }
   return null;
@@ -605,7 +605,7 @@ function QMapList() {
   const secs = [...new Set(hits.map((z) => z.sec))];
   return (
     <>
-      {term ? <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginBottom: 2 }} aria-live="polite">{hits.length} of {L.length} questions match</div> : null}
+      {term ? <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 2 }} aria-live="polite">{hits.length} of {L.length} questions match</div> : null}
       {secs.map((sn) => (
         <div key={sn}>
           <div style={{ fontSize: 12, fontWeight: 500, margin: '6px 0 2px', color: 'var(--text-primary)' }}>{sn}</div>
@@ -615,13 +615,13 @@ function QMapList() {
               <div key={z.id} style={{ padding: '2px 4px', borderRadius: 4, ...(z.when ? { marginLeft: 18 } : null), background: cur ? 'var(--bg-accent)' : S.peek === z.id ? 'var(--surface-2)' : undefined }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   <span className="dot" style={{ margin: 0, background: o ? 'var(--fill-' + oc(o) + ')' : 'transparent', border: '1px solid ' + (o ? 'transparent' : 'var(--border-stronger)') }} />
-                  <span className="mono" style={{ fontSize: 11, width: 30, color: 'var(--text-secondary)' }}>{z.when ? '↳' : ''}Q{n}</span>
+                  <span className="mono" style={{ fontSize: 12, width: 30, color: 'var(--text-secondary)' }}>{z.when ? '↳' : ''}Q{n}</span>
                   <button className="lnk" {...A('peek:' + z.id)} title="Preview" style={{ textDecoration: 'none', color: 'var(--text-primary)', flex: 1, minWidth: 0, textAlign: 'left', fontSize: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     <Hl t={z.s} /> <span className="mut">· <Hl t={short(z.t, 60)} /></span>
                   </button>
                   {rv ? <span className="pill bdg warn">Review</span> : null}
                   {S.park[z.id] && !o ? <Ic n="ti-bookmark" style={{ color: 'var(--text-warning)' }} label="Parked" /> : null}
-                  {o ? <span style={{ fontSize: 11, color: 'var(--text-' + oc(o) + ')', whiteSpace: 'nowrap' }}>{S.ans[z.id]}</span> : null}
+                  {o ? <span style={{ fontSize: 12, color: 'var(--text-' + oc(o) + ')', whiteSpace: 'nowrap' }}>{S.ans[z.id]}</span> : null}
                   {cur ? <span className="pill tag" style={{ padding: '0 5px' }}>Now</span> : <button className="pill ib" {...A('goq:' + z.id)} aria-label={'Go to Q' + n} style={{ padding: '0 4px' }}><Ic n="ti-arrow-right" /></button>}
                 </div>
                 <Snippet z={z} />
@@ -715,14 +715,14 @@ export function PreScreen() {
       </Piece>
       <Piece>
         <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', margin: '8px 0 6px' }}>
-          {S.tm ? <button className="pill tmbtn" {...A('qoff')} style={{ fontSize: 11 }}><Ic n="ti-calendar" /> Dates and study info</button> : null}
-          <button className={'pill ' + (S.script === 'tab' ? 'tag' : '')} aria-pressed={S.script === 'tab'} {...A('script:tab')} style={{ cursor: 'pointer', fontSize: 11 }}><Ic n="ti-script" /> Call script</button>
+          {S.tm ? <button className="pill tmbtn" {...A('qoff')} style={{ fontSize: 12 }}><Ic n="ti-calendar" /> Dates and study info</button> : null}
+          <button className={'pill ' + (S.script === 'tab' ? 'tag' : '')} aria-pressed={S.script === 'tab'} {...A('script:tab')} style={{ cursor: 'pointer', fontSize: 12 }}><Ic n="ti-script" /> Call script</button>
           <button className="pill ib" {...A('script:side')} aria-pressed={S.script === 'side'} title={'Call script beside the question (' + keyName('script') + ')'} aria-label="Call script beside the question" style={{ fontSize: 13 }}><Ic n="ti-layout-sidebar-right" /></button>
           {secs.map((sn) => {
             const Z = L.filter((z) => z.sec === sn), n = Z.filter((z) => S.out[z.id]).length, cur = q.sec === sn;
             const flag = Z.some((z) => S.out[z.id] === 'x') ? 'bad' : Z.some((z) => S.out[z.id] === 'd') ? 'warn' : '';
             return (
-              <button key={sn} className={'pill ' + (cur ? 'tag' : flag)} aria-current={cur ? 'true' : undefined} {...A('sec:' + encodeURIComponent(sn))} style={{ cursor: 'pointer', fontSize: 11 }}>
+              <button key={sn} className={'pill ' + (cur ? 'tag' : flag)} aria-current={cur ? 'true' : undefined} {...A('sec:' + encodeURIComponent(sn))} style={{ cursor: 'pointer', fontSize: 12 }}>
                 {sn} <B style={{ fontVariantNumeric: 'tabular-nums' }}>{n}/{Z.length}</B>
               </button>
             );
@@ -746,13 +746,13 @@ export function PreScreen() {
       {s.cohorts && !S.focusMode ? (
         <>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, alignItems: 'center', marginBottom: 6 }}>
-            <span className="mut" style={{ fontSize: 11 }}>Cohorts:</span>
+            <span className="mut" style={{ fontSize: 12 }}>Cohorts:</span>
             {open.map((c) => (
-              <button key={c.id} className={'pill ' + (avl(s.c)[c.id] ? 'tag' : '')} aria-pressed={!!avl(s.c)[c.id]} {...A('avail:' + s.c + ':' + c.id)} style={{ cursor: 'pointer', fontSize: 11, padding: '1px 7px' }}>
+              <button key={c.id} className={'pill ' + (avl(s.c)[c.id] ? 'tag' : '')} aria-pressed={!!avl(s.c)[c.id]} {...A('avail:' + s.c + ':' + c.id)} style={{ cursor: 'pointer', fontSize: 12, padding: '1px 7px' }}>
                 {avl(s.c)[c.id] ? <><Ic n="ti-check" /> </> : null}{c.n}
               </button>
             ))}
-            <button className="pill ib" {...A('info')} aria-expanded={S.infoOpen} style={{ fontSize: 11, color: 'var(--text-accent)' }}>{S.infoOpen ? 'Hide study info' : 'Study info'}</button>
+            <button className="pill ib" {...A('info')} aria-expanded={S.infoOpen} style={{ fontSize: 12, color: 'var(--text-accent)' }}>{S.infoOpen ? 'Hide study info' : 'Study info'}</button>
           </div>
           <Expander open={S.infoOpen}><div className="soft" style={{ marginBottom: 8 }}><InfoBlock s={s} /></div></Expander>
         </>
@@ -819,7 +819,7 @@ export function PickStudy() {
       {groups.map(([k, label, col]) => grp(k).length ? (
         <Piece key={k} style={{ marginBottom: 10 }}>
           <div style={{ fontSize: 12, fontWeight: 700, color: col, letterSpacing: '.04em', margin: '4px 0' }}>{label.toUpperCase()} · {grp(k).length}</div>
-          <div style={{ border: '.5px solid var(--border)', borderRadius: 10, overflow: 'hidden' }}>
+          <div style={{ border: '1px solid var(--border)', borderRadius: 10, overflow: 'hidden' }}>
             {grp(k).map((x) => {
               const num = ++n, no = x.s.cohorts && x.s.cohorts.find((c) => cStat(c) === 'open');
               return (
@@ -871,7 +871,7 @@ function ScriptView({ s, q, L }) {
 function ScriptSide({ s, q, L }) {
   return (
     <aside className="scriptside" aria-label="Call script">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', borderBottom: '.5px solid var(--border)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', borderBottom: '1px solid var(--border)' }}>
         <div><div style={{ fontSize: 15, fontWeight: 600 }}>Call script</div><div className="mut" style={{ fontSize: 12 }}>{s.c} · {s.siteLabel} · Study Notes</div></div>
         <button className="navbtn" {...A('script:close')}>Back to Q{L.indexOf(q) + 1} <span className="k">Esc</span></button>
       </div>
