@@ -19,7 +19,8 @@
     "GSBR-1290-12": "gsbr12",
     "GSBR-1290-15": "gsbr15",
     "VBE00001": "vbe",
-    "PRA-216-201": "pra201-ph2a"
+    "PRA-216-201": "pra201-ph2a",
+    "V175-001": "v175"
   },
   "schedules": {
     "223977": {
@@ -3089,6 +3090,84 @@
           "win": 14,
           "type": "clinic",
           "note": "Cohort 2 EOS; Cohort 1 may end at M6"
+        }
+      ]
+    },
+    "v175": {
+      "label": "V175-001 — Vaccine study (day visits)",
+      "screenMinToD1": 1,
+      "screenMaxToD1": 28,
+      "anchor": "Day 1 (vaccination)",
+      "note": "From the eSource study notes (Melbourne and Sydney, same schedule): \"Screening visit (screening period can take up to 28 days)\"; \"Day 1, Day 2, Day 3 - telehealth call, Day 8 (+/- 1 day), Day 15 - telehealth call\"; \"Day 29 (+/- 2 days), Day 90 (+/- 1 week), Day 180 (+/- 2 weeks), Day 270 (+/- 2 weeks), Day 365 (+/- 2 weeks)\". Day 1, Day 2 and the two telehealth calls have no window in the notes (win 0). The notes don't say screening and Day 1 can be on the same day, so at least 1 day is assumed. The reimbursement note says the Day 3 call happens only if the protocol requires it. Changed from a fixed cohort (30 Nov) to a rolling schedule on 1 Dec 2026.",
+      "visits": [
+        {
+          "name": "Screening",
+          "dayFrom": -28,
+          "dayTo": -1,
+          "type": "clinic",
+          "note": "Study notes: screening period can take up to 28 days. Up to 3 hours."
+        },
+        {
+          "name": "Day 1 — Vaccination",
+          "day": 1,
+          "win": 0,
+          "type": "clinic",
+          "note": "About 5 hours (pre- and post-dose monitoring)."
+        },
+        {
+          "name": "Day 2",
+          "day": 2,
+          "win": 0,
+          "type": "clinic"
+        },
+        {
+          "name": "Day 3 — Telehealth call",
+          "day": 3,
+          "win": 0,
+          "type": "phone",
+          "note": "Only if the protocol requires it (reimbursement note)."
+        },
+        {
+          "name": "Day 8",
+          "day": 8,
+          "win": 1,
+          "type": "clinic"
+        },
+        {
+          "name": "Day 15 — Telehealth call",
+          "day": 15,
+          "win": 0,
+          "type": "phone"
+        },
+        {
+          "name": "Day 29",
+          "day": 29,
+          "win": 2,
+          "type": "clinic"
+        },
+        {
+          "name": "Day 90",
+          "day": 90,
+          "win": 7,
+          "type": "clinic"
+        },
+        {
+          "name": "Day 180",
+          "day": 180,
+          "win": 14,
+          "type": "clinic"
+        },
+        {
+          "name": "Day 270",
+          "day": 270,
+          "win": 14,
+          "type": "clinic"
+        },
+        {
+          "name": "Day 365 — Last visit",
+          "day": 365,
+          "win": 14,
+          "type": "clinic"
         }
       ]
     }
