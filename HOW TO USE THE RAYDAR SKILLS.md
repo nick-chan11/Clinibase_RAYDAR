@@ -62,6 +62,7 @@ You can also run these yourself, from `raydar-app/`:
 | `npm run test:pdf` | Saves a PDF for every Finish outcome and reopens it |
 | `npm run test:admin` | The study admin end to end: set up a folder, add a question, publish, preview |
 | `npm run dict:update` | Rebuilds the medicines dictionary from the AMT and PBS files in `Clinibase RAYDAR/` and the extras file, and says what changed |
+| `npm run dict:brands -- --items <file>` | Adds common (original) brands to the dictionary from the PBS `items.csv` of the same month |
 | `npm run test:medicines` | Checks medicine names, spellings, groups and prohibited-item matching |
 | `npm run build:all` | Builds `RAYDAR_<version>.html`, `RAYDAR_<version>_Admin.html` and the all-in-one file in the repo root |
 | `npm run test:offline` | Checks the built file works with no internet |

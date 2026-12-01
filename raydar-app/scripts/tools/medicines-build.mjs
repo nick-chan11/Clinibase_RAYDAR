@@ -4,36 +4,21 @@
 //   amt-items.csv               PBS: PBS item → AMT concepts
 //   item-atc-relationships.csv  PBS: PBS item → ATC code
 //   atc-codes.csv               PBS: ATC code → name, level, parent
+//   items.csv                   PBS (optional): original ("innovator") brands → common brands, via medicines-brands.mjs
 //   ../RAYDAR medicine extras.json  hand-kept aliases, herbal ingredients, RAYDAR's own groups
 // The source files are large and licensed, so they stay outside the repo: by default in the folder that holds the repo
 // (e.g. "Clinibase RAYDAR/"). Prints what changed since the last build.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { REPO } from './lib/common.mjs';
+import { csv } from './lib/csv.mjs';
+import { commonBrands } from './medicines-brands.mjs';
 
 const OUT = path.join(REPO, 'RAYDAR medicines.json');
 const EXTRAS = path.join(REPO, 'RAYDAR medicine extras.json');
 const argFrom = process.argv.indexOf('--from');
 const FROM = argFrom > 0 ? path.resolve(process.argv[argFrom + 1]) : path.resolve(REPO, '..');
 
-/* ---------- CSV ---------- */
-function csv(file) {
-  const s = readFileSync(file, 'utf8').replace(/^﻿/, '');
-  const rows = [];
-  let row = [], f = '', q = false;
-  for (let i = 0; i < s.length; i++) {
-    const c = s[i];
-    if (q) {
-      if (c === '"') { if (s[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c;
-    } else if (c === '"') q = true;
-    else if (c === ',') { row.push(f); f = ''; }
-    else if (c === '\n' || c === '\r') { if (c === '\r' && s[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
-    else f += c;
-  }
-  if (f || row.length) { row.push(f); rows.push(row); }
-  const head = rows.shift();
-  return rows.filter((r) => r.length > 1).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] === 'null' ? '' : r[i] || ''])));
-}
 function need(name) {
   const p = path.join(FROM, name);
   if (!existsSync(p)) { console.error('Missing ' + p + '\nDownload it (see "HOW TO USE THE RAYDAR SKILLS.md") or pass --from <folder>.'); process.exit(1); }
@@ -157,6 +142,16 @@ const out = {
   version: { amt: amtDate, pbs: pbsSchedule, extras: extras.version || '', built: new Date().toISOString().slice(0, 10) },
   groups, ing, names,
 };
+// common brands, when items.csv from the same PBS month is beside the other files
+if (existsSync(path.join(FROM, 'items.csv'))) {
+  const cb = commonBrands(csv(path.join(FROM, 'items.csv')), out);
+  if (cb.schedule !== pbsSchedule) console.warn('! items.csv is PBS schedule ' + cb.schedule + ', not ' + pbsSchedule + '. Common brands left out: download it from the same month.');
+  else {
+    out.common = cb.common; out.version.items = cb.schedule;
+    out._about += ' common: original brand (PBS innovator) → [ingredient numbers, dictionary names].';
+    console.log('Common brands: ' + Object.keys(cb.common).length + ' (' + cb.missed.length + ' original brands not known by that name)');
+  }
+} else console.warn('! No items.csv in ' + FROM + ': common brands left out (Lipitor for atorvastatin and so on).');
 
 let prev = null;
 try { prev = JSON.parse(readFileSync(OUT, 'utf8')); } catch (e) { /* first build */ }

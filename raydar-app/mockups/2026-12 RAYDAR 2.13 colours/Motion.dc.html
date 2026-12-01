@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RAYDAR buttons and motion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#00669c}a:hover{color:#0d3060}
+.m-light{--page:#ebf0f5;--surface:#ffffff;--surface2:#f5f8fb;--line:#d3dce6;--line-strong:#a9b7c6;--ink:#0f1e33;--ink2:#3f4f64;--ink3:#56657a;--head:#0d3060;--head-ink:#ffffff;--head-ink2:#b7cce4;--head-line:rgba(255,255,255,.22);--blue:#00aff5;--link:#00669c;--btn:#0070ad;--btn-ink:#ffffff;--sel:#e3f5fd;--sel-ink:#0d3060;--ok-bg:#e6f4da;--ok-ink:#2e6410;--ok-line:#86bc4f;--ok-dot:#4f9a1f;--warn-bg:#fdf0d9;--warn-ink:#7a4806;--warn-line:#e8a33a;--warn-dot:#e08a00;--bad-bg:#fce8e8;--bad-ink:#9b2222;--bad-line:#e88a8a;--bad-dot:#d63b3b;--say:#f2fafe;--say-line:#9fdcf7;--rec:#fff7e8;--rec-line:#efc77c;--finish:#00aff5;--finish-ink:#04213a;--shadow:0 0 0 1px rgba(13,48,96,.03),0 1px 2px rgba(13,48,96,.06),0 8px 24px -6px rgba(13,48,96,.12)}
+.m-dark{--page:#08111f;--surface:#111d31;--surface2:#17263f;--line:#26364f;--line-strong:#3b4d6a;--ink:#eef4fb;--ink2:#bcc9d9;--ink3:#96a6bb;--head:#0d3060;--head-ink:#ffffff;--head-ink2:#b7cce4;--head-line:rgba(255,255,255,.2);--blue:#5fb5e7;--link:#7dcaeb;--btn:#5fb5e7;--btn-ink:#04213a;--sel:#0b3552;--sel-ink:#eef4fb;--ok-bg:#16301a;--ok-ink:#a6db7a;--ok-line:#4f8a2c;--ok-dot:#7cc44a;--warn-bg:#362609;--warn-ink:#f6c46f;--warn-line:#a87420;--warn-dot:#f2a33a;--bad-bg:#3e1719;--bad-ink:#f6a7a7;--bad-line:#b24a4a;--bad-dot:#ef6b6b;--say:#0d2540;--say-line:#1f6f99;--rec:#2a2010;--rec-line:#8a6a2a;--finish:#5fb5e7;--finish-ink:#04213a;--shadow:0 0 0 1px rgba(0,0,0,.16),0 1px 2px rgba(0,0,0,.16),0 12px 28px -6px rgba(0,0,0,.16)}
+.rd{font-family:"Fira Sans",system-ui,sans-serif;font-size:14px;line-height:1.5;color:var(--ink);background:var(--page)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.btn{font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:7px 14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:34px;box-sizing:border-box}
+.hbtn{font:inherit;font-size:13px;font-weight:500;color:var(--head-ink);background:transparent;border:1px solid var(--head-line);border-radius:8px;padding:7px 14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:34px;box-sizing:border-box}
+.chip{font:inherit;font-size:12.5px;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer}
+.kbd{font-size:11px;font-weight:600;border:1px solid var(--line-strong);border-radius:5px;padding:0 5px;color:var(--ink2);background:var(--surface2)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%}
+.lab{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+button{transition:transform 150ms cubic-bezier(.32,.72,0,1),background-color 120ms ease,border-color 120ms ease}
+button:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover,.chip:hover{border-color:var(--blue)}.hbtn:hover{background:rgba(255,255,255,.08)}}
+@media (prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+.demo{display:flex;flex-direction:column;gap:12px;padding:18px 20px}
+.cap{margin:0;font-size:13px;line-height:1.45;color:var(--ink2)}
+.cap b{color:var(--ink);font-weight:600}
+.h{margin:0;font-size:16px;line-height:1.3;font-weight:600}
+.pri{font:inherit;font-size:14px;font-weight:600;background:var(--btn);color:var(--btn-ink);border:0;border-radius:8px;padding:9px 18px;min-height:38px;cursor:pointer}
+.ansb{font:inherit;font-size:15px;font-weight:500;min-height:48px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;padding:0 20px}
+.pop{position:absolute;left:0;top:calc(100% + 8px);width:300px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:12px 14px;font-size:13px;transform-origin:top left;opacity:0;transform:scale(.97);pointer-events:none;transition:opacity 150ms cubic-bezier(.32,.72,0,1),transform 150ms cubic-bezier(.32,.72,0,1);z-index:2}
+.pop.open{opacity:1;transform:none;pointer-events:auto;transition-duration:200ms}
+.pop.from{transform:scale(.95)}
+.xp{display:grid;grid-template-rows:0fr;transition:grid-template-rows 160ms cubic-bezier(.77,0,.175,1)}
+.xp.open{grid-template-rows:1fr;transition-duration:220ms}
+.xp>div{min-height:0;overflow:hidden}
+.xp .xf{opacity:0;transform:translateY(-4px);transition:opacity 120ms cubic-bezier(.32,.72,0,1),transform 120ms cubic-bezier(.32,.72,0,1)}
+.xp.open .xf{opacity:1;transform:none;transition-duration:200ms}
+.sn{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;border:1.5px solid var(--blue);color:var(--link);box-sizing:border-box}
+.old.go{animation:oldring 1.2s cubic-bezier(.32,.72,0,1) 2}
+@keyframes oldring{0%{box-shadow:0 0 0 0 rgba(55,138,221,.5)}100%{box-shadow:0 0 0 7px rgba(55,138,221,0)}}
+.new.go{animation:newring 500ms cubic-bezier(.32,.72,0,1) 1}
+@keyframes newring{0%{box-shadow:0 0 0 0 rgba(0,175,245,.45)}100%{box-shadow:0 0 0 6px rgba(0,175,245,0)}}
+.qcard{border:1px solid var(--say-line);background:var(--say);border-radius:12px;padding:14px 18px}
+.qcard.in{animation:qin 160ms cubic-bezier(.32,.72,0,1)}
+@keyframes qin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pop,.pop.from,.xp,.xp .xf{transition:none;transform:none}.old.go,.new.go,.qcard.in{animation:none}}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+</style>
+</helmet>
+<div class="{{rootClass}}" style="min-height: 1000px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+  <div style="display: flex; flex-direction: column; gap: 4px;">
+    <h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700;">Buttons and motion: try them</h1>
+    <p class="cap">Press, hover and click each one. Everything here turns off when the computer is set to reduce motion.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start;">
+
+    <section class="card demo">
+      <h2 class="h">1. Press and hover</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+        <button class="pri" type="button">Confirm identity</button>
+        <button class="btn" type="button">Park for later <span class="kbd">P</span></button>
+        <button class="ansb" type="button"><span class="dot" style="background: var(--ok-dot);"></span>Yes - Continue <span class="kbd" style="background: var(--btn); color: var(--btn-ink); border-color: transparent;">1</span></button>
+      </div>
+      <p class="cap"><b>Today:</b> buttons shrink to 96% when pressed. <b>Proposed:</b> 97%, back in 150ms, so a press shows at once without a jolt. Hover shows a blue edge, with a mouse only.</p>
+    </section>
+
+    <section class="card demo">
+      <h2 class="h">2. Travel opens from its button</h2>
+      <div style="position: relative; align-self: flex-start;">
+        <button class="btn" type="button" onClick="{{togglePop}}" style="color: var(--link); border-color: var(--blue); background: var(--sel);">Check travel to 1096 Toorak Rd, Camberwell VIC 3124</button>
+        <div class="{{popClass}}" role="dialog" aria-label="Travel time">
+          <div style="font-weight: 600; margin-bottom: 6px;">From 3124 to the Camberwell clinic</div>
+          <div style="display: flex; gap: 8px;"><button class="btn" type="button">By car</button><button class="btn" type="button">Public transport</button></div>
+        </div>
+      </div>
+      <div style="height: 70px;"></div>
+      <p class="cap"><b>Today:</b> the travel box appears at once. <b>Proposed:</b> it grows out of its button in 200ms and fades back in 150ms.</p>
+    </section>
+
+    <section class="card demo">
+      <h2 class="h">3. "Add these to the med log?" slides open</h2>
+      <div><button class="btn" type="button" onClick="{{toggleAsk}}">Check 3 names</button></div>
+      <div class="{{askClass}}"><div><div class="xf" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--sel); border: 1px solid var(--blue); border-radius: 8px; padding: 9px 12px; font-size: 13px;"><span>Add these 3 to the med log?</span><span style="display: flex; gap: 8px;"><button class="pri" type="button" style="min-height: 32px; padding: 5px 14px; font-size: 13px;">Add all 3</button><button class="btn" type="button">Not now</button></span></div></div></div>
+      <p class="cap"><b>Today:</b> the question jumps in and pushes the list down. <b>Proposed:</b> the space opens in 220ms and the question fades in, so nothing jumps. The med log fill-in strip works the same way.</p>
+    </section>
+
+    <section class="card demo">
+      <h2 class="h">4. The next step lights up</h2>
+      <div style="display: flex; gap: 28px; align-items: center;">
+        <span style="display: inline-flex; align-items: center; gap: 8px;"><span class="{{oldClass}}">2</span><span class="cap">Today</span></span>
+        <span style="display: inline-flex; align-items: center; gap: 8px;"><span class="{{newClass}}">2</span><span class="cap">Proposed</span></span>
+        <button class="btn" type="button" onClick="{{replay}}">Play both</button>
+      </div>
+      <p class="cap"><b>Today:</b> two slow pulses (2.4s) in an old blue, at every step, many times a day. <b>Proposed:</b> one short ring (0.5s) in Clinibase Blue.</p>
+    </section>
+
+    <section class="card demo" style="grid-column: 1 / -1;">
+      <h2 class="h">5. The next question after an answer</h2>
+      <div style="display: flex; gap: 16px; align-items: stretch; flex-wrap: wrap;">
+        <div class="{{qClass}}" style="flex: 1 1 360px;"><div class="lab" style="color: var(--link);">Say · question {{q}} of 48</div><p style="margin: 6px 0 0; font-size: 18px; line-height: 1.3; font-weight: 600;">What is your sex assigned at birth?</p></div>
+        <div style="display: flex; flex-direction: column; gap: 8px; justify-content: center;">
+          <button class="btn" type="button" onClick="{{byClick}}">Answer with the mouse</button>
+          <button class="btn" type="button" onClick="{{byKey}}">Answer with a key (1)</button>
+        </div>
+      </div>
+      <p class="cap"><b>Today:</b> every answer slides the next question in (about 0.3s), even when answered with a key, around 50 times a call. <b>Proposed:</b> with a key the next question shows straight away; with the mouse a quick 160ms rise.</p>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { pop: false, popFrom: false, ask: false, ring: false, q: 3, qIn: false }; }
+  renderVals() {
+    const s = this.state, mode = this.props.mode ?? 'light';
+    return {
+      rootClass: 'rd m-' + mode,
+      popClass: 'pop' + (s.pop ? ' open' : '') + (s.popFrom ? ' from' : ''),
+      askClass: 'xp' + (s.ask ? ' open' : ''),
+      oldClass: 'sn old' + (s.ring ? ' go' : ''),
+      newClass: 'sn new' + (s.ring ? ' go' : ''),
+      qClass: 'qcard' + (s.qIn ? ' in' : ''),
+      q: s.q,
+      togglePop: () => {
+        if (s.pop) { this.setState({ pop: false }); return; }
+        this.setState({ popFrom: true }, () => requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ pop: true, popFrom: false }))));
+      },
+      toggleAsk: () => this.setState({ ask: !s.ask }),
+      replay: () => { this.setState({ ring: false }, () => setTimeout(() => this.setState({ ring: true }), 30)); },
+      byClick: () => { this.setState({ qIn: false }, () => setTimeout(() => this.setState({ qIn: true, q: s.q >= 48 ? 1 : s.q + 1 }), 20)); },
+      byKey: () => this.setState({ qIn: false, q: s.q >= 48 ? 1 : s.q + 1 }),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -118,6 +118,10 @@ Chosen from the mockups in `mockups/2026-11 search, test mode, branding/` (searc
   the PBS's ATC codes by `npm run dict:update` (`scripts/tools/medicines-build.mjs`), plus `../RAYDAR medicine
   extras.json` for aliases (US names, nicknames), herbal ingredients and RAYDAR's own groups (vaccines, live vaccines,
   medicinal cannabis, THC). The source files stay outside the repo; see the `raydar-medicines` skill.
+- **Common brands (2.13).** The PBS marks each medicine's original brand ("innovator"); `npm run dict:brands`
+  (`scripts/tools/medicines-brands.mjs`, also run by `dict:update` when `items.csv` is there) adds them to the
+  dictionary as `common`. Searching an ingredient shows "Common brand: Lipitor (+11 more)"; a generic brand shows
+  "Same as Lipitor and 10 other atorvastatin brands".
 - **Left panel, Prohibited list:** searching a brand, ingredient or misspelling shows what it is, the list item it
   falls under for the chosen study, the time window and the eSource wording, with "Add to med log"
   (`src/views/Medicines.jsx`).

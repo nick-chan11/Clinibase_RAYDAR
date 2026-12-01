@@ -13,16 +13,20 @@
 <style>
 body{margin:0}
 a{color:#00669c}a:hover{color:#0d3060}
-.m-light{--page:#ebf0f5;--surface:#ffffff;--surface2:#f5f8fb;--line:#d3dce6;--line-strong:#a9b7c6;--ink:#0f1e33;--ink2:#3f4f64;--ink3:#56657a;--head:#0d3060;--head-ink:#ffffff;--head-ink2:#b7cce4;--head-line:rgba(255,255,255,.22);--blue:#00aff5;--link:#00669c;--btn:#0070ad;--btn-ink:#ffffff;--sel:#e3f5fd;--sel-ink:#0d3060;--ok-bg:#e6f4da;--ok-ink:#2e6410;--ok-line:#86bc4f;--ok-dot:#4f9a1f;--warn-bg:#fdf0d9;--warn-ink:#7a4806;--warn-line:#e8a33a;--warn-dot:#e08a00;--bad-bg:#fce8e8;--bad-ink:#9b2222;--bad-line:#e88a8a;--bad-dot:#d63b3b;--say:#f2fafe;--say-line:#9fdcf7;--rec:#fff7e8;--rec-line:#efc77c;--shadow:0 1px 2px rgba(13,48,96,.06),0 4px 14px rgba(13,48,96,.06)}
-.m-dark{--page:#08111f;--surface:#111d31;--surface2:#17263f;--line:#26364f;--line-strong:#3b4d6a;--ink:#eef4fb;--ink2:#bcc9d9;--ink3:#96a6bb;--head:#0d3060;--head-ink:#ffffff;--head-ink2:#b7cce4;--head-line:rgba(255,255,255,.2);--blue:#00aff5;--link:#5fd0fb;--btn:#00aff5;--btn-ink:#04213a;--sel:#0b3552;--sel-ink:#eef4fb;--ok-bg:#16301a;--ok-ink:#a6db7a;--ok-line:#4f8a2c;--ok-dot:#7cc44a;--warn-bg:#362609;--warn-ink:#f6c46f;--warn-line:#a87420;--warn-dot:#f2a33a;--bad-bg:#3e1719;--bad-ink:#f6a7a7;--bad-line:#b24a4a;--bad-dot:#ef6b6b;--say:#0d2540;--say-line:#1f6f99;--rec:#2a2010;--rec-line:#8a6a2a;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.28)}
+.m-light{--page:#ebf0f5;--surface:#ffffff;--surface2:#f5f8fb;--line:#d3dce6;--line-strong:#a9b7c6;--ink:#0f1e33;--ink2:#3f4f64;--ink3:#56657a;--head:#0d3060;--head-ink:#ffffff;--head-ink2:#b7cce4;--head-line:rgba(255,255,255,.22);--blue:#00aff5;--link:#00669c;--btn:#0070ad;--btn-ink:#ffffff;--sel:#e3f5fd;--sel-ink:#0d3060;--ok-bg:#e6f4da;--ok-ink:#2e6410;--ok-line:#86bc4f;--ok-dot:#4f9a1f;--warn-bg:#fdf0d9;--warn-ink:#7a4806;--warn-line:#e8a33a;--warn-dot:#e08a00;--bad-bg:#fce8e8;--bad-ink:#9b2222;--bad-line:#e88a8a;--bad-dot:#d63b3b;--say:#f2fafe;--say-line:#9fdcf7;--rec:#fff7e8;--rec-line:#efc77c;--finish:#00aff5;--finish-ink:#04213a;--shadow:0 0 0 1px rgba(13,48,96,.03),0 1px 2px rgba(13,48,96,.06),0 8px 24px -6px rgba(13,48,96,.12)}
+.m-dark{--page:#08111f;--surface:#111d31;--surface2:#17263f;--line:#26364f;--line-strong:#3b4d6a;--ink:#eef4fb;--ink2:#bcc9d9;--ink3:#96a6bb;--head:#0d3060;--head-ink:#ffffff;--head-ink2:#b7cce4;--head-line:rgba(255,255,255,.2);--blue:#5fb5e7;--link:#7dcaeb;--btn:#5fb5e7;--btn-ink:#04213a;--sel:#0b3552;--sel-ink:#eef4fb;--ok-bg:#16301a;--ok-ink:#a6db7a;--ok-line:#4f8a2c;--ok-dot:#7cc44a;--warn-bg:#362609;--warn-ink:#f6c46f;--warn-line:#a87420;--warn-dot:#f2a33a;--bad-bg:#3e1719;--bad-ink:#f6a7a7;--bad-line:#b24a4a;--bad-dot:#ef6b6b;--say:#0d2540;--say-line:#1f6f99;--rec:#2a2010;--rec-line:#8a6a2a;--finish:#5fb5e7;--finish-ink:#04213a;--shadow:0 0 0 1px rgba(0,0,0,.16),0 1px 2px rgba(0,0,0,.16),0 12px 28px -6px rgba(0,0,0,.16)}
 .rd{font-family:"Fira Sans",system-ui,sans-serif;font-size:14px;line-height:1.5;color:var(--ink);background:var(--page)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
-.btn{font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:7px 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:34px;box-sizing:border-box}
-.hbtn{font:inherit;font-size:13px;font-weight:500;color:var(--head-ink);background:transparent;border:1px solid var(--head-line);border-radius:8px;padding:7px 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:34px;box-sizing:border-box}
+.btn{font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:7px 14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:34px;box-sizing:border-box}
+.hbtn{font:inherit;font-size:13px;font-weight:500;color:var(--head-ink);background:transparent;border:1px solid var(--head-line);border-radius:8px;padding:7px 14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:34px;box-sizing:border-box}
 .chip{font:inherit;font-size:12.5px;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer}
 .kbd{font-size:11px;font-weight:600;border:1px solid var(--line-strong);border-radius:5px;padding:0 5px;color:var(--ink2);background:var(--surface2)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%}
 .lab{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+button{transition:transform 150ms cubic-bezier(.32,.72,0,1),background-color 120ms ease,border-color 120ms ease}
+button:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover,.chip:hover{border-color:var(--blue)}.hbtn:hover{background:rgba(255,255,255,.08)}}
+@media (prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
 </style>
 </helmet>
@@ -33,6 +37,7 @@ a{color:#00669c}a:hover{color:#0d3060}
     <span style="width: 1px; height: 26px; background: var(--head-line);"></span>
     <span style="font-size: 22px; font-weight: 700; color: var(--head-ink); letter-spacing: .01em;">RAYDAR <span style="color: #5fd0fb;">2.13</span></span>
     <span style="display: inline-flex; align-items: center; gap: 8px; color: var(--head-ink); font-size: 13.5px; border: 1px solid var(--head-line); border-radius: 8px; padding: 6px 12px;"><span class="mono" style="color: var(--head-ink);">p123456_0000</span><span style="color: var(--head-ink2);">· D7260C00015 (EMBOLD)</span></span>
+    <button class="hbtn" type="button" style="color: #ffb3b3; border-color: transparent;">Discard</button>
     <span style="flex-grow: 1;"></span>
     <button class="hbtn" type="button">Compare dates</button>
     <button class="hbtn" type="button">Tools</button>
@@ -40,7 +45,7 @@ a{color:#00669c}a:hover{color:#0d3060}
     <button class="hbtn" type="button" aria-label="Dark mode">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"></path></svg>
     </button>
-    <button type="button" style="font: inherit; font-size: 14px; font-weight: 600; background: #00aff5; color: #04213a; border: 0; border-radius: 8px; padding: 8px 16px; min-height: 36px; cursor: pointer;">Finish call</button>
+    <button type="button" style="font: inherit; font-size: 14px; font-weight: 600; background: var(--finish); color: var(--finish-ink); border: 0; border-radius: 8px; padding: 8px 18px; min-height: 36px; cursor: pointer;">Finish call</button>
   </header>
 
   <nav aria-label="Steps" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;">
@@ -87,7 +92,7 @@ a{color:#00669c}a:hover{color:#0d3060}
           <div class="lab" style="color: var(--link); display: flex; align-items: center; gap: 6px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>Say
           </div>
-          <p style="margin: 8px 0 0; font-size: 24px; line-height: 1.35; font-weight: 600; color: var(--ink);">This study will be conducted in Camberwell. Is this feasible for you to travel to?</p>
+          <p style="margin: 8px 0 0; font-size: 24px; line-height: 1.25; font-weight: 600; color: var(--ink);">This study will be conducted in Camberwell. Is this feasible for you to travel to?</p>
         </section>
         <section style="flex: 1 1 320px; background: var(--rec); border: 1px solid var(--rec-line); border-radius: 12px; padding: 14px 18px;">
           <div class="lab" style="color: var(--warn-ink);">Recruiter only · from the eSource</div>
@@ -168,13 +173,20 @@ a{color:#00669c}a:hover{color:#0d3060}
           <button type="button" style="font: inherit; font-size: 13px; border: 0; padding: 7px; background: var(--sel); color: var(--sel-ink); font-weight: 600;">Medications (39)</button>
           <button type="button" style="font: inherit; font-size: 13px; border: 0; border-left: 1px solid var(--line-strong); padding: 7px; background: var(--surface); color: var(--ink);">Conditions (20)</button>
         </span>
-        <div style="border: 2px solid var(--blue); border-radius: 8px; padding: 0 10px; height: 38px; display: flex; align-items: center; background: var(--surface);"><span style="color: var(--ink);">quetiap</span></div>
+        <div style="border: 2px solid var(--blue); border-radius: 8px; padding: 0 10px; height: 38px; display: flex; align-items: center; background: var(--surface);"><span style="color: var(--ink);">atorva</span></div>
         <div style="margin-top: 6px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden;">
-          <div style="padding: 9px 12px; background: var(--sel); display: flex; flex-direction: column; gap: 2px;">
-            <div style="display: flex; align-items: center; gap: 8px;"><strong>Quetiapine</strong><span style="font-size: 12px; color: var(--ink3);">ingredient</span><span style="flex-grow: 1;"></span><span style="font-size: 12px; font-weight: 600; color: var(--bad-ink); background: var(--bad-bg); border: 1px solid var(--bad-line); border-radius: 999px; padding: 0 9px;">Excluded</span></div>
-            <div style="font-size: 12.5px; color: var(--ink2);">Antipsychotics · Diazepines, oxazepines, thiazepines and oxepines</div>
+          <div style="padding: 10px 12px; background: var(--sel); box-shadow: inset 3px 0 0 var(--blue); display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;"><strong>Atorvastatin</strong><span style="font-size: 12px; color: var(--ink3);">ingredient</span><span style="flex-grow: 1;"></span><span style="font-size: 12px; font-weight: 600; color: var(--warn-ink); background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 999px; padding: 0 9px;">Doctor check</span></div>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <span style="display: inline-flex; align-items: baseline; gap: 6px; font-size: 12.5px; border: 1px solid var(--line-strong); border-radius: 6px; padding: 2px 8px; background: var(--surface);"><span style="font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink3);">Drug class</span>HMG CoA reductase inhibitors</span>
+              <span style="display: inline-flex; align-items: baseline; gap: 6px; font-size: 12.5px; border: 1px solid var(--line-strong); border-radius: 6px; padding: 2px 8px; background: var(--surface);"><span style="font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink3);">Common brand</span><strong style="font-weight: 600;">Lipitor</strong><span style="color: var(--ink3);">(+11 more)</span></span>
+            </div>
+            <div style="font-size: 12.5px; border-left: 3px solid var(--warn-line); padding: 2px 0 2px 9px;"><strong style="font-weight: 600;">Have you ever been on any medication ending in "statin"?</strong> <span style="color: var(--ink2);">· ever used</span></div>
           </div>
-          <div style="padding: 9px 12px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 8px;"><strong>Seroquel</strong><span style="font-size: 12px; color: var(--ink3);">brand · quetiapine</span><span style="flex-grow: 1;"></span><span style="font-size: 12px; font-weight: 600; color: var(--bad-ink); background: var(--bad-bg); border: 1px solid var(--bad-line); border-radius: 999px; padding: 0 9px;">Excluded</span></div>
+          <div style="padding: 9px 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px;">
+            <div style="display: flex; align-items: center; gap: 8px;"><strong>Lorstat</strong><span style="font-size: 12px; color: var(--ink3);">brand · atorvastatin</span><span style="flex-grow: 1;"></span><span style="font-size: 12px; font-weight: 600; color: var(--warn-ink); background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 999px; padding: 0 9px;">Doctor check</span></div>
+            <div style="font-size: 12.5px; color: var(--ink2);">Same as Lipitor and 10 other atorvastatin brands</div>
+          </div>
         </div>
       </section>
     </aside>

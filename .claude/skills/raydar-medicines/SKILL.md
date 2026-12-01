@@ -18,6 +18,7 @@ How it's built (`raydar-app/scripts/tools/medicines-build.mjs`):
 | `amt-items.csv` (PBS) | PBS item → AMT ids | outside the repo |
 | `item-atc-relationships.csv` (PBS) | PBS item → ATC drug-group code | outside the repo |
 | `atc-codes.csv` (PBS) | ATC code → group name, level, parent | outside the repo |
+| `items.csv` (PBS) | original ("innovator") brands → common brands (Lipitor for atorvastatin) | outside the repo |
 | `RAYDAR medicine extras.json` | hand-kept: aliases, herbal ingredients, RAYDAR's own groups, live-vaccine corrections, group words | repo root |
 
 By default the build reads the four source files from the folder that holds the repo (`Clinibase RAYDAR/`).
@@ -25,13 +26,16 @@ Never copy them into the repo.
 
 ## Monthly refresh
 
-1. Download the new AMT flat file from NCTS (healthterminologies.gov.au, Clinibase account) and the three PBS files
-   from the same PBS schedule month. Put them in `Clinibase RAYDAR/` (replace the old PBS files; keep one AMT file).
+1. Download the new AMT flat file from NCTS (healthterminologies.gov.au, Clinibase account) and the four PBS files
+   (`amt-items.csv`, `item-atc-relationships.csv`, `atc-codes.csv`, `items.csv`) from the same PBS schedule month. Put them in `Clinibase RAYDAR/` (replace the old PBS files; keep one AMT file).
 2. From `raydar-app/`: `npm run dict:update`. Read the report:
    - a warning that the PBS files come from different schedules → download them again from one month;
    - names added or removed, ingredients that changed group: check any that appear on a live study's list
      (`npm run study:report` lists them);
    - "To fix in RAYDAR medicine extras.json" lines → fix them.
+   - "Common brands: N" → the original brands were added. Without `items.csv` they're left out (a warning says so).
+     To add them to the dictionary as it is, without a full rebuild: `npm run dict:brands -- --items <path to items.csv>`
+     (it must be the same PBS schedule as the dictionary).
 3. `npm run test:medicines`, then the release skill (`raydar-release`) to rebuild and test the RAYDAR files.
 4. If the studies folder is in use, copy the new `RAYDAR medicines.json` into it too: a RAYDAR file uses the folder's
    copy only when it's at least as new as its own.

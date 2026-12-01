@@ -1,7 +1,7 @@
 // npm run test:medicines: the medicines dictionary and prohibited-item matching, without a browser.
 import path from 'node:path';
 import { convert } from '../../src/esource/convert.js';
-import { resolve, suggest, close, describe, ingName, dictVersion } from '../../src/medicines/dict.js';
+import { resolve, suggest, close, describe, ingName, dictVersion, commonBrands, isCommon } from '../../src/medicines/dict.js';
 import { prefill, checkMed, checkHx, readWindow, readDate, readMg, itemKey } from '../../src/medicines/items.js';
 import { readJson, esourceFiles, ESOURCE_DIR } from '../tools/lib/common.mjs';
 import { splitLine, matchName } from '../../src/medicines/list.js';
@@ -24,6 +24,16 @@ ok(suggest('tegratol').some((x) => x.name === 'tegretol'), 'typing tegratol sugg
 ok(/HMG CoA reductase/.test(describe(resolve('Lipitor'))), 'Lipitor is a statin', describe(resolve('Lipitor')));
 ok(/contains THC/.test(describe(resolve('Curaleaf Sunburst'))), 'Curaleaf Sunburst is THC cannabis', describe(resolve('Curaleaf Sunburst')));
 ok(resolve('the weather today') === null, 'ordinary words are not medicines', resolve('the weather today'));
+
+/* 2.13: common brands, from the PBS original-brand marker (npm run dict:brands) */
+const cb = (q) => commonBrands(resolve(q).ings);
+ok(String(cb('atorvastatin')) === 'Lipitor', 'atorvastatin: common brand Lipitor', cb('atorvastatin'));
+ok(String(cb('sertraline')) === 'Zoloft', 'sertraline: common brand Zoloft', cb('sertraline'));
+ok(String(cb('semaglutide')) === 'Ozempic', 'semaglutide: common brand Ozempic', cb('semaglutide'));
+ok(cb('metformin').includes('Diabex'), 'metformin: common brand Diabex', cb('metformin'));
+ok(cb('paracetamol').includes('Panadol'), 'paracetamol: common brand Panadol', cb('paracetamol'));
+ok(isCommon('lipitor') && !isCommon('lorstat'), 'Lipitor is the original atorvastatin brand, Lorstat is not');
+ok(!isCommon('panadol allergy sinus'), 'Panadol Allergy Sinus is not counted as plain Panadol');
 
 /* reading the eSource wording */
 ok(JSON.stringify(readWindow('Receipt of antibiotics within the past 6 weeks')) === '{"k":"in","n":6,"u":"w"}', 'window: past 6 weeks', readWindow('Receipt of antibiotics within the past 6 weeks'));

@@ -4,7 +4,7 @@
    - MedLookup: the left panel's prohibited-list search, for a medicine name (brand, ingredient or misspelling) */
 import { useState, useId, useEffect } from 'react';
 import { S, upd, EF } from '../engine/store.js';
-import { resolve, suggest, close, describe, cap, norm, lookupList, classOf, sameAs, ingName } from '../medicines/dict.js';
+import { resolve, suggest, close, describe, cap, norm, lookupList, classOf, sameAs, ingName, commonBrands, isCommon } from '../medicines/dict.js';
 import { checkMed, windowWords } from '../medicines/items.js';
 import { Ic, B } from './ui.jsx';
 
@@ -156,6 +156,15 @@ export function lookupKeyDown(e) {
 
 const RES_PILL = (m) => (m ? <span className={'pill bdg ' + BADGE[m.o][0]}>{BADGE[m.o][1]}</span> : <span className="pill bdg" style={{ background: 'var(--surface-1)' }}>Not on the list</span>);
 
+/** Other brands of the same medicine: the common (original) brand first ("Lipitor and 11 other atorvastatin brands") */
+function sameWords(others, ings) {
+  const top = commonBrands(ings).filter((b) => others.some((o) => isCommon(o) && o.startsWith(b.toLowerCase())));
+  const rest = others.filter((o) => !(isCommon(o) && top.some((b) => o.startsWith(b.toLowerCase()))));
+  if (others.length <= 3) return [...top, ...rest.map(cap)].join(', ');
+  const what = ings.map(ingName).join(' + ');
+  return top.length ? top.join(', ') + ' and ' + rest.length + ' other ' + what + ' brand' + (rest.length === 1 ? '' : 's') : others.length + ' other ' + what + ' brands';
+}
+
 function Tag({ k, children }) {
   return <span className="ltag"><i>{k}</i>{children}</span>;
 }
@@ -168,6 +177,9 @@ function LookRow({ x, on, study, onPick, id }) {
   const sub = x.type === 'i' ? cls[0] : ings.map(ingName).join(' + ') + (ings.length === 1 && cls[0] ? ' · ' + cls[0] : '');
   const logged = S.log.some((e) => norm(e.n) === x.name);
   const others = x.type !== 'i' ? sameAs(ings, x.name) : [];
+  // 2.13: an ingredient names its common (original) brands, and how many other brands it comes as
+  const common = x.type === 'i' ? commonBrands(ings) : [];
+  const allBrands = common.length ? sameAs(ings, '').length : 0, commonKeys = common.length ? sameAs(ings, '').filter(isCommon).length : 0;
   return (
     <div id={id} role="option" aria-selected={on} className={'lrow' + (on ? ' on' : '')} onMouseDown={(e) => { e.preventDefault(); onPick(); }}>
       <div className="lrow-h">
@@ -179,7 +191,8 @@ function LookRow({ x, on, study, onPick, id }) {
           <div className="ltags">
             {x.type !== 'i' && ings.length ? <Tag k={ings.length > 1 ? 'Active ingredients' : 'Active ingredient'}>{ings.map(ingName).join(' + ')}</Tag> : null}
             {cls.some(Boolean) ? <Tag k="Drug class">{ings.length > 1 ? ings.map((i, j) => ingName(i) + ': ' + (cls[j] || 'not classed')).join(' · ') : cls[0]}</Tag> : null}
-            {others.length ? <Tag k="Same as">{others.length <= 3 ? others.map(cap).join(', ') : others.length + ' other ' + ings.map(ingName).join(' + ') + ' brands'}</Tag> : null}
+            {x.type === 'i' && common.length ? <Tag k={common.length > 1 ? 'Common brands' : 'Common brand'}>{common.join(', ')}{allBrands > commonKeys ? <span className="mut"> (+{allBrands - commonKeys} more)</span> : null}</Tag> : null}
+            {others.length ? <Tag k="Same as">{sameWords(others, ings)}</Tag> : null}
           </div>
           {m ? (
             <div className={'lhit ' + (m.o === 'd' ? 'd' : '')}>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RAYDAR identity check</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#00669c}a:hover{color:#0d3060}
+.m-light{--page:#ebf0f5;--surface:#ffffff;--surface2:#f5f8fb;--line:#d3dce6;--line-strong:#a9b7c6;--ink:#0f1e33;--ink2:#3f4f64;--ink3:#56657a;--head:#0d3060;--head-ink:#ffffff;--head-ink2:#b7cce4;--head-line:rgba(255,255,255,.22);--blue:#00aff5;--link:#00669c;--btn:#0070ad;--btn-ink:#ffffff;--sel:#e3f5fd;--sel-ink:#0d3060;--ok-bg:#e6f4da;--ok-ink:#2e6410;--ok-line:#86bc4f;--ok-dot:#4f9a1f;--warn-bg:#fdf0d9;--warn-ink:#7a4806;--warn-line:#e8a33a;--warn-dot:#e08a00;--bad-bg:#fce8e8;--bad-ink:#9b2222;--bad-line:#e88a8a;--bad-dot:#d63b3b;--say:#f2fafe;--say-line:#9fdcf7;--rec:#fff7e8;--rec-line:#efc77c;--finish:#00aff5;--finish-ink:#04213a;--shadow:0 0 0 1px rgba(13,48,96,.03),0 1px 2px rgba(13,48,96,.06),0 8px 24px -6px rgba(13,48,96,.12)}
+.m-dark{--page:#08111f;--surface:#111d31;--surface2:#17263f;--line:#26364f;--line-strong:#3b4d6a;--ink:#eef4fb;--ink2:#bcc9d9;--ink3:#96a6bb;--head:#0d3060;--head-ink:#ffffff;--head-ink2:#b7cce4;--head-line:rgba(255,255,255,.2);--blue:#5fb5e7;--link:#7dcaeb;--btn:#5fb5e7;--btn-ink:#04213a;--sel:#0b3552;--sel-ink:#eef4fb;--ok-bg:#16301a;--ok-ink:#a6db7a;--ok-line:#4f8a2c;--ok-dot:#7cc44a;--warn-bg:#362609;--warn-ink:#f6c46f;--warn-line:#a87420;--warn-dot:#f2a33a;--bad-bg:#3e1719;--bad-ink:#f6a7a7;--bad-line:#b24a4a;--bad-dot:#ef6b6b;--say:#0d2540;--say-line:#1f6f99;--rec:#2a2010;--rec-line:#8a6a2a;--finish:#5fb5e7;--finish-ink:#04213a;--shadow:0 0 0 1px rgba(0,0,0,.16),0 1px 2px rgba(0,0,0,.16),0 12px 28px -6px rgba(0,0,0,.16)}
+.rd{font-family:"Fira Sans",system-ui,sans-serif;font-size:14px;line-height:1.5;color:var(--ink);background:var(--page)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.btn{font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:7px 14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:34px;box-sizing:border-box}
+.hbtn{font:inherit;font-size:13px;font-weight:500;color:var(--head-ink);background:transparent;border:1px solid var(--head-line);border-radius:8px;padding:7px 14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:34px;box-sizing:border-box}
+.chip{font:inherit;font-size:12.5px;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer}
+.kbd{font-size:11px;font-weight:600;border:1px solid var(--line-strong);border-radius:5px;padding:0 5px;color:var(--ink2);background:var(--surface2)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%}
+.lab{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+button{transition:transform 150ms cubic-bezier(.32,.72,0,1),background-color 120ms ease,border-color 120ms ease}
+button:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover,.chip:hover{border-color:var(--blue)}.hbtn:hover{background:rgba(255,255,255,.08)}}
+@media (prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld>span{font-size:13px;font-weight:500;color:var(--ink2)}
+.inp{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;height:38px;padding:0 12px;box-sizing:border-box;width:100%;transition:border-color 120ms ease,box-shadow 120ms ease}
+.inp::placeholder{color:var(--ink3)}
+.inp:focus,.inp.focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px var(--sel)}
+.req{color:var(--bad-ink)}
+.m-light{--tm:#a10663;--tm-line:#dd0881}.m-dark{--tm:#ff9fd4;--tm-line:#e0459c}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+</style>
+</helmet>
+<div class="{{rootClass}}" style="min-height: 900px; box-sizing: border-box; padding: 18px 24px 32px; display: flex; flex-direction: column; gap: 14px;">
+
+  <header style="background: var(--head); border-radius: 14px; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; box-shadow: var(--shadow); border-bottom: 3px solid var(--blue);">
+    <img src="/_blob/9951979118e7f583521354dc2d89b500" alt="Clinibase" style="height: 26px; width: auto;">
+    <span style="width: 1px; height: 26px; background: var(--head-line);"></span>
+    <span style="font-size: 22px; font-weight: 700; color: var(--head-ink); letter-spacing: .01em;">RAYDAR <span style="color: #5fd0fb;">2.13</span></span>
+    <span style="color: var(--head-ink2); font-size: 13.5px; border: 1px solid var(--head-line); border-radius: 8px; padding: 6px 12px;">Call 1 · no participant yet</span>
+    <span style="display: inline-flex; align-items: center; gap: 8px; color: var(--head-ink2); font-size: 13px;">Site
+      <span style="display: inline-flex; border: 1px solid var(--head-line); border-radius: 8px; overflow: hidden;">
+        <button type="button" style="font: inherit; font-size: 13px; border: 0; padding: 6px 12px; background: rgba(255,255,255,.14); color: var(--head-ink); font-weight: 600;">All</button>
+        <button type="button" style="font: inherit; font-size: 13px; border: 0; border-left: 1px solid var(--head-line); padding: 6px 12px; background: transparent; color: var(--head-ink);">Melbourne</button>
+        <button type="button" style="font: inherit; font-size: 13px; border: 0; border-left: 1px solid var(--head-line); padding: 6px 12px; background: transparent; color: var(--head-ink);">Sydney</button>
+      </span>
+    </span>
+    <span style="flex-grow: 1;"></span>
+    <button class="hbtn" type="button">Compare dates</button>
+    <button class="hbtn" type="button">Tools</button>
+    <button class="hbtn" type="button">Guide</button>
+    <button class="hbtn" type="button" aria-label="Dark mode">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"></path></svg>
+    </button>
+    <button type="button" style="font: inherit; font-size: 14px; font-weight: 600; background: var(--finish); color: var(--finish-ink); border: 0; border-radius: 8px; padding: 8px 18px; min-height: 36px; cursor: pointer;">Finish call</button>
+  </header>
+
+  <nav aria-label="Steps" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;">
+    <div style="display: flex; align-items: center; gap: 8px; padding: 8px 4px; border-bottom: 3px solid var(--blue); color: var(--ink); font-weight: 700;">
+      <span style="width: 22px; height: 22px; border-radius: 50%; background: var(--head); color: #ffffff; font-size: 12px; display: inline-flex; align-items: center; justify-content: center;">1</span>Identity
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; padding: 8px 4px; border-bottom: 3px solid var(--line); color: var(--ink3); font-weight: 500;">
+      <span style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line-strong); font-size: 12px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">2</span>Quick check
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; padding: 8px 4px; border-bottom: 3px solid var(--line); color: var(--ink3); font-weight: 500;">
+      <span style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line-strong); font-size: 12px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">3</span>Pre-screen
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; padding: 8px 4px; border-bottom: 3px solid var(--line); color: var(--ink3); font-weight: 500;">
+      <span style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line-strong); font-size: 12px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">4</span>Finish
+    </div>
+  </nav>
+
+  <div style="background: var(--sel); color: var(--sel-ink); border-radius: 10px; padding: 9px 14px; font-size: 13.5px;"><strong>Start here.</strong> Check the PID and date of birth against their profile, then press <strong>Enter</strong>.</div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+    <main class="card" style="flex: 999 1 640px; min-width: 0; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <h1 style="margin: 0; font-size: 18px; line-height: 1.3; font-weight: 600;">Confirm who you're speaking to</h1>
+          <p style="margin: 0; font-size: 13.5px; color: var(--ink2);">Check against their profile. Only the PID is saved to any file.</p>
+        </div>
+        <button class="btn" type="button">Resume a callback PDF</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px;">
+        <label class="fld"><span>Clinibase PID</span><input class="inp focus mono" type="text" value="p123456_0000" style="font-size: 14px;"></label>
+        <label class="fld"><span>Date of birth</span><input class="inp" type="text" placeholder="dd/mm/yyyy"></label>
+        <label class="fld"><span>Full name <span class="req">*</span></span><input class="inp" type="text"></label>
+        <label class="fld"><span>Phone number <span class="req">*</span></span><input class="inp" type="tel"></label>
+        <label class="fld"><span>Email <span class="req">*</span></span><input class="inp" type="email"></label>
+        <label class="fld"><span>Postcode <span style="font-weight: 400; color: var(--ink3);">(optional, for travel time)</span></span>
+          <span style="display: flex; gap: 8px; align-items: center;"><input class="inp" type="text" inputmode="numeric" style="width: 110px;"><span style="font-size: 12.5px; color: var(--ink3);">4 digits shows Check travel</span></span>
+        </label>
+      </div>
+
+      <p style="margin: 0; display: flex; gap: 8px; font-size: 12.5px; color: var(--ink2); text-align: left;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+        <span>Name, phone and email stay on this screen to check against the CTMS profile. They are never saved to the PDF, the callback file or the Dr enquiry, and clear when the call ends. Only the postcode is sent to Google Maps, when you check travel.</span>
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label style="display: inline-flex; align-items: center; gap: 10px; font-size: 14px;"><input type="checkbox" style="width: 18px; height: 18px; margin: 0; accent-color: var(--btn);">Name, phone and email match the profile</label>
+        <span style="font-size: 12.5px; color: var(--warn-ink); padding-left: 28px;">Still needed: full name, phone number, email. You can carry on, but fill these in before booking.</span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button type="button" style="font: inherit; font-size: 14px; font-weight: 600; background: var(--btn); color: var(--btn-ink); border: 0; border-radius: 8px; padding: 9px 18px; min-height: 38px; cursor: pointer;">Confirm identity</button>
+        <span class="kbd">Enter</span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px; font-size: 13px; color: var(--ink2);">
+        <span style="flex: 1 1 300px;"><strong style="color: var(--ink); font-weight: 600;">Just looking around?</strong> Explore any study without a participant: no identity, date or study-info checks.</span>
+        <button type="button" style="font: inherit; font-size: 13px; font-weight: 500; color: var(--tm); background: var(--surface); border: 1px solid var(--tm-line); border-radius: 8px; padding: 7px 14px; cursor: pointer;">Explore in test mode</button>
+      </div>
+    </main>
+
+    <aside style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+      <section class="card" style="padding: 14px 16px;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600;">Pivotable studies</h2>
+          <span style="font-size: 12.5px; color: var(--ink3);">0 · 23 · 2</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line);">
+          <div style="flex-grow: 1; min-width: 0;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;"><span class="dot" style="background: var(--warn-dot);"></span><span class="mono" style="font-weight: 600;">D7260C00015 (EMBOLD)</span><span style="font-size: 12px; font-weight: 500; color: var(--ok-ink); background: var(--ok-bg); border-radius: 999px; padding: 1px 9px;">Emeritus Melbourne</span></div>
+            <div style="font-size: 13px; color: var(--warn-ink);">Ask about age and BMI</div>
+            <div style="font-size: 12.5px; color: var(--ink3);">Earliest Day 1 <a href="#">4 Dec</a></div>
+          </div>
+          <button class="btn" type="button">Start</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line);">
+          <div style="flex-grow: 1; min-width: 0;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;"><span class="dot" style="background: var(--warn-dot);"></span><span class="mono" style="font-weight: 600;">FB102-701 MEL</span><span style="font-size: 12px; font-weight: 500; color: var(--ok-ink); background: var(--ok-bg); border-radius: 999px; padding: 1px 9px;">Emeritus Melbourne</span></div>
+            <div style="font-size: 13px; color: var(--warn-ink);">Ask about age and alopecia areata</div>
+            <div style="font-size: 12.5px; color: var(--ink3);">Earliest Day 1 <a href="#">4 Dec</a></div>
+          </div>
+          <button class="btn" type="button">Start</button>
+        </div>
+        <button class="btn" type="button" style="width: 100%; justify-content: center; margin-top: 4px;">Show all 25</button>
+      </section>
+      <section class="card" style="padding: 14px 16px;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600;">Meds and history</h2>
+          <span style="font-size: 12.5px; color: var(--ink3);">0 meds · 0 OTC · 0 hx</span>
+        </div>
+        <p style="margin: 0 0 10px; font-size: 13px; color: var(--ink2);">Nothing logged yet. Items follow you through the call.</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+          <button class="btn" type="button" style="justify-content: center;">+ Add items</button>
+          <button class="btn" type="button" style="justify-content: center; background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink);">Dr enquiry</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mode = this.props.mode ?? 'light';
+    return { rootClass: 'rd m-' + mode };
+  }
+}
+</script>
+</body>
+</html>

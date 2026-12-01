@@ -4,14 +4,14 @@
    A studies folder can carry a newer dictionary; useDictionary() swaps it in. */
 import BUILT from '../../../RAYDAR medicines.json';
 
-let D = null, IDX = null, SAME = null;
+let D = null, IDX = null, SAME = null, COMMON = null;
 const RES = new Map(); // name lookups, cleared when the dictionary changes
 const listeners = new Set();
 export const onDictionaryChange = (f) => { listeners.add(f); return () => listeners.delete(f); };
 
 export function useDictionary(d) {
   if (!d || !d.names || !d.ing || !d.groups) return false;
-  D = d; IDX = null; SAME = null; RES.clear();
+  D = d; IDX = null; SAME = null; COMMON = null; RES.clear();
   listeners.forEach((f) => { try { f(); } catch (e) { console.error(e); } });
   return true;
 }
@@ -191,6 +191,22 @@ export function sameAs(ii, but) {
   const key = ii.slice().sort((a, b) => a - b).join(',');
   return (SAME.get(key) || []).filter((k) => k !== but);
 }
+
+/** 2.13: common brands, from the PBS original ("innovator") brand marker (`npm run dict:brands`).
+    commonBrands(ii): the original brands with exactly these active ingredients, as the PBS writes them ("Lipitor").
+    isCommon(name): a dictionary name that is one of them ("lipitor 40"). Empty when the dictionary has none. */
+function commonIndex() {
+  if (COMMON) return COMMON;
+  COMMON = { bySet: new Map(), names: new Set() };
+  Object.entries(D.common || {}).forEach(([shown, v]) => {
+    const key = (v[0] || []).slice().sort((a, b) => a - b).join(',');
+    (COMMON.bySet.get(key) || COMMON.bySet.set(key, []).get(key)).push(shown);
+    (v[1] || []).forEach((n) => COMMON.names.add(n));
+  });
+  return COMMON;
+}
+export const commonBrands = (ii) => commonIndex().bySet.get((ii || []).slice().sort((a, b) => a - b).join(',')) || [];
+export const isCommon = (name) => commonIndex().names.has(name);
 
 /** What the search box suggests: names starting with what's typed (pre), then close spellings (close) */
 export function lookupList(q, n = 40) {
