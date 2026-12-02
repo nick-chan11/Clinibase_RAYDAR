@@ -1,0 +1,508 @@
+{
+ "_about": "RAYDAR 2.14 ready-made sets, copied from the eSource files (wording untouched): contraception from EMBOLD (women) and EQ (men); conclusion and referral, and the holiday question, from EMBOLD. Made by a one-off script; edit with care.",
+ "contraception": [
+  {
+   "type": "radiogroup",
+   "name": "Contraception Consent",
+   "title": "The next few questions will be regarding contraception. Is that okay?",
+   "hideNumber": false,
+   "choices": [
+    {
+     "value": "Item 1",
+     "text": "Yes - Continue ✅"
+    },
+    {
+     "value": "Item 2",
+     "text": "No - Exclude 🛑"
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "name": "Female Contraception Panel",
+   "visibleIf": "{SEX} = '{F}' and {Contraception Consent} = 'Item 1'",
+   "elements": [
+    {
+     "type": "radiogroup",
+     "name": "Pregnant",
+     "title": "Are you pregnant, breastfeeding or planning to become pregnant?",
+     "hideNumber": false,
+     "showCommentArea": true,
+     "choices": [
+      {
+       "value": "Item 1",
+       "text": "No - Continue ✅"
+      },
+      {
+       "value": "Item 2",
+       "text": "Yes - Exclude 🛑"
+      }
+     ]
+    },
+    {
+     "type": "radiogroup",
+     "name": "POCBP Confirmation",
+     "title": "Are you able to fall pregnant?",
+     "hideNumber": false,
+     "showCommentArea": true,
+     "choices": [
+      {
+       "value": "Item 1",
+       "text": "No - Continue ✅"
+      },
+      {
+       "value": "Item 2",
+       "text": "Yes - Continue ✅"
+      }
+     ]
+    },
+    {
+     "type": "radiogroup",
+     "name": "Infertility Option",
+     "title": "Which of the following applies to you?",
+     "hideNumber": false,
+     "choices": [
+      {
+       "value": "Item 1",
+       "text": "Infertile due to surgery - Continue ✅"
+      },
+      {
+       "value": "Item 2",
+       "text": "Postmenopausal, with cessation of menses for at least 12 months - Continue ✅"
+      },
+      {
+       "value": "Item 4",
+       "text": "None of the above - Continue ✅"
+      }
+     ],
+     "visibleIf": "{POCBP Confirmation} = 'Item 1'"
+    },
+    {
+     "type": "html",
+     "name": "Infertility Info",
+     "startWithNewLine": false,
+     "hideNumber": false,
+     "html": "<p>&nbsp;</p><p>“Infertility due to <span style=\"color:green;\"><strong>surgery</strong></span>” refers to:</p><ul><li data-list-item-id=\"e051dc1e7e3cecb5b1d2db5ac2f486d2f\"><span style=\"color:green;\"><strong>Hysterectomy</strong></span> - Removal of uterus</li><li data-list-item-id=\"ee93d64e3696e1690693e6e74032536e0\"><span style=\"color:green;\"><strong>Bilateral oophorectomy</strong></span> - Removal of both ovaries</li><li data-list-item-id=\"edef770c09a065f476d317f9fcf30d04b\"><span style=\"color:green;\"><strong>Bilateral salpingectomy</strong></span> - Removal of both Fallopian tubes</li></ul><p>&nbsp;</p><p>\"<span style=\"color:#ffc107;\"><strong>Permanent infertility</strong></span> due to <span style=\"color:#ffc107;\"><strong>alternate medical cause</strong></span><strong>\"</strong> includes things like:</p><ul><li data-list-item-id=\"e1b12b29527b730681e831033f1186406\"><span style=\"color:#ffc107;\"><strong>Mullerian agenesis</strong></span> - Improper development of uterus and cervix from birth</li><li data-list-item-id=\"eae92d6c972312d1a9b07d9e479e72b1e\"><span style=\"color:#ffc107;\"><strong>Gonadal dysgenesis</strong></span> - Improper development of ovaries from birth</li></ul><p>&nbsp;</p><p>If a PT has something like this, it will likely be a doctor's enquiry. Check with TL and TST too though.</p>",
+     "visibleIf": "{POCBP Confirmation} = 'Item 1'"
+    },
+    {
+     "type": "radiogroup",
+     "name": "POCBP Options",
+     "title": "Can you please tell me if any of these apply to you?",
+     "hideNumber": false,
+     "choices": [
+      {
+       "value": "Item 1",
+       "text": "Abstinent as your preferred and usual lifestyle choice (abstinence can only be applied if it’s a lifestyle choice and not due to current circumstances such as being single and could potentially meet someone etc) - Continue ✅"
+      },
+      {
+       "value": "Item 2",
+       "text": "In a same sex relationship as your preferred and usual lifestyle choice - Continue ✅"
+      },
+      {
+       "value": "Item 3",
+       "text": "Currently using contraception - Continue ✅"
+      },
+      {
+       "value": "Item 4",
+       "text": "None - Exclude 🛑"
+      }
+     ],
+     "visibleIf": "{POCBP Confirmation} = 'Item 2' or {Infertility Option} = 'Item 4'"
+    },
+    {
+     "type": "radiogroup",
+     "name": "Abstinence Commitment",
+     "title": "Now, this study includes a requirement related to contraception. If you are currently abstinent, the study would ask that you remain so for the duration of the study due to the risks of an untested drug on a baby. Would that be okay with you?",
+     "hideNumber": false,
+     "showCommentArea": true,
+     "commentText": "Comments",
+     "choices": [
+      {
+       "value": "Item 1",
+       "text": "Yes - continue to screen ✅"
+      },
+      {
+       "value": "Item 2",
+       "text": "No - unwilling to continue abstinence - please exclude 🛑"
+      }
+     ],
+     "visibleIf": "{POCBP Options} = 'Item 1'"
+    },
+    {
+     "type": "radiogroup",
+     "name": "Contraceptive Method",
+     "title": "Which method of  highly effective contraception are you using?",
+     "description": "Needs to have been on the contraception for at least 1 month",
+     "hideNumber": false,
+     "showCommentArea": true,
+     "commentText": "Please note down how longs, and dose and frequency if possible",
+     "choices": [
+      {
+       "value": "Item 1",
+       "text": "1) Copper intrauterine device (IUD) - Continue ✅"
+      },
+      {
+       "value": "Item 4",
+       "text": "2) Bilateral tubal occlusion (including ligation) - Continue ✅"
+      },
+      {
+       "value": "Item 5",
+       "text": "3) Vasectomised male partner (if only partner) - Continue ✅"
+      },
+      {
+       "value": "Item 9",
+       "text": "4) Azoospermic (cannot release sperm) male partner (if only partner) due to a medical cause - Check with TST ⚠️"
+      },
+      {
+       "value": "Item 2",
+       "text": "5) Hormonal IUD AKA IUS - Continue ✅"
+      },
+      {
+       "value": "Item 3",
+       "text": "6) Oral/injectable/implantable progestogen-only contraception (ex. Implanon, \"minipill\") - Continue ✅"
+      },
+      {
+       "value": "Item 7",
+       "text": "7) Combined oral contraceptive pill (ex. \"the pill\") - Refer to right ⚠️"
+      },
+      {
+       "value": "Item 8",
+       "text": "8) None of the above - Exclude 🛑"
+      }
+     ],
+     "visibleIf": "{POCBP Options} = 'Item 3'"
+    },
+    {
+     "type": "html",
+     "name": "COCP Info",
+     "startWithNewLine": false,
+     "hideNumber": false,
+     "html": "<p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p><p>“Combined” = oestrogen + progestogen</p><p>Ask for the <span style=\"color:#ffc107;\"><strong>brand and dosage, and raise Dr enquiry</strong></span></p><p>&nbsp;</p><p><span style=\"color:#000000;\"><strong>Ethinyl oestradiol</strong> (e-thin-il ee-stra-die-ol) <strong>dose is most important. Must be </strong></span><span style=\"background-color:rgb(255,255,255);color:#000000;\"><strong>≤ 20 micrograms</strong>, but regardless of dose, raise enquiry with all these details please.`</span></p>",
+     "visibleIf": "{Contraceptive Method} = 'Item 7'"
+    },
+    {
+     "type": "radiogroup",
+     "name": "Double Barrier Confirmation",
+     "title": "This study requires a double barrier method. Are you and your partner OK with using condoms in addition to your contraceptive method?",
+     "hideNumber": false,
+     "showCommentArea": true,
+     "choices": [
+      {
+       "value": "Item 1",
+       "text": "Yes - Continue ✅"
+      },
+      {
+       "value": "Item 2",
+       "text": "No - Exclude 🛑"
+      }
+     ],
+     "visibleIf": "{Contraceptive Method} anyof ['Item 1', 'Item 4', 'Item 5', 'Item 9', 'Item 2', 'Item 3', 'Item 7']"
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "name": "Male Contraception Panel",
+   "visibleIf": "{SEX} = '{M}' and {Contraception Consent} = 'Item 1'",
+   "elements": [
+    {
+     "type": "radiogroup",
+     "name": "Male Able To Have Children",
+     "title": "Are you still able to have children?",
+     "hideNumber": false,
+     "showCommentArea": true,
+     "choices": [
+      {
+       "value": "Item 1",
+       "text": "Yes - continue to screen ✅"
+      },
+      {
+       "value": "Item 2",
+       "text": "No - surgically sterile (i.e. vasectomy), continue to screen ✅"
+      }
+     ]
+    },
+    {
+     "type": "radiogroup",
+     "name": "Male Opposite Sex",
+     "title": "Do you currently engage in sexual relations with the opposite sex?",
+     "hideNumber": false,
+     "showCommentArea": true,
+     "choices": [
+      {
+       "value": "Item 1",
+       "text": "Yes - continue to screen ✅"
+      },
+      {
+       "value": "Item 2",
+       "text": "No - same sex relationship, continue to screen ✅"
+      },
+      {
+       "value": "Item 3",
+       "text": "Not currently - abstinent (has not been sexually active for 3+ months) - continue to screen ✅"
+      }
+     ],
+     "visibleIf": "{Male Able To Have Children} = 'Item 1'"
+    },
+    {
+     "type": "radiogroup",
+     "name": "Male Future Condom",
+     "title": "If you are sexually active in the future, this study has a contraceptive requirement. This involves male participants to use a condom when engaging in sexual relations with the opposite sex. Would this be ok with you? ",
+     "hideNumber": false,
+     "showCommentArea": true,
+     "choices": [
+      {
+       "value": "Item 1",
+       "text": "Yes - continue to screen ✅"
+      },
+      {
+       "value": "Item 2",
+       "text": "No - please exclude 🛑"
+      }
+     ],
+     "visibleIf": "{Male Opposite Sex} = 'Item 3'"
+    },
+    {
+     "type": "radiogroup",
+     "name": "Male Partner Can Fall Pregnant",
+     "title": "Do you currently have a female partner who can fall pregnant?",
+     "hideNumber": false,
+     "showCommentArea": true,
+     "choices": [
+      {
+       "value": "Item 1",
+       "text": "Yes - continue to screen ✅"
+      },
+      {
+       "value": "Item 2",
+       "text": "No - continue to screen ✅"
+      }
+     ],
+     "visibleIf": "{Male Opposite Sex} = 'Item 1'"
+    },
+    {
+     "type": "radiogroup",
+     "name": "Male Double Barrier",
+     "title": "For males, this study has a contraception requirement. This involves male participants to use a condom throughout the duration of the trial AS WELL AS any female partner to also be on a highly effective method of contraception (i.e. pill, IUD, implant etc.). This is to ensure the safety of the participant's sexual partner and avoid the potential transmission of the study drug. Is this the case for you?",
+     "hideNumber": false,
+     "showCommentArea": true,
+     "choices": [
+      {
+       "value": "Item 1",
+       "text": "Yes - continue to screen ✅"
+      },
+      {
+       "value": "Item 2",
+       "text": "No - please exclude 🛑"
+      }
+     ],
+     "visibleIf": "{Male Partner Can Fall Pregnant} = 'Item 1'"
+    },
+    {
+     "type": "radiogroup",
+     "name": "Partner Contraceptive Method",
+     "title": "Can you please indicate what method of contraception your partner is currently using?",
+     "description": "Participant's partner must be on a highly effective method of contraception from screening period through to 30 days after last dose of the study IP.",
+     "hideNumber": false,
+     "showCommentArea": true,
+     "choices": [
+      {
+       "value": "Item 1",
+       "text": "Implant contraceptive (e.g. Jadelle) ✅"
+      },
+      {
+       "value": "Item 2",
+       "text": "Intrauterine device/system (IUD/IUS) containing either copper or levonorgestrel (e.g. Mirena) ✅"
+      },
+      {
+       "value": "Item 3",
+       "text": "Injectable contraceptive (e.g. Depo Provera shot) ✅"
+      },
+      {
+       "value": "Item 4",
+       "text": "Oral contraceptive pill ✅"
+      },
+      {
+       "value": "Item 5",
+       "text": "Vasectomised partner ✅"
+      },
+      {
+       "value": "Item 6",
+       "text": "Vaginal ring ✅"
+      },
+      {
+       "value": "Item 7",
+       "text": "Contraceptive patch ✅"
+      },
+      {
+       "value": "Item 8",
+       "text": "None of the above - please exclude 🛑"
+      }
+     ],
+     "visibleIf": "{Male Double Barrier} = 'Item 1'"
+    },
+    {
+     "type": "radiogroup",
+     "name": "Male Condom",
+     "title": "For males, this study has a contraception requirement. This involves male participants to use a condom throughout the duration of the trial when engaging in sexual relations with the opposite sex. This is to ensure the safety of the participant's sexual partner and avoid the potential transmission of the study drug. Is this OK with you?",
+     "hideNumber": false,
+     "showCommentArea": true,
+     "choices": [
+      {
+       "value": "Item 1",
+       "text": "Yes - continue to screen ✅"
+      },
+      {
+       "value": "Item 2",
+       "text": "No - please exclude 🛑"
+      }
+     ],
+     "visibleIf": "{Male Partner Can Fall Pregnant} = 'Item 2'"
+    },
+    {
+     "type": "radiogroup",
+     "name": "Sperm Donation",
+     "title": "Please note that male participants are required to refrain from donating sperm for the duration of the study, and for a minimum of 90 days after the last dose of the study drug. Is this okay?",
+     "hideNumber": false,
+     "showCommentArea": true,
+     "choices": [
+      {
+       "value": "Item 1",
+       "text": "Yes - continue ✅"
+      },
+      {
+       "value": "Item 2",
+       "text": "No - please exclude 🛑"
+      }
+     ],
+     "visibleIf": "{Male Opposite Sex} anyof ['Item 1', 'Item 3']"
+    }
+   ]
+  }
+ ],
+ "conclusion": [
+  {
+   "type": "radiogroup",
+   "name": "Booking Cancellation",
+   "title": "Please note that by booking in your appointment this does not guarantee your participation in the trial. Clinical trials can experience delays or cancellations due to various factors. We will aim to notify you 24 to 48 hours before your appointment if we need to cancel or reschedule, however there are chances of same day cancellations. Is this okay?",
+   "hideNumber": false,
+   "showCommentArea": true,
+   "commentText": "Details",
+   "choices": [
+    {
+     "value": "Item 1",
+     "text": "Yes - Continue ✅"
+    },
+    {
+     "value": "Item 2",
+     "text": "No - Exclude 🛑"
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "name": "PT Confirmation Questions",
+   "elements": [
+    {
+     "type": "html",
+     "name": "Confirmation Info",
+     "hideNumber": false,
+     "html": "<p><span style=\"background-color:rgb(255,255,255);color:red;\"><strong>Thank you for your time today. Before I finalise your booking, I need to run you through some quick questions to confirm that I have explained the following to you. By answering yes to these questions, you acknowledge that I have explained these things to you in full and that if any information you have given is incomplete or inaccurate, this may affect both your eligibility and your reimbursement.</strong></span></p>"
+    },
+    {
+     "type": "checkbox",
+     "name": "Confirmation Checklist",
+     "title": "Can you please confirm the following?\n",
+     "description": "Participant must answer yes to all questions below prior to being booked in.",
+     "hideNumber": false,
+     "showCommentArea": true,
+     "commentText": "Details",
+     "choices": [
+      {
+       "value": "Item 1",
+       "text": "I have explained the study medication/background to you"
+      },
+      {
+       "value": "Item 2",
+       "text": "I have explained the study commitment and dates to you"
+      },
+      {
+       "value": "Item 3",
+       "text": "You don't have any upcoming travel plans that will clash with the study dates"
+      },
+      {
+       "value": "Item 4",
+       "text": "I have explained the reimbursement to you"
+      },
+      {
+       "value": "Item 5",
+       "text": "You have answered the medical questions honestly and to the best of your ability"
+      },
+      {
+       "value": "Item 6",
+       "text": "I have explained that by not disclosing medical information relevant to this study, that can have an impact on the reimbursement, which may include the site choosing not to reimburse you at all"
+      },
+      {
+       "value": "Item 7",
+       "text": "Please confirm you understand that you must read the consent form that will be sent to you prior to attending your visit. If you don’t your appointment may be delayed or rescheduled"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "name": "Referral Panel",
+   "elements": [
+    {
+     "type": "radiogroup",
+     "name": "Referral Q",
+     "title": "Before we wrap up, I’d like to share details about our referral program. If you refer someone to us you can receive up to $250 if they enrol and participate in the study. Would you like to hear more?",
+     "hideNumber": false,
+     "choices": [
+      {
+       "value": "Item 1",
+       "text": "Yes"
+      },
+      {
+       "value": "Item 2",
+       "text": "No"
+      }
+     ]
+    },
+    {
+     "type": "html",
+     "name": "Referral Info",
+     "visibleIf": "{Referral Q} = 'Item 1'",
+     "hideNumber": false,
+     "html": "<p><strong>Great! Here's how it works:</strong></p><p>&nbsp;</p><p><strong>To refer someone, you will need to provide them with a unique referral ID. The person you refer will need to provide us this ID either when they sign up on our website, or when they speak to us over the phone. This ID is essential, as it ensures we can track and reimburse you for any referrals.</strong></p><p>&nbsp;</p><p><strong>For each person you refer who comes in for an in-person screening visit, you'll receive $50. If they go on to enrol and participate in the study, you'll earn an additional $200.</strong></p><p>&nbsp;</p><p><strong>There's no limit- you can refer as many people as you'd like, as long as you have an exisiting relationship with them. It's important to note that you cannot advertise for referrals. This program is based on personal connections, so please only refer people you know.</strong></p><p>&nbsp;</p><p><strong>If you're interested, we can set up your Unique Referral ID today if you would like</strong> <i>(the unique referral ID is REF[p number]. E.g., REFP14471)</i></p><p>&nbsp;</p><p><strong>Who do you know you might be interested in this trial?</strong> <i>(if they don't know anyone for this trial, they can also refer someone to any other trial)</i></p><p>&nbsp;</p><p><strong>Would you like us to send you an email that you can forward on to them?</strong></p>"
+    }
+   ]
+  }
+ ],
+ "holiday": [
+  {
+   "type": "radiogroup",
+   "name": "Holidays",
+   "title": "Do you have any holidays planned that would interfere with the study visits we have discussed?",
+   "description": "If they have any holiday but it doesn't look to interfere with the visits, please note down\n",
+   "hideNumber": false,
+   "showCommentArea": true,
+   "choices": [
+    {
+     "value": "Item 1",
+     "text": "No - Continue ✅"
+    },
+    {
+     "value": "Item 2",
+     "text": "Yes, has a holiday but won't interfere - Continue ✅"
+    },
+    {
+     "value": "Item 3",
+     "text": "Yes, will interfere - Exclude 🛑"
+    }
+   ]
+  }
+ ]
+}

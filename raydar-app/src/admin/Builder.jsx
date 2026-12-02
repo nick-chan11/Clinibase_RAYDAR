@@ -1,7 +1,8 @@
 /* RAYDAR 2.8 study admin: the question builder. Drag blocks in from the left, drag cards to reorder or into another
    section, drop onto a section tab to move a question there. Edits are made to the eSource JSON itself. */
 import { useEffect, useRef, useState } from 'react';
-import { W, edit, notify, say, saveSetting } from './ws.js';
+import { W, edit, notify, say, saveSetting, undo, setPanel } from './ws.js';
+import { QSETS, SCRIPT_SETS, presetElements } from './presets.js';
 import { TextBox } from './TextBox.jsx';
 import { SETTINGS } from '../esource/studies.js';
 import { sanitize } from '../esource/html.js';
@@ -16,7 +17,11 @@ const MIME = 'application/x-raydar';
 const OC = { c: 'ok', d: 'warn', delay: 'delay', x: 'bad', i: 'info' };
 const sameC = (a, b) => a && b && a.length === b.length && a.every((x, i) => x === b[i]);
 
-function payload(e) { try { return JSON.parse(e.dataTransfer.getData(MIME) || 'null'); } catch (err) { return null; } }
+function payload(e) {
+  let p = null;
+  try { p = JSON.parse(e.dataTransfer.getData(MIME) || 'null'); } catch (err) { return null; }
+  return p && p.kind === 'preset' && p.ask ? presetPayload(p.key) : p;
+}
 function dropInto(p, cpath, index) {
   if (!p) return;
   edit((b) => {
@@ -32,8 +37,89 @@ function dropInto(p, cpath, index) {
       W.sel = null;
     } else if (p.kind === 'move') {
       W.sel = move(j, p.path, cpath, index);
+    } else if (p.kind === 'preset') {
+      // 2.14: a ready-made set or call script template, copied from the eSource files
+      const { els, note } = presetElements(p.key, j, p.opts || {});
+      els.forEach((el, k) => insertAt(j, cpath, index + k, el));
+      W.sel = els.length === 1 ? cpath.concat(Math.min(index, listAt(j, cpath).length - 1)) : null;
+      if (note) setTimeout(() => say(note), 0);
     }
+    W.multi = [];
   }, 'esource');
+}
+/** 2.14: the study protocol opening asks for protocol, sponsor and phase first */
+function presetPayload(key) {
+  if (key !== 'opening') return { kind: 'preset', key };
+  const b = W.drafts[W.file], code = b ? (b.file.split(' - ')[1] || '') : '';
+  const protocol = window.prompt('Protocol (as on the protocol):', code); if (protocol == null) return null;
+  const sponsor = window.prompt('Sponsor:', ''); if (sponsor == null) return null;
+  const phase = window.prompt('Phase:', ''); if (phase == null) return null;
+  return { kind: 'preset', key, opts: { protocol, sponsor, phase } };
+}
+const keyOf = (path) => path.join('.');
+const isSel = (path) => W.multi.some((x) => keyOf(x) === keyOf(path));
+function toggleMulti(path) { W.multi = isSel(path) ? W.multi.filter((x) => keyOf(x) !== keyOf(path)) : W.multi.concat([path]); notify(); }
+const cmpPath = (a, b) => { for (let k = 0; k < Math.min(a.length, b.length); k++) if (a[k] !== b[k]) return a[k] - b[k]; return a.length - b.length; };
+/** 2.14: delete one card straight from the canvas; Undo brings it back */
+function delOne(path, what) {
+  edit((b) => { removeAt(b.esource, path); W.sel = null; W.multi = []; }, 'esource');
+  say((what || 'Question') + ' deleted.', 'ok', [{ label: 'Undo', fn: undo }]);
+}
+/* ---- 2.14: several questions at once ---- */
+function bulkDelete() {
+  const n = W.multi.length;
+  edit((b) => { W.multi.slice().sort(cmpPath).reverse().forEach((p) => removeAt(b.esource, p)); W.multi = []; W.sel = null; }, 'esource');
+  say(n + ' deleted.', 'ok', [{ label: 'Undo', fn: undo }]);
+}
+function bulkMoveTo(page) {
+  const n = W.multi.length;
+  edit((b) => {
+    const j = b.esource, ps = W.multi.slice().sort(cmpPath), els = ps.map((p) => elAt(j, p));
+    ps.slice().reverse().forEach((p) => removeAt(j, p));
+    els.forEach((el) => listAt(j, [page]).push(el));
+    W.multi = []; W.sel = null;
+  }, 'esource');
+  say(n + ' moved to ' + pageName(W.drafts[W.file].esource.pages[page], page) + '.', 'ok', [{ label: 'Undo', fn: undo }, { label: 'Go there', fn: () => { W.page = page; notify(); } }]);
+}
+const sameParent = () => W.multi.length && W.multi.every((p) => keyOf(p.slice(0, -1)) === keyOf(W.multi[0].slice(0, -1)));
+function bulkShift(d) {
+  if (!sameParent()) return say('Move up and down work on questions in the same section or group.', 'warn');
+  edit((b) => {
+    const par = W.multi[0].slice(0, -1), list = listAt(b.esource, par), idx = W.multi.map((p) => p[p.length - 1]).sort((x, y) => x - y);
+    const lo = idx[0], hi = idx[idx.length - 1];
+    if (d < 0 && lo > 0) { const [x] = list.splice(lo - 1, 1); list.splice(hi, 0, x); }
+    else if (d > 0 && hi < list.length - 1) { const [x] = list.splice(hi + 1, 1); list.splice(lo, 0, x); }
+    else return;
+    W.multi = W.multi.map((p) => par.concat(p[p.length - 1] + d)); W.sel = null;
+  }, 'esource');
+}
+async function bulkBlock() {
+  const j = W.drafts[W.file].esource, els = W.multi.slice().sort(cmpPath).map((p) => clone(elAt(j, p)));
+  const n = window.prompt('Name for this saved block (others can drag it into any study):', plain(els[0].title || els[0].name || '').slice(0, 40));
+  if (!n) return;
+  try { await saveSetting('blocks', { ...(SETTINGS.blocks || {}), [n]: els }); say('Saved "' + n + '" as a block (' + els.length + ' items).'); } catch (e) { say('Couldn\'t save the block: ' + e.message, 'warn'); }
+}
+function BulkBar({ notes }) {
+  const b = W.drafts[W.file], n = W.multi.length;
+  if (!n) return null;
+  const pages = (b.esource.pages || []).map((p, i) => ({ p, i })).filter((x) => isNotesPage(x.p) === !!notes && x.i !== W.page);
+  return (
+    <div className="ad-bulk" role="toolbar" aria-label={n + ' selected'}>
+      <b>{n} selected</b>
+      <span style={{ flex: 1 }} />
+      {pages.length ? (
+        <select aria-label="Move to section" value="" onChange={(e) => { if (e.target.value !== '') bulkMoveTo(+e.target.value); }}>
+          <option value="">Move to section…</option>
+          {pages.map(({ p, i }) => <option key={i} value={i}>{pageName(p, i)}</option>)}
+        </select>
+      ) : null}
+      <button className="ad-btn sm" onClick={() => bulkShift(-1)}><Ic n="ti-arrow-up" /> Move up</button>
+      <button className="ad-btn sm" onClick={() => bulkShift(1)}><Ic n="ti-arrow-down" /> Move down</button>
+      <button className="ad-btn sm" onClick={bulkBlock}><Ic n="ti-bookmark" /> Save as a block</button>
+      <button className="ad-btn sm danger" onClick={bulkDelete}><Ic n="ti-trash" /> Delete {n}</button>
+      <button className="ad-btn sm ghost" onClick={() => { W.multi = []; notify(); }}>Clear</button>
+    </div>
+  );
 }
 
 /** One builder: the questions (notes=false) or the study notes pages (notes=true) */
@@ -44,14 +130,15 @@ export function Builder({ notes }) {
   const page = b.esource.pages[W.page];
   const sel = W.sel && W.sel[0] === W.page ? W.sel : null;
   return (
-    <div className="ad-builder">
-      <Palette notes={notes} />
+    <div className={'ad-builder' + (W.palShut ? ' palshut' : '') + (W.insShut ? ' insshut' : '')}>
+      {W.palShut ? <button className="ad-fold" onClick={() => setPanel('palShut', false)} aria-label="Show the blocks panel">Blocks ›</button> : <Palette notes={notes} />}
       <section className="ad-canvas" aria-label="Questions">
         <SectionTabs pages={pages} notes={notes} />
+        <BulkBar notes={notes} />
         {page ? <Cards json={b.esource} cpath={[W.page]} list={page.elements || []} sel={sel} notesPage={!!notes} /> : <p className="ad-mut">No sections yet. Drag "New section" in, or use "+ Section".</p>}
         <p className="ad-mut ad-small">Drag a block from the left to add it, drag a card's handle to reorder, or drop it on a section tab to move it there. Ctrl+Z undoes.</p>
       </section>
-      <Inspector json={b.esource} sel={sel} />
+      {W.insShut ? <button className="ad-fold" onClick={() => setPanel('insShut', false)} aria-label="Show the settings panel">‹ Settings</button> : <Inspector json={b.esource} sel={sel} />}
     </div>
   );
 }
@@ -61,11 +148,20 @@ function Palette({ notes }) {
   const items = notes ? PALETTE.filter((p) => ['note', 'section'].includes(p[0])).map((p) => (p[0] === 'note' ? ['note', 'Text', 'Study notes or call script'] : p)) : PALETTE;
   return (
     <aside className="ad-pal" aria-label="Blocks">
-      <div className="ad-cap">DRAG ONTO THE PAGE</div>
+      <div className="ad-cap ad-caprow">DRAG ONTO THE PAGE <button className="ad-x" onClick={() => setPanel('palShut', true)} aria-label="Hide the blocks panel" title="Hide this panel"><Ic n="ti-chevron-left" /></button></div>
       {items.map(([k, l, d]) => (
         <div key={k} className={'ad-blk' + (k === 'note' ? ' note' : k === 'section' ? ' sec' : '')} draggable
           onDragStart={(e) => { e.dataTransfer.setData(MIME, JSON.stringify(k === 'section' ? { kind: 'section' } : { kind: 'new', type: k })); e.dataTransfer.effectAllowed = 'copy'; }}
           tabIndex={0} role="button" aria-label={'Add ' + l} onKeyDown={(e) => { if (e.key === 'Enter') addToEnd(k); }} onDoubleClick={() => addToEnd(k)}>
+          <b>{l}</b>{d ? <span>{d}</span> : null}
+        </div>
+      ))}
+      {/* 2.14: ready-made sets (questions) and call script templates, copied from the eSource files */}
+      <div className="ad-cap" style={{ marginTop: 8 }}>{notes ? 'CALL SCRIPT TEMPLATES' : 'READY-MADE SETS'}</div>
+      {(notes ? SCRIPT_SETS : QSETS).map(([k, l, d]) => (
+        <div key={k} className="ad-blk set" draggable
+          onDragStart={(e) => { e.dataTransfer.setData(MIME, JSON.stringify({ kind: 'preset', key: k, ask: k === 'opening' })); e.dataTransfer.effectAllowed = 'copy'; }}
+          tabIndex={0} role="button" aria-label={'Add ' + l} onKeyDown={(e) => { if (e.key === 'Enter') addPreset(k); }} onDoubleClick={() => addPreset(k)}>
           <b>{l}</b>{d ? <span>{d}</span> : null}
         </div>
       ))}
@@ -78,6 +174,10 @@ function Palette({ notes }) {
       <p className="ad-mut ad-small">Double-click or press Enter on a block to add it at the end.</p>
     </aside>
   );
+}
+function addPreset(k) {
+  const pl = presetPayload(k);
+  if (pl) dropInto(pl, [W.page], listAt(W.drafts[W.file].esource, [W.page]).length);
 }
 function addToEnd(k) {
   if (k === 'section') return addSection();
@@ -105,7 +205,7 @@ function SectionTabs({ pages, notes }) {
           {ren === i ? (
             <input autoFocus defaultValue={pageName(p, i)} aria-label="Section name" onBlur={(e) => { const v = e.target.value.trim(); setRen(null); if (v) edit((bb) => { bb.esource.pages[i].title = v; if (!bb.esource.pages[i].name || /^New section/.test(bb.esource.pages[i].name)) bb.esource.pages[i].name = v; }, 'esource'); }} onKeyDown={(e) => { if (e.key === 'Enter') e.target.blur(); if (e.key === 'Escape') setRen(null); }} />
           ) : (
-            <button role="tab" aria-selected={i === W.page} onClick={() => { W.page = i; W.sel = null; notify(); }} onDoubleClick={() => setRen(i)} title="Double-click to rename">{pageName(p, i)} <span className="ad-mut">{counts(p)}</span></button>
+            <button role="tab" aria-selected={i === W.page} onClick={() => { W.page = i; W.sel = null; W.multi = []; notify(); }} onDoubleClick={() => setRen(i)} title="Double-click to rename">{pageName(p, i)} <span className="ad-mut">{counts(p)}</span></button>
           )}
         </span>
       ))}
@@ -130,12 +230,21 @@ function Cards({ json, cpath, list, sel, notesPage }) {
   return (
     <div className="ad-cards">
       <Zone cpath={cpath} index={0} />
-      {list.map((el, i) => {
-        const path = cpath.concat(i);
+      {groups(list, notesPage).map(([i, n]) => {
+        const el = list[i], path = cpath.concat(i);
+        // 2.14: a question's recruiter notes (the notes straight after it) sit beside it, so it's clear which question
+        // they belong to, the way recruiters see them
         return (
           <div key={(el.name || el.type) + i}>
-            <Card json={json} el={el} path={path} on={sameC(sel, path)} sel={sel} notesPage={notesPage} />
-            <Zone cpath={cpath} index={i + 1} />
+            {n ? (
+              <div className="ad-pair">
+                <Card json={json} el={el} path={path} on={sameC(sel, path)} sel={sel} notesPage={notesPage} />
+                <div className="ad-pairnotes">
+                  {list.slice(i + 1, i + 1 + n).map((nt, k) => <Card key={(nt.name || 'n') + k} json={json} el={nt} path={cpath.concat(i + 1 + k)} on={sameC(sel, cpath.concat(i + 1 + k))} sel={sel} notesPage={notesPage} beside />)}
+                </div>
+              </div>
+            ) : <Card json={json} el={el} path={path} on={sameC(sel, path)} sel={sel} notesPage={notesPage} />}
+            <Zone cpath={cpath} index={i + 1 + n} />
           </div>
         );
       })}
@@ -144,8 +253,22 @@ function Cards({ json, cpath, list, sel, notesPage }) {
   );
 }
 
-function Card({ json, el, path, on, sel, notesPage }) {
-  const pick = () => { W.sel = path; notify(); };
+const isNoteEl = (el) => el && el.type === 'html';
+const isQuestion = (el) => el && !['html', 'image', 'expression', 'panel'].includes(el.type);
+/** [index, how many notes follow it] for each card shown at this level */
+function groups(list, notesPage) {
+  const out = [];
+  for (let i = 0; i < list.length; i++) {
+    let n = 0;
+    if (!notesPage && isQuestion(list[i])) while (isNoteEl(list[i + 1 + n])) n++;
+    out.push([i, n]); i += n;
+  }
+  return out;
+}
+
+function Card({ json, el, path, on, sel, notesPage, beside }) {
+  const pick = () => { W.sel = path; W.multi = []; notify(); };
+  const ticked = isSel(path), what = el.type === 'html' ? 'Note' : el.type === 'panel' ? 'Group' : 'Question';
   const when = whenWords(json, el.visibleIf);
   const handle = (
     <span className="ad-handle" draggable title="Drag to move" onDragStart={(e) => { e.dataTransfer.setData(MIME, JSON.stringify({ kind: 'move', path })); e.dataTransfer.effectAllowed = 'move'; e.stopPropagation(); }} aria-hidden="true">⋮⋮</span>
@@ -168,40 +291,48 @@ function Card({ json, el, path, on, sel, notesPage }) {
     body = (
       <>
         <div className="ad-qt">{plain(el.title || el.name) || <span className="ad-mut">No wording yet</span>}</div>
+        {el.description ? <div className="ad-hint"><b>Recruiter hint</b> {plain(el.description)}</div> : null}
         {kind ? <div className="ad-kind">{kind}{el.type === 'bmi' && (el.bmiRangeMin != null || el.bmiRangeMax != null) ? ' · BMI ' + (el.bmiRangeMin ?? '?') + ' to ' + (el.bmiRangeMax ?? '?') : ''}</div> : null}
         {ch.length ? <div className="ad-chips">{ch.map((c, k) => { const o = outcomeKey(c.text), t = bareText(plain(c.text)), w = OUTCOMES.find((x) => x[0] === o)[1].replace(' (no marker)', ''); return <span key={k} className={'ad-chip ' + OC[o]} title={'Outcome: ' + w}>{t}{new RegExp(w.split(' ')[0], 'i').test(t) ? '' : ' · ' + w}</span>; })}</div> : null}
       </>
     );
   }
   return (
-    <div className={'ad-card2' + (on ? ' on' : '') + (el.type === 'panel' ? ' panel' : '')} onClick={(e) => { e.stopPropagation(); pick(); }}>
+    <div className={'ad-card2' + (on ? ' on' : '') + (ticked ? ' ticked' : '') + (el.type === 'panel' ? ' panel' : '') + (beside ? ' beside' : '')} onClick={(e) => { e.stopPropagation(); pick(); }}>
+      <input type="checkbox" className="ad-tick" checked={ticked} aria-label={'Select this ' + what.toLowerCase()} onClick={(e) => e.stopPropagation()} onChange={() => toggleMulti(path)} />
       {handle}
       <div className="ad-cbody">
+        {beside ? <div className="ad-pairlab">Recruiter note · for the question on the left</div> : null}
         {when ? <div className="ad-when"><Ic n="ti-corner-down-right" /> {when}</div> : null}
         {body}
       </div>
-      <button className="ad-sel" aria-label={'Edit ' + (plain(el.title || '') || el.name)} onClick={(e) => { e.stopPropagation(); pick(); }}><Ic n="ti-pencil" /></button>
+      <span className="ad-cacts">
+        <button className="ad-sel" aria-label={'Edit ' + (plain(el.title || '') || el.name)} onClick={(e) => { e.stopPropagation(); pick(); }}><Ic n="ti-pencil" /></button>
+        <button className="ad-sel del" aria-label={'Delete this ' + what.toLowerCase()} title={'Delete this ' + what.toLowerCase() + ' (Undo brings it back)'} onClick={(e) => { e.stopPropagation(); delOne(path, what); }}><Ic n="ti-trash" /></button>
+      </span>
     </div>
   );
 }
 
 /* ---------------- the settings panel for the selected card ---------------- */
 function Inspector({ json, sel }) {
+  const fold = <button className="ad-x" onClick={() => setPanel('insShut', true)} aria-label="Hide the settings panel" title="Hide this panel"><Ic n="ti-chevron-right" /></button>;
+  if (W.multi.length) return <MultiInspector json={json} fold={fold} />;
   const el = sel ? (() => { try { return elAt(json, sel); } catch (e) { return null; } })() : null;
-  if (!el) return <aside className="ad-insp"><div className="ad-cap">QUESTION SETTINGS</div><p className="ad-mut">Click a card to edit it.</p></aside>;
+  if (!el) return <aside className="ad-insp"><div className="ad-cap ad-caprow">QUESTION SETTINGS {fold}</div><p className="ad-mut">Click a card to edit it, or tick several to change them together.</p></aside>;
   const up = (fn) => edit((b) => fn(elAt(b.esource, W.sel)), 'esource');
   const upT = (fn) => edit((b) => fn(elAt(b.esource, W.sel)), 'typing');
   const isQ = !['html', 'image', 'expression', 'panel'].includes(el.type);
   return (
     <aside className="ad-insp" aria-label="Question settings" key={W.file + ':' + W.sel.join('.')}>
-      <div className="ad-cap">{el.type === 'html' ? 'NOTE' : el.type === 'panel' ? 'GROUP' : 'QUESTION'} SETTINGS <span className="ad-mut mono">{el.name}</span></div>
+      <div className="ad-cap ad-caprow"><span>{el.type === 'html' ? 'NOTE' : el.type === 'panel' ? 'GROUP' : 'QUESTION'} SETTINGS <span className="ad-mut mono">{el.name}</span></span>{fold}</div>
       {isQ || el.type === 'panel' ? (
         <label className="ad-field">{el.type === 'panel' ? 'Group title' : 'Say (read aloud)'}
           <TextBox multiline className={el.type === 'panel' ? '' : 'say'} rows={3} value={plain(el.title || '')} onChange={(v) => upT((x) => { x.title = v; })} />
         </label>
       ) : null}
       {isQ ? (
-        <label className="ad-field">Recruiter hint (under the question)
+        <label className="ad-field">Recruiter hint (shown beside the question)
           <TextBox multiline rows={2} value={plain(el.description || '')} onChange={(v) => upT((x) => { if (v) x.description = v; else delete x.description; })} />
         </label>
       ) : null}
@@ -223,17 +354,58 @@ function Inspector({ json, sel }) {
         </label>
       ) : null}
       {el.type !== 'panel' ? <WhenEditor json={json} el={el} up={up} /> : null}
+      {CHOICE_TYPES.has(el.type) && el.type !== 'boolean' ? <FollowUp el={el} /> : null}
       <div className="ad-insp-acts">
         <button className="ad-btn sm" onClick={() => moveBy(-1)} aria-label="Move up"><Ic n="ti-arrow-up" /></button>
         <button className="ad-btn sm" onClick={() => moveBy(1)} aria-label="Move down"><Ic n="ti-arrow-down" /></button>
         <button className="ad-btn sm" onClick={() => edit((b) => { const j = b.esource, c = clone(elAt(j, W.sel)); const [copy] = renameBlock(j, [c]); insertAt(j, W.sel.slice(0, -1), W.sel[W.sel.length - 1] + 1, copy); W.sel = W.sel.slice(0, -1).concat(W.sel[W.sel.length - 1] + 1); }, 'esource')}><Ic n="ti-copy" /> Duplicate</button>
         <button className="ad-btn sm" onClick={async () => { const n = window.prompt('Name for this saved block (others can drag it into any study):', plain(el.title || el.name || '').slice(0, 40)); if (!n) return; const blocks = { ...(SETTINGS.blocks || {}), [n]: [clone(el)] }; try { await saveSetting('blocks', blocks); say('Saved "' + n + '" as a block.'); } catch (e) { say('Couldn\'t save the block: ' + e.message, 'warn'); } }}><Ic n="ti-bookmark" /> Save as a block</button>
-        <button className="ad-btn sm danger" onClick={() => { if (window.confirm('Delete this ' + (isQ ? 'question' : 'item') + '?')) edit((b) => { removeAt(b.esource, W.sel); W.sel = null; }, 'esource'); }}><Ic n="ti-trash" /> Delete</button>
+        <button className="ad-btn sm danger" onClick={() => delOne(W.sel, isQ ? 'Question' : el.type === 'html' ? 'Note' : 'Group')}><Ic n="ti-trash" /> Delete</button>
       </div>
       <p className="ad-mut ad-small">Saved in the eSource format TST's tool uses, so the study opens there too.</p>
     </aside>
   );
 }
+/** 2.14: several cards ticked: change when they show, all at once */
+function MultiInspector({ json, fold }) {
+  const ps = W.multi.slice().sort(cmpPath), els = ps.map((p) => { try { return elAt(json, p); } catch (e) { return null; } }).filter(Boolean);
+  if (!els.length) return null;
+  const up = (fn) => edit((b) => { ps.forEach((p) => { const x = elAt(b.esource, p); if (x) fn(x); }); }, 'esource');
+  return (
+    <aside className="ad-insp" aria-label="Edit several together">
+      <div className="ad-cap ad-caprow"><span>{els.length} SELECTED</span>{fold}</div>
+      <ul className="ad-small" style={{ margin: 0, paddingLeft: 18 }}>{els.slice(0, 8).map((x, k) => <li key={k}>{short(plain(x.title || x.name || '') || (x.type === 'html' ? 'Note' : x.type), 60)}</li>)}{els.length > 8 ? <li>and {els.length - 8} more</li> : null}</ul>
+      <WhenEditor json={json} el={els[0]} up={up} />
+      <span className="ad-mut ad-small">"Show this question" here is set on all {els.length}, e.g. to make them follow-ups to one answer. Move, delete or save them with the bar above the questions.</span>
+    </aside>
+  );
+}
+
+/** 2.14: add a question that shows only for one answer of this one */
+function FollowUp({ el }) {
+  const ch = choicesOf(el);
+  const [v, setV] = useState(String((ch.find((c) => /^yes/i.test(bareText(plain(c.text)))) || ch[0] || {}).value));
+  if (!ch.length || !el.name) return null;
+  const add = () => edit((b) => {
+    const j = b.esource, at = W.sel, list = listAt(j, at.slice(0, -1));
+    let i = at[at.length - 1] + 1;
+    while (list[i] && (list[i].type === 'html' || String(list[i].visibleIf || '').includes('{' + el.name + '}'))) i++; // after its notes and earlier follow-ups
+    const q = newElement('yesno', j); q.title = 'Follow-up question'; q.visibleIf = '{' + el.name + "} = '" + v.replace(/'/g, "\\'") + "'";
+    insertAt(j, at.slice(0, -1), i, q); W.sel = at.slice(0, -1).concat(i);
+  }, 'esource');
+  return (
+    <div className="ad-field"><span>Follow-up questions</span>
+      <div className="ad-row">
+        <select aria-label="For the answer" value={v} onChange={(e) => setV(e.target.value)} style={{ flex: 1, minWidth: 0 }}>
+          {ch.map((c) => <option key={String(c.value)} value={String(c.value)}>When "{short(bareText(plain(c.text)), 40)}"</option>)}
+        </select>
+        <button className="ad-btn sm" onClick={add}><Ic n="ti-corner-down-right" /> Add a follow-up</button>
+      </div>
+      <span className="ad-mut ad-small">Adds a question under this one that shows only for that answer. Change its wording and answers like any question.</span>
+    </div>
+  );
+}
+
 function moveBy(d) {
   edit((b) => {
     const p = W.sel, list = listAt(b.esource, p.slice(0, -1)), i = p[p.length - 1], j = i + d;

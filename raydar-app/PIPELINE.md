@@ -1,3 +1,6 @@
+**RAYDAR 2.14 is built** (study admin: ready-made sets, call script templates, card delete and multi-select, notes beside
+questions, save draft, folding panels, back to the draft from preview, faster prohibited lists); see "New in 2.14".
+
 **RAYDAR 2.13 is built** (Clinibase colours light and dark, clearer text, navy header, motion fixes, common brands);
 see "New in 2.13" in `README.md`.
 

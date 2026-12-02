@@ -93,7 +93,7 @@ export const CHOICE_TYPES = new Set(['radiogroup', 'checkbox', 'dropdown', 'tagb
 export const PALETTE = [
   ['yesno', 'Yes / No question', 'Each answer gets an outcome'],
   ['pick', 'Pick one', 'Several answers, one chosen'],
-  ['multi', 'Tick all that apply', ''],
+  ['multi', 'Tick all that apply', 'Several answers can be ticked, each with its own outcome'],
   ['text', 'Typed answer', ''],
   ['dob', 'Date of birth and age', 'Age range feeds Quick check'],
   ['bmi', 'Height, weight and BMI', 'BMI range feeds Quick check'],

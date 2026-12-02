@@ -306,7 +306,9 @@ function Extra({ q, s }) {
               : r.includes('caution') ? <B style={{ color: 'var(--text-warning)' }}> Partly overlaps a follow-up window</B>
                 : <span style={{ color: 'var(--text-success)' }}> No clash with selected cohorts</span>}
           </>
-        ) : <button className="pill" {...A('plan')}><Ic n="ti-calendar-plus" /> Add away dates</button>}
+        ) : <><span className="mut">No away dates noted in Quick check.</span> <button className="pill" {...A('plan')}><Ic n="ti-calendar-plus" /> Add away dates</button></>}
+        {/* 2.14: the study's visit dates, to check a trip against them */}
+        <button className="pill" style={{ marginLeft: 6 }} {...A('qoff')} title="This study's dates and visit timeline"><Ic n="ti-calendar-event" /> Visit calculator</button>
       </div>
     );
   }

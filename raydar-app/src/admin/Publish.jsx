@@ -57,7 +57,8 @@ export function PublishTab({ b }) {
     setRes(null);
     const r = await publish(b.file, { ...o });
     setRes(r);
-    if (r.ok) { W.view = 'studies'; notify(); }
+    // 2.14: stay with the study; the message offers the way on
+    if (r.ok) say((W.msg && W.msg.text) || nameParts(b.file, b.esource).code + ' published.', 'ok', [{ label: 'Keep editing', fn: () => { W.tab = W.lastTab || 'questions'; notify(); } }, { label: 'Back to all studies', fn: () => { W.view = 'studies'; notify(); } }]);
   };
   return (
     <div className="ad-page ad-publish">

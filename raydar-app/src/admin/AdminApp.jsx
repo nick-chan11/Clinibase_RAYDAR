@@ -16,7 +16,7 @@ import './admin.css';
 import { ClinibaseLogo } from '../views/Logo.jsx';
 
 // The recruiter screens' "Back to the study admin" button ends a preview
-if (previewEvents) previewEvents.addEventListener('end', () => { finishPreview(); if (ADMIN_MODE === 'combined') act('admin:open'); });
+if (previewEvents) previewEvents.addEventListener('end', (e) => { finishPreview(e && e.detail); if (ADMIN_MODE === 'combined') act('admin:open'); });
 
 const Ic = ({ n, style }) => <i className={'ti ' + n} style={style} aria-hidden="true" />;
 
@@ -28,7 +28,7 @@ async function sha(text) {
 export default function AdminApp({ embedded, onExit }) {
   useWS();
   useSyncExternalStore(subscribe, getVersion);
-  useEffect(() => { if (!embedded) document.title = 'RAYDAR 2.13 Study admin'; (async () => { if (FOLDER.status === 'built-in') await autoConnect(); await loadDrafts(); })(); }, []);
+  useEffect(() => { if (!embedded) document.title = 'RAYDAR 2.14 Study admin'; (async () => { if (FOLDER.status === 'built-in') await autoConnect(); await loadDrafts(); })(); }, []);
   // keyboard: Ctrl/Cmd+Z and Shift+Ctrl/Cmd+Z undo and redo in the builder
   useEffect(() => {
     const k = (e) => {
@@ -51,7 +51,7 @@ function Shell({ embedded, onExit }) {
     <div className="ad">
       <header className="ad-top">
         <span className="cblogo"><ClinibaseLogo /></span>
-        <span className="ad-brand">RAYDAR <span>2.13</span></span>
+        <span className="ad-brand">RAYDAR <span>2.14</span></span>
         <span className="ad-badge">STUDY ADMIN</span>
         <span className="ad-sub">Changes reach recruiters only when you publish</span>
         <span style={{ flex: 1 }} />
@@ -73,7 +73,7 @@ function Shell({ embedded, onExit }) {
             </div>
           </nav>
           <main className="ad-main">
-            {W.msg ? <div className={'ad-msg ' + W.msg.kind} role="status"><span style={{ flex: 1 }}>{W.msg.text}</span><button className="ad-x" onClick={() => say('')} aria-label="Dismiss"><Ic n="ti-x" /></button></div> : null}
+            {W.msg ? <div className={'ad-msg ' + W.msg.kind} role="status"><span style={{ flex: 1 }}>{W.msg.text}</span>{(W.msg.acts || []).map((a) => <button key={a.label} className="ad-btn sm" onClick={() => { const f = a.fn; say(''); f(); }}>{a.label}</button>)}<button className="ad-x" onClick={() => say('')} aria-label="Dismiss"><Ic n="ti-x" /></button></div> : null}
             {W.view === 'studies' ? <Studies /> : W.view === 'study' ? <Editor /> : W.view === 'qc' ? <QcPage /> : W.view === 'history' ? <History /> : <FolderPage />}
           </main>
         </div>

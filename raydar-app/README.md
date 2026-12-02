@@ -1,6 +1,33 @@
-# RAYDAR 2.13 (React + Motion)
+# RAYDAR 2.14 (React + Motion)
 
 A component-based port of `RAYDAR_2.2.html`, built to use the full charles-ux-animation skill.
+
+## New in 2.14: the study admin
+
+Mockups in `mockups/2026-12 RAYDAR 2.14 study admin/` (https://claude.ai/artifact/CAwXFsPKmkZGiM1CMwFPBk).
+
+- **Ready-made sets** in the questions palette (`src/admin/presets.js`, `presets.json`), copied from the eSource files,
+  wording untouched: *Question with follow-ups* (RAYDAR writes the "show when" rule), *Holidays and time away* (EMBOLD's
+  question; recruiters see the Quick check away dates and a Visit calculator button under it), *Contraception*
+  (women from EMBOLD, men from EQ, tied to the study's sex question; same-sex men finish there), *Conclusion and
+  referral* (EMBOLD's booking warning, checklist and referral).
+- **Call script templates** in "Study notes and call script": Study protocol opening (asks for protocol, sponsor and
+  phase), Study Drug and Design, Study Duration and Scheduling, Reimbursement, and Disclosure (filled in, as in 15 of
+  the 20 eSource files that have it).
+- **On the card:** a delete button (Undo in the message), a tick box to select several, and a bar to move them to
+  another section, move them up or down, save them as a block or delete them. Ticked cards can get one "show when"
+  rule together. Inspector: "Add a follow-up" for any answer.
+- **Notes beside their question:** a recruiter note (the notes straight after a question) and a recruiter hint sit
+  beside the question card, as recruiters see them; they stack in a narrow column.
+- **Panels fold away** (blocks and settings), remembered in the browser.
+- **Save draft** button with "Draft saved at …" (drafts still save by themselves after each change).
+- **Back to your draft:** the preview bar's "Back to editing" returns to the tab you were on; "Back to all studies"
+  is beside it. After publishing, "Keep editing" stays with the study.
+- **Prohibited lists, faster:** all items in one table with RAYDAR's reading (common brands first), outcome, window and
+  whether RAYDAR is "sure"; tick many, set the outcome or window, confirm together. Paste a list (it goes into a
+  question section as a red "please exclude" list, the way TST writes them). Copy confirmed items from another study
+  with the same wording. A shared library of confirmed items (`proLibrary` in RAYDAR study settings.json).
+- 2.13 fix: the admin header's Clinibase logo letters were white on white.
 
 ## New in 2.13
 

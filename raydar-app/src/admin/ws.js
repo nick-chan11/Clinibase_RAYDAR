@@ -35,7 +35,12 @@ export const W = {
   drafts: {}, undo: {}, redo: {},
   qc: clone(QC.raw), qcDirty: false,
   previewing: false, msg: null, busy: false, dialog: null, unlocked: false,
+  // 2.14: side panels folded away (kept in this browser), questions ticked for a bulk change, when each draft was saved,
+  // and the tab to come back to after a preview
+  palShut: ls.get('raydar.admin.palShut') === '1', insShut: ls.get('raydar.admin.insShut') === '1',
+  multi: [], savedAt: {}, saveErr: {}, lastTab: 'questions',
 };
+export function setPanel(k, shut) { W[k] = shut; ls.set('raydar.admin.' + k, shut ? '1' : '0'); notify(); }
 /* 2.8: unpublished Quick check changes are kept like a draft (studies folder _drafts, or this browser) */
 const QC_DRAFT = '_quick check.json', LOCAL_QC = 'raydar.admin.qcdraft';
 let qcTimer = null;
@@ -52,7 +57,8 @@ async function saveQcDraft() {
 function qcPublished() { W.qcDirty = false; saveQcDraft(); }
 
 export function setName(n) { W.name = String(n || '').trim(); ls.set(NAME_KEY, W.name); notify(); }
-export function say(text, kind) { W.msg = text ? { text, kind: kind || 'ok' } : null; notify(); }
+/** A message at the top of the admin. acts: [{ label, fn }] buttons beside it (2.14: Undo, Keep editing) */
+export function say(text, kind, acts) { W.msg = text ? { text, kind: kind || 'ok', acts: acts || null } : null; notify(); }
 
 export const SITES = ['Emeritus Melbourne', 'Emeritus Sydney', 'Veritus'];
 export const fileFor = (site, code) => site + ' - ' + String(code).trim() + ' - pre-screening.json';
@@ -146,18 +152,29 @@ export function redo() {
 /* ---- drafts: saved in the folder, or this browser ---- */
 export async function saveDraft(file) {
   const b = W.drafts[file];
-  if (!b) return;
+  if (!b) return false;
   const keep = changed(file);
   try {
     if (FOLDER.write && FOLDER.handle) {
       if (keep) await writeJson(FOLDER.handle, ['_drafts'], file, { ...b, savedBy: W.name, savedAt: new Date().toISOString() });
       else await removeFile(FOLDER.handle, ['_drafts'], file);
+      W.savedAt[file] = { at: new Date(), where: 'folder' };
     } else {
       const all = JSON.parse(ls.get(LOCAL_DRAFTS) || '{}');
       if (keep) all[file] = b; else delete all[file];
-      if (!ls.set(LOCAL_DRAFTS, JSON.stringify(all))) say('The draft couldn\'t be saved in this browser (storage full or blocked). Connect the studies folder to keep drafts.', 'warn');
+      if (!ls.set(LOCAL_DRAFTS, JSON.stringify(all))) { W.saveErr[file] = 'storage full or blocked'; say('The draft couldn\'t be saved in this browser (storage full or blocked). Connect the studies folder to keep drafts.', 'warn'); return false; }
+      W.savedAt[file] = { at: new Date(), where: 'browser' };
     }
-  } catch (e) { say('The draft couldn\'t be saved: ' + e.message, 'warn'); }
+    delete W.saveErr[file]; notify();
+    return true;
+  } catch (e) { W.saveErr[file] = e.message; say('The draft couldn\'t be saved: ' + e.message, 'warn'); return false; }
+}
+/** 2.14: the Save draft button: save now, and say where */
+export async function saveNow(file) {
+  clearTimeout(saveTimer);
+  const ok = await saveDraft(file);
+  if (ok) say('Draft saved ' + (W.savedAt[file].where === 'folder' ? 'to the studies folder' : 'in this browser (connect the studies folder so others can see it)') + '. Not published: recruiters don\'t see it yet.');
+  return ok;
 }
 export async function loadDrafts() {
   const found = {};
@@ -359,11 +376,14 @@ export function beginPreview(bundle, saveCall) {
   startPreview({ file: bundle.file, esource: bundle.esource, dates: bundle.dates, schedule: bundle.schedule, settings: bundle.settings });
   W.previewing = true; notify();
 }
-export function finishPreview() {
+/** where: 'edit' back to the tab the draft was being edited on (2.14), 'studies' the list of studies, else the Publish tab */
+export function finishPreview(where) {
   endPreview();
   W.previewing = false;
   const r = restoreCall; restoreCall = null;
   if (r) r();
+  if (where === 'studies') { W.view = 'studies'; W.sel = null; }
+  else if (where === 'edit' && W.file && W.drafts[W.file]) { W.view = 'study'; W.tab = W.lastTab || 'questions'; }
   notify();
 }
 export { rebuild };

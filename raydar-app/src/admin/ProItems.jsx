@@ -4,10 +4,12 @@
    words; TST confirms or corrects it. Saved in the study's settings as proItems[key]. Publishing asks for every
    item to be confirmed (or "publish anyway"). Conditions stay a "possible match" on their words. */
 import { useState } from 'react';
-import { W, edit } from './ws.js';
+import { W, edit, say, undo, saveSetting, draftFor, studyRows } from './ws.js';
+import { SETTINGS } from '../esource/studies.js';
+import { isNotesPage } from './ops.js';
 import { TextBox } from './TextBox.jsx';
-import { itemKey, itemFor, prefill, windowWords, itemMatches, checkMed, checkHx, hxWords, UNIT_WORDS } from '../medicines/items.js';
-import { suggest, groupName, dictionary, cap, routeWords, dictVersion } from '../medicines/dict.js';
+import { itemKey, itemFor, prefill, windowWords, itemMatches, checkMed, checkHx, hxWords, UNIT_WORDS, coverWords } from '../medicines/items.js';
+import { suggest, groupName, dictionary, cap, routeWords, dictVersion, isCommon } from '../medicines/dict.js';
 
 const Ic = ({ n }) => <i className={'ti ' + n} aria-hidden="true" />;
 const FORMS = [['', 'Any form'], ['ios', 'Taken by mouth or injected (systemic)'], ['o', 'By mouth only'], ['t', 'On the skin only'], ['n', 'Nasal only']];
@@ -19,7 +21,7 @@ export function unconfirmed(s, b) {
 }
 
 export function Prohibited({ b, s }) {
-  const [kind, setKind] = useState('med'), [sel, setSel] = useState(null);
+  const [kind, setKind] = useState('med'), [sel, setSel] = useState(null), [mode, setMode] = useState('table');
   const set = b.settings || {};
   const all = (s.proAll || {})[kind] || [];
   const skip = set.proSkip || [];
@@ -37,8 +39,10 @@ export function Prohibited({ b, s }) {
       <div className="ad-row" style={{ marginBottom: 8 }}>
         <span className="ad-seg"><button className={kind === 'med' ? 'on' : ''} onClick={() => setKind('med')}>Medications ({((s.proAll || {}).med || []).length})</button><button className={kind === 'hx' ? 'on' : ''} onClick={() => setKind('hx')}>Conditions ({((s.proAll || {}).hx || []).length})</button></span>
         {kind === 'med' && shown.length ? <span className={left ? 'ad-err' : 'ad-ok'}>{left ? left + ' of ' + shown.length + ' still to confirm' : 'All ' + shown.length + ' confirmed'}</span> : null}
+        {kind === 'med' ? <span className="ad-seg" style={{ marginLeft: 'auto' }}><button className={mode === 'table' ? 'on' : ''} onClick={() => setMode('table')}>All in one table</button><button className={mode === 'one' ? 'on' : ''} onClick={() => setMode('one')}>One at a time</button></span> : null}
       </div>
-      {!srcs.length ? <p className="ad-mut">None found.</p> : kind === 'hx' ? <Conditions b={b} s={s} srcs={srcs} all={all} skip={skip} title={title} /> : (
+      <Faster key={kind} b={b} s={s} shown={kind === 'med' ? shown : []} kind={kind} />
+      {!srcs.length ? <p className="ad-mut">None found.</p> : kind === 'med' && mode === 'table' ? <ProTable b={b} s={s} shown={shown} open={(k) => { setSel(k); setMode('one'); }} /> : kind === 'hx' ? <Conditions b={b} s={s} srcs={srcs} all={all} skip={skip} title={title} /> : (
         <div className="ad-pro2">
           <div className="ad-pro2-list">
             {srcs.map((src) => (
@@ -61,6 +65,155 @@ export function Prohibited({ b, s }) {
         </div>
       )}
     </section>
+  );
+}
+
+/* ===================== 2.14: faster prohibited lists ===================== */
+const norm = (t) => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim();
+const plainItem = (it) => ({ cov: it.cov, o: it.o, win: it.win, rt: it.rt || '', ex: it.ex || [], ask: !!it.ask });
+/** RAYDAR is "sure" when every word matched the dictionary, nothing was read by a close spelling, and no group is only a suggestion */
+function sureOf(s, p) {
+  const it = itemFor(s, p), pre = prefill(p);
+  return !it.ask && ((it.cov.i || []).length || (it.cov.g || []).length) && !(pre.guess || []).length && !(pre.sug || []).length;
+}
+function setItems(keys, fn, s, shown) {
+  edit((x) => {
+    x.settings = x.settings || {};
+    x.settings.proItems = { ...(x.settings.proItems || {}) };
+    shown.filter((p) => keys.includes(itemKey(p))).forEach((p) => { x.settings.proItems[itemKey(p)] = fn(JSON.parse(JSON.stringify(itemFor(s, p))), p); });
+  }, 'esource');
+}
+
+/** Every item on one screen: RAYDAR's reading, the outcome and window, and whether it's sure. Tick many, change once. */
+function ProTable({ b, s, shown, open }) {
+  const [tick, setTick] = useState([]), [wn, setWn] = useState(90), [wu, setWu] = useState('d');
+  const rows = shown.map((p) => ({ p, k: itemKey(p), it: itemFor(s, p), sure: sureOf(s, p) }));
+  const all = (f) => setTick(rows.filter(f).map((r) => r.k));
+  const ticked = rows.filter((r) => tick.includes(r.k));
+  const apply = (fn, what) => { setItems(tick, (it) => ({ ...plainItem(it), ...fn(it), conf: false }), s, shown); say(what + ' for ' + tick.length + '. Confirm them when they look right.', 'ok', [{ label: 'Undo', fn: undo }]); };
+  const confirmT = () => { const n = tick.length; setItems(tick, (it) => ({ ...plainItem(it), conf: true, by: W.name || '', at: new Date().toISOString().slice(0, 10) }), s, shown); setTick([]); say(n + ' confirmed.', 'ok', [{ label: 'Undo', fn: undo }]); };
+  const sureLeft = rows.filter((r) => r.sure && !r.it.conf).length, lookLeft = rows.filter((r) => !r.sure && !r.it.conf).length;
+  return (
+    <div className="ad-protable">
+      <div className="ad-row ad-small">
+        <span className="ad-ok" style={{ margin: 0 }}>{sureLeft} RAYDAR is sure about</span>
+        <span className="ad-warn">{lookLeft} to look at</span>
+        <span style={{ flex: 1 }} />
+        <button className="ad-btn sm" onClick={() => all((r) => r.sure && !r.it.conf)}>Tick the {sureLeft} sure ones</button>
+        <button className="ad-btn sm ghost" onClick={() => all((r) => !r.it.conf)}>Tick all not confirmed</button>
+      </div>
+      {ticked.length ? (
+        <div className="ad-bulk" role="toolbar" aria-label={ticked.length + ' ticked'}>
+          <b>{ticked.length} ticked</b><span style={{ flex: 1 }} />
+          <button className="ad-btn sm" onClick={() => apply(() => ({ o: 'x', ask: false }), 'Set to Exclude')}>Exclude</button>
+          <button className="ad-btn sm" onClick={() => apply(() => ({ o: 'd' }), 'Set to Doctor check')}>Doctor check</button>
+          <span className="ad-row" style={{ gap: 4 }}>
+            <button className="ad-btn sm" onClick={() => apply(() => ({ win: { k: 'in', n: Math.max(1, +wn || 1), u: wu } }), 'Window set to within ' + wn + ' ' + UNIT_WORDS[wu])}>Within</button>
+            <input type="number" min="1" value={wn} onChange={(e) => setWn(e.target.value)} aria-label="How many" style={{ width: 60 }} />
+            <select value={wu} onChange={(e) => setWu(e.target.value)} aria-label="Days, weeks, months or years">{Object.entries(UNIT_WORDS).map(([u, w]) => <option key={u} value={u}>{w}</option>)}</select>
+          </span>
+          <button className="ad-btn sm" onClick={() => apply(() => ({ win: { k: 'cur' } }), 'Window set to current use')}>Current</button>
+          <button className="ad-btn sm" onClick={() => apply(() => ({ win: { k: 'ever' } }), 'Window set to ever used')}>Ever</button>
+          <button className="ad-btn sm pri" onClick={confirmT}><Ic n="ti-check" /> Confirm {ticked.length}</button>
+          <button className="ad-btn sm ghost" onClick={() => setTick([])}>Clear</button>
+        </div>
+      ) : null}
+      <div className="ad-tablewrap">
+        <table className="ad-ptab">
+          <thead><tr><th><input type="checkbox" aria-label="Tick all" checked={rows.length > 0 && tick.length === rows.length} onChange={(e) => setTick(e.target.checked ? rows.map((r) => r.k) : [])} /></th><th>eSource item</th><th>RAYDAR's reading</th><th>Outcome</th><th>Window</th><th>Status</th><th /></tr></thead>
+          <tbody>
+            {rows.map(({ p, k, it, sure }) => {
+              const m = it.ask ? { brands: [] } : itemMatches(it);
+              const ex = m.brands.filter(isCommon).concat(m.brands.filter((x) => !isCommon(x))).slice(0, 3).map(cap);
+              return (
+                <tr key={k} className={tick.includes(k) ? 'on' : ''}>
+                  <td><input type="checkbox" aria-label={'Tick ' + p.n} checked={tick.includes(k)} onChange={() => setTick(tick.includes(k) ? tick.filter((x) => x !== k) : tick.concat(k))} /></td>
+                  <td>{p.n}{p.w ? <div className="ad-mut ad-small">under "{String(p.w).slice(0, 60)}"</div> : null}</td>
+                  <td>{it.ask ? <span className="ad-mut">Recruiters ask about it</span> : coverWords(it) || <span className="ad-err">Nothing matched</span>}{ex.length ? <div className="ad-mut ad-small">e.g. {ex.join(', ')}</div> : null}</td>
+                  <td><span className={'ad-tag ' + (it.o === 'x' ? 'bad' : 'warn')}>{it.o === 'x' ? 'Exclude' : 'Doctor check'}</span></td>
+                  <td className="ad-small">{windowWords(it.win)}</td>
+                  <td>{it.conf ? <span className="ad-tag ok">Confirmed</span> : sure ? <span className="ad-tag acc">Sure</span> : <span className="ad-tag warn">Look at</span>}</td>
+                  <td><button className="ad-btn sm ghost" onClick={() => open(k)}>Open</button></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="ad-mut ad-small">"Sure" means every word matched the medicines dictionary and nothing was only a guess. RAYDAR still never decides: an item counts once someone confirms it.</p>
+    </div>
+  );
+}
+
+/** Paste a list, copy from a similar study, or use the shared library */
+function Faster({ b, s, shown, kind }) {
+  const [open, setOpen] = useState(null), [txt, setTxt] = useState(''), [head, setHead] = useState(''), [from, setFrom] = useState(''), [pk, setPk] = useState(kind || 'med');
+  // lists are read from the question sections (not the study notes); default to the one with the medication log
+  const secs = (b.esource.pages || []).map((pg, i) => ({ pg, i })).filter((x) => !isNotesPage(x.pg));
+  const logSec = secs.find((x) => JSON.stringify(x.pg.elements || []).includes('paneldynamic'));
+  const [sec, setSec] = useState(String((logSec || secs[0] || { i: 0 }).i));
+  const lib = SETTINGS.proLibrary || {};
+  const libHits = shown.filter((p) => lib[norm(p.n)] && !itemFor(s, p).conf);
+  const others = studyRows().filter((r) => r.file !== b.file);
+  const paste = () => {
+    const lines = txt.split(/\r?\n/).map((l) => l.replace(/^\s*([-•*·]|\d+[.)])\s*/, '').trim()).filter(Boolean);
+    if (!lines.length) return;
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const word = pk === 'med' ? 'medications' : 'conditions';
+    const html = '<p><span style="color:red;"><strong>' + esc(head.trim() || 'Prohibited ' + word) + ' - please exclude 🛑</strong></span></p><ul>' + lines.map((l) => '<li>' + esc(l) + '</li>').join('') + '</ul>';
+    edit((x) => {
+      const pg = x.esource.pages[+sec];
+      (pg.elements = pg.elements || []).push({ type: 'html', name: 'Prohibited ' + word + ' list ' + (pg.elements.length + 1), html });
+    }, 'esource');
+    say('Added ' + lines.length + ' ' + word + ' as a red "please exclude" list at the end of ' + (b.esource.pages[+sec].title || b.esource.pages[+sec].name) + '. RAYDAR has read them' + (pk === 'med' ? ' into the table below; check and confirm.' : ' into Conditions.'), 'ok', [{ label: 'Undo', fn: undo }]);
+    setTxt(''); setOpen(null);
+  };
+  const copyFrom = () => {
+    const o = draftFor(from); const items = (o && o.settings && o.settings.proItems) || {};
+    const byWords = {}; Object.entries(items).forEach(([k, v]) => { if (v && v.conf) byWords[norm(k.split(' | ').slice(1).join(' | '))] = v; });
+    const hits = shown.filter((p) => byWords[norm(p.n)]);
+    if (!hits.length) return say('No items in ' + from.replace(/ - pre-screening\.json$/, '') + ' have the same wording as this study\'s.', 'warn');
+    setItems(hits.map(itemKey), (it, p) => ({ ...plainItem(byWords[norm(p.n)]), conf: false }), s, shown);
+    say('Copied ' + hits.length + ' items from ' + from.replace(/ - pre-screening\.json$/, '') + '. They\'re marked to confirm here too.', 'ok', [{ label: 'Undo', fn: undo }]);
+  };
+  const useLib = () => { setItems(libHits.map(itemKey), (it, p) => ({ ...plainItem(lib[norm(p.n)]), conf: false }), s, shown); say('Filled ' + libHits.length + ' items from the shared library. Confirm them when they look right.', 'ok', [{ label: 'Undo', fn: undo }]); };
+  const addLib = async () => {
+    const conf = shown.filter((p) => itemFor(s, p).conf);
+    if (!conf.length) return say('Confirm some items first; only confirmed items go in the library.', 'warn');
+    const next = { ...lib }; conf.forEach((p) => { next[norm(p.n)] = { ...plainItem(itemFor(s, p)), from: b.file, by: W.name || '', at: new Date().toISOString().slice(0, 10) }; });
+    try { await saveSetting('proLibrary', next); say('Added ' + conf.length + ' confirmed items to the shared library. Other studies with the same wording can use them.'); } catch (e) { say('Couldn\'t save the library: ' + e.message, 'warn'); }
+  };
+  return (
+    <div className="ad-faster">
+      <div className="ad-row">
+        <span className="ad-small" style={{ fontWeight: 600 }}>Faster:</span>
+        <button className={'ad-btn sm' + (open === 'paste' ? ' on' : '')} onClick={() => setOpen(open === 'paste' ? null : 'paste')}><Ic n="ti-clipboard-text" /> Paste a list</button>
+        {kind === 'hx' ? null : <>
+        <button className={'ad-btn sm' + (open === 'copy' ? ' on' : '')} onClick={() => setOpen(open === 'copy' ? null : 'copy')}><Ic n="ti-copy" /> Copy from another study</button>
+        <button className="ad-btn sm" disabled={!libHits.length} onClick={useLib} title="Items the team has confirmed before, with the same wording"><Ic n="ti-books" /> Use the shared library{libHits.length ? ' (' + libHits.length + ')' : ''}</button>
+        <button className="ad-btn sm ghost" onClick={addLib}><Ic n="ti-bookmark-plus" /> Add confirmed items to the library</button>
+        </>}
+      </div>
+      {open === 'paste' ? (
+        <div className="ad-field">
+          <div className="ad-row">
+            <span className="ad-seg"><button className={pk === 'med' ? 'on' : ''} onClick={() => setPk('med')}>Medications</button><button className={pk === 'hx' ? 'on' : ''} onClick={() => setPk('hx')}>Conditions</button></span>
+            <label className="ad-row ad-small">Add it to the section <select value={sec} onChange={(e) => setSec(e.target.value)}>{secs.map(({ pg, i }) => <option key={i} value={i}>{pg.title || pg.name}</option>)}</select></label>
+          </div>
+          <label className="ad-field">List heading, as in the protocol <input value={head} onChange={(e) => setHead(e.target.value)} placeholder={pk === 'med' ? 'e.g. Prohibited medications within 30 days of screening' : 'e.g. Exclusionary medical conditions'} /></label>
+          <label className="ad-field">The items, one per line (straight from the protocol or a spreadsheet)
+            <textarea rows={6} value={txt} onChange={(e) => setTxt(e.target.value)} placeholder={'Incretins (GLP-1 or GIP drugs)\nOrlistat\nPhentermine/topiramate'} /></label>
+          <div className="ad-row"><button className="ad-btn pri sm" disabled={!txt.trim()} onClick={paste}>Add {txt.split(/\n/).filter((l) => l.trim()).length || ''} items</button><span className="ad-mut ad-small">They go in as a red "please exclude" list, the way TST writes them, and RAYDAR reads them like any other list.</span></div>
+        </div>
+      ) : null}
+      {open === 'copy' ? (
+        <div className="ad-row">
+          <select value={from} onChange={(e) => setFrom(e.target.value)} aria-label="Study to copy from"><option value="">Pick a study…</option>{others.map((r) => <option key={r.file} value={r.file}>{r.file.replace(/ - pre-screening\.json$/, '')}</option>)}</select>
+          <button className="ad-btn sm pri" disabled={!from} onClick={copyFrom}>Copy its confirmed items</button>
+          <span className="ad-mut ad-small">Items with the same wording take that study's confirmed reading.</span>
+        </div>
+      ) : null}
+    </div>
   );
 }
 

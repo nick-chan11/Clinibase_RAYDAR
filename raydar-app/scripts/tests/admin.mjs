@@ -59,8 +59,39 @@ check(await p.evaluate(() => window.raydar.ranked(true).some((x) => x.s.file ===
 await p.fill('.ad-search', 'SRSD'); await p.locator('.ad-tr', { hasText: 'SRSD' }).locator('button:has-text("Open")').click();
 await p.click('.ad-etabs button:has-text("Preview and publish")'); await p.click('button:has-text("Preview as a recruiter")'); await p.waitForTimeout(800);
 check(await p.locator('text=Previewing a draft').count() === 1 && (await p.evaluate(() => window.raydar.S.stage)) === 'ps', 'a draft previews in the call screens');
-await p.click('button:has-text("Back to the study admin")'); await p.waitForTimeout(500);
-check(await p.locator('.ad-badge').count() === 1, 'and comes back to the study admin');
+await p.click('button:has-text("Back to editing")'); await p.waitForTimeout(500);
+check(await p.locator('.ad-badge').count() === 1 && await p.locator('.ad-editor').count() === 1, 'and comes back to the study admin, on the draft being edited');
+
+/* 2.14: ready-made sets, delete on the card with Undo, ticking several, the prohibited-list table */
+await p.click('.ad-etabs button:has-text("Questions")'); await p.waitForTimeout(200);
+let n = await p.locator('.ad-card2').count();
+for (const k of ['Question with follow-ups', 'Holidays and time away', 'Contraception', 'Conclusion and referral']) { await p.locator('.ad-blk.set', { hasText: k }).dblclick(); await p.waitForTimeout(200); }
+const n2 = await p.locator('.ad-card2').count();
+check(n2 > n + 25, 'the ready-made sets add their questions (' + n + ' → ' + n2 + ' cards)');
+const hasSets = await p.evaluate(() => { const t = document.querySelector('.ad-canvas').innerText; return /does not guarantee your participation/.test(t) && /referral program/.test(t) && /holidays planned/.test(t) && /contraception/i.test(t); });
+check(hasSets, 'with the eSource wording (booking warning, referral, holidays, contraception)');
+await p.locator('.ad-card2:not(.panel)').last().locator('> .ad-cacts button.del').click(); await p.waitForTimeout(150);
+check(await p.locator('.ad-card2').count() === n2 - 1, 'a card deletes from the card itself');
+await p.click('.ad-msg button:has-text("Undo")'); await p.waitForTimeout(150);
+check(await p.locator('.ad-card2').count() === n2, 'and Undo brings it back');
+await p.locator('.ad-tick').nth(0).check(); await p.locator('.ad-tick').nth(1).check(); await p.waitForTimeout(150);
+check(/2 selected/.test(await p.locator('.ad-bulk').innerText()), 'ticking two shows the bar for both');
+await p.click('.ad-bulk button:has-text("Delete 2")'); await p.waitForTimeout(150);
+check(await p.locator('.ad-card2').count() < n2, 'and deletes them together');
+await p.click('.ad-msg button:has-text("Undo")'); await p.waitForTimeout(150);
+await p.locator('.ad-pal .ad-caprow button').click(); await p.waitForTimeout(100);
+check(await p.locator('.ad-pal').count() === 0 && await p.locator('.ad-fold').count() === 1, 'the blocks panel folds away');
+await p.click('.ad-fold'); await p.waitForTimeout(100);
+await p.click('button:has-text("Save draft")'); await p.waitForTimeout(400);
+check(/Draft saved/.test(await p.locator('.ad-ehead').innerText()), 'Save draft says when it saved');
+await p.click('.ad-etabs button:has-text("Quick check and lists")'); await p.waitForTimeout(300);
+const rows = await p.locator('.ad-ptab tbody tr').count();
+await p.click('button:has-text("Paste a list")'); await p.fill('.ad-faster textarea', 'Orlistat\nPhentermine'); await p.click('.ad-faster button:has-text("Add 2 items")'); await p.waitForTimeout(300);
+const pasted = await p.locator('.ad-ptab tbody tr', { hasText: 'Prohibited medications - please exclude' }).allInnerTexts();
+check(pasted.length === 2 && /Orlistat/.test(pasted[0]) && /Phentermine/.test(pasted[1]), 'a pasted list becomes prohibited items (' + pasted.length + ' rows from it; table ' + rows + ' → ' + (await p.locator('.ad-ptab tbody tr').count()) + ')');
+await p.click('button:has-text("sure ones")'); const nt = +(await p.locator('.ad-protable .ad-bulk b').innerText()).split(' ')[0];
+await p.click('.ad-protable .ad-bulk button:has-text("Confirm")'); await p.waitForTimeout(200);
+check(nt > 0 && (await p.locator('.ad-ptab .ad-tag.ok').count()) >= nt, 'the items RAYDAR is sure about confirm together (' + nt + ')');
 
 if (errors.length) { failed++; console.log('Page errors: ' + errors.slice(0, 3).join(' | ')); }
 await browser.close(); await srv.close();

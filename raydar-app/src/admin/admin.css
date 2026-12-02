@@ -20,7 +20,7 @@
 #rd .ad-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;background:var(--surface-2);border-bottom:1px solid var(--border-strong)}
 #rd .ad-brand{font-size:19px;font-weight:700;letter-spacing:.06em}
 #rd .ad-brand span{color:var(--text-accent)}
-#rd .ad-badge{font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 10px;border-radius:6px;background:var(--ad-purple-bg);color:var(--ad-purple-fg);border:1px solid var(--ad-purple)}
+#rd .ad-badge{font-size:12px;font-weight:700;letter-spacing:.08em;padding:4px 10px;border-radius:6px;background:var(--ad-purple-bg);color:var(--ad-purple-fg);border:1px solid var(--ad-purple)}
 #rd .ad-sub{font-size:13px;color:var(--text-secondary)}
 #rd .ad-namebox{display:flex;gap:6px;align-items:center;font-size:12px}
 #rd .ad-namebox label{display:flex;gap:6px;align-items:center}
@@ -30,7 +30,7 @@
 #rd .ad-navi:hover{background:var(--surface-2)}
 #rd .ad-navi.on{background:var(--bg-accent);color:var(--text-accent);font-weight:600}
 #rd .ad-navnote{margin-top:auto;padding:10px;border-radius:10px;background:var(--ad-purple-bg);color:var(--ad-purple-fg);border:1px solid var(--ad-purple);font-size:12px;line-height:1.5}
-#rd .ad-navnote b{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:3px}
+#rd .ad-navnote b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:3px}
 #rd .ad-main{padding:16px 22px;min-width:0}
 #rd .ad-page{display:flex;flex-direction:column;gap:12px;max-width:1500px}
 #rd .ad-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -62,7 +62,7 @@
 #rd .ad-field.sm input{width:100px}
 #rd .ad-check{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:400}
 #rd .ad-search{flex:1;min-width:260px;height:36px}
-#rd .ad-tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}
+#rd .ad-tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}
 #rd .ad-tag.ok{background:var(--bg-success);color:var(--text-success)}
 #rd .ad-tag.warn{background:var(--bg-warning);color:var(--text-warning)}
 #rd .ad-tag.dash{border:1px dashed var(--border-stronger);color:var(--text-primary)}
@@ -96,10 +96,10 @@
 /* builder */
 #rd .ad-builder{display:grid;grid-template-columns:220px minmax(0,1fr) 380px;gap:14px;align-items:start}
 #rd .ad-pal,#rd .ad-insp{position:sticky;top:70px;max-height:calc(100vh - 86px);overflow:auto;background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:7px}
-#rd .ad-cap{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--text-secondary)}
+#rd .ad-cap{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--text-secondary)}
 #rd .ad-blk{padding:8px 10px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);cursor:grab;display:flex;flex-direction:column;font-size:13px}
 #rd .ad-blk b{font-weight:600}
-#rd .ad-blk span{font-size:11px;color:var(--text-secondary)}
+#rd .ad-blk span{font-size:12px;color:var(--text-secondary)}
 #rd .ad-blk:hover{border-color:var(--border-accent)}
 #rd .ad-blk.note{border-color:var(--border-warning);background:var(--bg-warning)}
 #rd .ad-blk.sec{border-style:dashed}
@@ -161,7 +161,7 @@
 #rd .ad-visits{display:flex;flex-direction:column;gap:4px;margin-top:6px}
 #rd .ad-vh,#rd .ad-vr{display:grid;grid-template-columns:minmax(0,1fr) 90px 150px 110px 30px;gap:6px;align-items:center}
 #rd .ad-vh.roll,#rd .ad-vr.roll{grid-template-columns:minmax(0,1fr) 110px 90px 110px 30px}
-#rd .ad-vh{font-size:11px;font-weight:600;color:var(--text-secondary)}
+#rd .ad-vh{font-size:12px;font-weight:600;color:var(--text-secondary)}
 #rd .ad-probs{margin:8px 0 0;padding-left:18px;color:var(--text-danger);font-size:12px}
 
 /* checks and publish */
@@ -210,7 +210,6 @@
 }
 /* prohibited items (src/admin/ProItems.jsx) */
 #rd .ad-tag.acc{background:var(--bg-accent);color:var(--text-accent)}
-#rd .ad-warn{color:var(--text-warning);font-size:12px}
 #rd .ad-fl{font-size:12px;font-weight:600;margin:12px 0 4px;color:var(--text-secondary)}
 #rd .ad-pro2{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:14px;align-items:start}
 @media (max-width:900px){#rd .ad-pro2{grid-template-columns:1fr}}
@@ -233,3 +232,52 @@
 #rd .ad-pro2-ed .ad-quote{overflow-wrap:anywhere}
 #rd .ad-pro2-ed select{max-width:100%;min-width:0}
 #rd .ad-pro2-grid>div{min-width:0}
+
+/* ===================== 2.14 study admin ===================== */
+/* side panels fold away to give the questions the width */
+#rd .ad-builder.palshut{grid-template-columns:40px minmax(0,1fr) 380px}
+#rd .ad-builder.insshut{grid-template-columns:220px minmax(0,1fr) 40px}
+#rd .ad-builder.palshut.insshut{grid-template-columns:40px minmax(0,1fr) 40px}
+#rd .ad-fold{position:sticky;top:70px;writing-mode:vertical-rl;min-height:120px;padding:12px 6px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface-2);color:var(--text-primary);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+#rd .ad-fold:hover{border-color:var(--border-accent)}
+#rd .ad-caprow{display:flex;align-items:center;justify-content:space-between;gap:6px}
+/* ready-made sets */
+#rd .ad-blk.set{background:var(--say-bg);border-color:var(--say-line)}
+/* tick boxes, delete on the card, the bulk bar */
+#rd .ad-tick{width:16px;height:16px;margin:3px 0 0;flex-shrink:0;accent-color:var(--fill-accent);cursor:pointer}
+#rd .ad-card2.ticked{border-color:var(--border-accent);box-shadow:0 0 0 3px var(--bg-accent)}
+#rd .ad-cacts{display:flex;flex-direction:column;gap:2px}
+#rd .ad-sel{border-radius:6px;min-width:28px;min-height:28px}
+#rd .ad-sel:hover{background:var(--hover-tint)}
+#rd .ad-sel.del:hover{color:var(--text-danger);background:var(--bg-danger)}
+#rd .ad-bulk{position:sticky;top:60px;z-index:4;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;padding:8px 10px 8px 14px;border-radius:10px;background:var(--head,#0d3060);color:#fff;box-shadow:var(--shadow-2)}
+#rd .ad-bulk .ad-btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+#rd .ad-bulk .ad-btn.danger{color:#ffb3b3;border-color:rgba(255,179,179,.5)}
+#rd .ad-bulk select{height:30px;border-radius:8px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}
+#rd .ad-bulk select option{color:#0f1e33}
+/* a question's notes beside it */
+#rd .ad-pair{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;align-items:start}
+#rd .ad-pairnotes{display:flex;flex-direction:column;gap:6px}
+#rd .ad-card2.beside{background:var(--rec-bg,var(--bg-warning));border-color:var(--rec-line,var(--border-warning))}
+#rd .ad-card2.beside .ad-note{background:none;border:0;padding:0}
+#rd .ad-pairlab{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-warning);margin-bottom:4px}
+#rd .ad-hint{margin-top:6px;font-size:13px;padding:6px 9px;border-radius:8px;background:var(--rec-bg,var(--bg-warning));border:1px solid var(--rec-line,var(--border-warning))}
+#rd .ad-hint b{font-weight:600;margin-right:4px}
+
+/* the notes column needs room: in a narrow column (inside a group, or with both panels open) they stack under the question */
+#rd .ad-cards{container-type:inline-size}
+@container (max-width:620px){#rd .ad-pair{grid-template-columns:minmax(0,1fr)}}
+/* 2.13 fix: the admin's header is light, so its logo letters take the text colour (the recruiter header's are white) */
+#rd .ad-top .cblogo{color:var(--text-primary);border-right-color:var(--border-strong)}
+
+/* 2.14 prohibited lists: one table, faster ways in */
+#rd .ad-faster{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-1)}
+#rd .ad-btn.on{border-color:var(--border-accent);background:var(--bg-accent)}
+#rd .ad-protable{display:flex;flex-direction:column;gap:8px}
+#rd .ad-tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+#rd .ad-ptab{border-collapse:collapse;width:100%;font-size:13px}
+#rd .ad-ptab th{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);text-align:left;padding:7px 8px;border-bottom:1px solid var(--border);background:var(--surface-1);position:sticky;top:0}
+#rd .ad-ptab td{padding:8px;border-bottom:1px solid var(--border);vertical-align:top}
+#rd .ad-ptab tr.on td{background:var(--bg-accent)}
+#rd .ad-warn{color:var(--text-warning);font-size:13px}
+#rd .ad-tag.bad{background:var(--bg-danger);color:var(--text-danger)}
