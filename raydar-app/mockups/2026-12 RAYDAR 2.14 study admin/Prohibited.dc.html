@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prohibited lists, faster</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ad{font-family:"Fira Sans",system-ui,sans-serif;font-size:14px;line-height:1.5;color:#0f1e33;background:#ebf0f5}
+.card{background:#fff;border:1px solid #d3dce6;border-radius:12px;box-shadow:0 0 0 1px rgba(13,48,96,.03),0 1px 2px rgba(13,48,96,.06),0 8px 24px -6px rgba(13,48,96,.12);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.btn{font:inherit;font-size:13px;font-weight:500;color:#0f1e33;background:#fff;border:1px solid #a9b7c6;border-radius:8px;padding:6px 14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.pri{background:#0070ad;color:#fff;border-color:transparent;font-weight:600}
+.chip{font-size:12.5px;border-radius:999px;padding:1px 9px;font-weight:600;white-space:nowrap}
+.x{background:#fce8e8;color:#9b2222;border:1px solid #e88a8a}.d{background:#fdf0d9;color:#7a4806;border:1px solid #e8a33a}.ok{background:#e6f4da;color:#2e6410;border:1px solid #86bc4f}
+.tile{flex:1 1 240px;min-width:0;border:1px solid #d3dce6;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;background:#fff}
+.tile b{font-size:14px;font-weight:600}.tile span{font-size:13px;color:#3f4f64}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#56657a;text-align:left;padding:6px 8px;border-bottom:1px solid #d3dce6}
+td{padding:8px;border-bottom:1px solid #e6ecf2;vertical-align:top}
+tr.on td{background:#f2fafe}
+.why{font-size:12px;color:#56657a}
+</style>
+</helmet>
+<div class="ad" style="min-height: 1080px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 18px;">
+  <h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700;">Prohibited lists, faster</h1>
+
+  <section class="card">
+    <h2 style="margin: 0; font-size: 16px; font-weight: 600;">Four ways in (they work together)</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <div class="tile"><b>1. Paste the protocol's list</b><span>Paste straight from the protocol or a spreadsheet, one item per line. RAYDAR matches each to medicines and drug groups and suggests the outcome from its words.</span></div>
+      <div class="tile"><b>2. Review in one table</b><span>Every item on one screen, with RAYDAR's suggestion and why. Tick many, set the outcome and time window once, confirm them together.</span></div>
+      <div class="tile"><b>3. Copy from a similar study</b><span>Start from another study's confirmed list (PRA-216-101, -201, -301; SELENE 1 and 2; the same study at the other site), then change what differs.</span></div>
+      <div class="tile"><b>4. A shared library</b><span>Items the team confirms once (incretins, systemic steroids, anticoagulants…) and reuses in every study, already checked against the medicines dictionary.</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600; flex-grow: 1;">EMBOLD · Recent Weight Loss Medication · review</h2>
+      <span style="font-size: 13px; color: #2e6410;">5 RAYDAR is sure about</span>
+      <span style="font-size: 13px; color: #7a4806;">1 to look at</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #0d3060; color: #fff; border-radius: 10px; padding: 8px 10px 8px 14px;">
+      <strong style="font-weight: 600;">5 selected</strong><span style="flex-grow: 1;"></span>
+      <button class="btn" type="button" style="background: transparent; color: #fff; border-color: rgba(255,255,255,.3);">Set outcome ▾</button>
+      <button class="btn" type="button" style="background: transparent; color: #fff; border-color: rgba(255,255,255,.3);">Set time window ▾</button>
+      <button class="btn pri" type="button" style="background: #00aff5; color: #04213a;">Confirm 5</button>
+    </div>
+    <div style="overflow-x: auto;">
+    <table>
+      <thead><tr><th></th><th>eSource item</th><th>RAYDAR's reading</th><th>Outcome</th><th>Window</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr class="on"><td><input type="checkbox" checked aria-label="Select"></td><td>Incretins (GLP-1 or GIP drugs)</td><td>GLP-1 analogues, tirzepatide<div class="why">e.g. Ozempic, Wegovy, Mounjaro</div></td><td><span class="chip x">Excluded</span></td><td>From the list heading</td><td><span class="chip ok">Sure</span></td></tr>
+        <tr class="on"><td><input type="checkbox" checked aria-label="Select"></td><td>Orlistat</td><td>orlistat<div class="why">e.g. Xenical</div></td><td><span class="chip x">Excluded</span></td><td>From the list heading</td><td><span class="chip ok">Sure</span></td></tr>
+        <tr class="on"><td><input type="checkbox" checked aria-label="Select"></td><td>Bupropion/naltrexone</td><td>bupropion + naltrexone<div class="why">e.g. Contrave</div></td><td><span class="chip x">Excluded</span></td><td>From the list heading</td><td><span class="chip ok">Sure</span></td></tr>
+        <tr class="on"><td><input type="checkbox" checked aria-label="Select"></td><td>Phentermine/topiramate</td><td>phentermine, topiramate</td><td><span class="chip x">Excluded</span></td><td>From the list heading</td><td><span class="chip ok">Sure</span></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select"></td><td>Amylin analogues</td><td>No match in the medicines dictionary<div class="why">Not on the PBS: add a name, or keep as "ask only"</div></td><td><span class="chip x">Excluded</span></td><td>From the list heading</td><td><span class="chip d">Look at</span></td></tr>
+        <tr class="on"><td><input type="checkbox" checked aria-label="Select"></td><td>Sibutramine</td><td>sibutramine</td><td><span class="chip x">Excluded</span></td><td>From the list heading</td><td><span class="chip ok">Sure</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="margin: 0; font-size: 13px; color: #3f4f64;">"Sure" means every word of the item matched the dictionary and the heading says what it means ("exclude", "within 90 days"). TST still confirms; RAYDAR never decides on its own.</p>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

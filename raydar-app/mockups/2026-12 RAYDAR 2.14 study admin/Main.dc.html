@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Questions builder</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#00669c}a:hover{color:#0d3060}
+.ad{font-family:"Fira Sans",system-ui,sans-serif;font-size:14px;line-height:1.5;color:#0f1e33;background:#ebf0f5}
+.card{background:#fff;border:1px solid #d3dce6;border-radius:12px;box-shadow:0 0 0 1px rgba(13,48,96,.03),0 1px 2px rgba(13,48,96,.06),0 8px 24px -6px rgba(13,48,96,.12)}
+.btn{font:inherit;font-size:13px;font-weight:500;color:#0f1e33;background:#fff;border:1px solid #a9b7c6;border-radius:8px;padding:6px 14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:32px;box-sizing:border-box;transition:transform 150ms cubic-bezier(.32,.72,0,1),border-color 120ms ease}
+.btn:active{transform:scale(.97)}
+.pri{background:#0070ad;color:#fff;border-color:transparent;font-weight:600}
+.ghost{border-color:transparent;background:transparent}
+.ib{font:inherit;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:8px;background:transparent;color:#3f4f64;cursor:pointer}
+.ib:hover{background:#f5f8fb;border-color:#d3dce6}
+.del:hover{color:#9b2222;background:#fce8e8;border-color:#e88a8a}
+.chip{font-size:12.5px;border-radius:6px;padding:2px 9px}
+.ok{background:#e6f4da;color:#2e6410}.bad{background:#fce8e8;color:#9b2222}.warn{background:#fdf0d9;color:#7a4806}
+.blk{display:flex;flex-direction:column;gap:1px;border:1px solid #d3dce6;border-radius:8px;padding:7px 10px;background:#fff;cursor:grab}
+.blk b{font-weight:600;font-size:13px}.blk span{font-size:12px;color:#56657a}
+.cap{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#56657a}
+.qcard{display:flex;gap:10px;align-items:flex-start;padding:12px 12px 12px 10px;border:1px solid #d3dce6;border-radius:12px;background:#fff}
+.qcard.on{border-color:#00aff5;box-shadow:0 0 0 3px #e3f5fd}
+.note{background:#fff7e8;border:1px solid #efc77c;border-radius:10px;padding:10px 12px;font-size:13px}
+.tab{font:inherit;font-size:13.5px;border:0;background:transparent;padding:8px 2px;color:#3f4f64;border-bottom:3px solid transparent;cursor:pointer}
+.tab.on{color:#0f1e33;font-weight:600;border-bottom-color:#00aff5}
+</style>
+</helmet>
+<div class="ad" style="min-height: 1120px; display: flex; flex-direction: column;">
+
+  <header style="background: #0d3060; color: #fff; display: flex; align-items: center; gap: 14px; padding: 10px 20px; border-bottom: 3px solid #00aff5;">
+    <span style="font-size: 18px; font-weight: 700;">RAYDAR <span style="color: #5fd0fb;">2.14</span> <span style="font-weight: 400; color: #b7cce4;">Study admin</span></span>
+    <span style="flex-grow: 1;"></span>
+    <span style="font-size: 13px; color: #b7cce4;">Studies · Quick check · History · Studies folder</span>
+  </header>
+
+  <div style="padding: 14px 20px 0; display: flex; flex-direction: column; gap: 10px;">
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <button class="btn ghost" type="button">‹ Studies</button>
+      <strong style="font-family: ui-monospace, Menlo, monospace; font-size: 15px;">SRSD</strong>
+      <span class="chip" style="background: #e6f4f1; color: #0b5d56;">Emeritus Sydney</span>
+      <span class="chip warn">Unpublished changes</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #2e6410;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Draft saved at 2:41 pm
+      </span>
+      <span style="flex-grow: 1;"></span>
+      <button class="btn" type="button">Undo</button>
+      <button class="btn" type="button">Redo</button>
+      <button class="btn" type="button" style="border-color: #0070ad; color: #00669c;">Save draft</button>
+      <button class="btn pri" type="button">Preview and publish</button>
+    </div>
+    <nav style="display: flex; gap: 22px; border-bottom: 1px solid #d3dce6;" aria-label="Study parts">
+      <button class="tab on" type="button">Questions</button>
+      <button class="tab" type="button">Study notes and call script</button>
+      <button class="tab" type="button">Dates and visits</button>
+      <button class="tab" type="button">Quick check and lists</button>
+      <button class="tab" type="button">Preview and publish</button>
+    </nav>
+  </div>
+
+  <div style="display: flex; gap: 14px; padding: 14px 20px 24px; align-items: flex-start; flex-grow: 1;">
+
+    <sc-if value="{{ palOpen }}" hint-placeholder-val="{{ true }}">
+    <aside class="card" style="width: 260px; flex-shrink: 0; padding: 12px; display: flex; flex-direction: column; gap: 8px;" aria-label="Blocks">
+      <div style="display: flex; align-items: center; justify-content: space-between;"><span class="cap">Add to the page</span><button class="ib" type="button" aria-label="Hide blocks panel" onClick="{{ togglePal }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button></div>
+      <div class="blk"><b>Yes / No question</b><span>Each answer gets an outcome</span></div>
+      <div class="blk"><b>Pick one</b><span>Several answers, one chosen</span></div>
+      <div class="blk"><b>Tick all that apply</b><span>Several answers can be ticked, each with its own outcome</span></div>
+      <div class="blk"><b>Typed answer</b></div>
+      <div class="blk" style="background: #fff7e8; border-color: #efc77c;"><b>Recruiter note</b><span>Shown beside the question it belongs to</span></div>
+      <div class="cap" style="margin-top: 6px;">Ready-made sets <span class="chip" style="background: #e3f5fd; color: #00669c; text-transform: none; letter-spacing: 0;">New</span></div>
+      <div class="blk" style="border-color: #9fdcf7; background: #f2fafe;"><b>Question with follow-ups</b><span>Extra questions that show for one answer</span></div>
+      <div class="blk" style="border-color: #9fdcf7; background: #f2fafe;"><b>Holidays and time away</b><span>Uses Quick check's away dates</span></div>
+      <div class="blk" style="border-color: #9fdcf7; background: #f2fafe;"><b>Contraception</b><span>Women and men, set per study</span></div>
+      <div class="blk" style="border-color: #9fdcf7; background: #f2fafe;"><b>Conclusion and referral</b><span>Booking warning, checklist, referral</span></div>
+      <div class="cap" style="margin-top: 6px;">Saved blocks</div>
+      <p style="margin: 0; font-size: 12.5px; color: #56657a;">Select a question and use "Save as a block" to reuse it in other studies.</p>
+    </aside>
+    </sc-if>
+    <sc-if value="{{ palShut }}" hint-placeholder-val="{{ false }}">
+      <button class="btn" type="button" onClick="{{ togglePal }}" style="flex-shrink: 0; writing-mode: vertical-rl; padding: 12px 6px; min-height: 120px;">Blocks ›</button>
+    </sc-if>
+
+    <main style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 10px;">
+      <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+        <button class="btn" type="button">Demographics</button>
+        <button class="btn" type="button" style="background: #e3f5fd; border-color: #00aff5; color: #0d3060; font-weight: 600;">Medical Questions - 1</button>
+        <button class="btn" type="button">Medical Questions - 2</button>
+        <button class="btn" type="button">Contraception</button>
+        <button class="btn" type="button">+ Section</button>
+      </div>
+
+      <sc-if value="{{ anySel }}" hint-placeholder-val="{{ true }}">
+      <div style="position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #0d3060; color: #fff; border-radius: 10px; padding: 8px 10px 8px 14px;">
+        <strong style="font-weight: 600;">{{ selCount }} selected</strong>
+        <span style="flex-grow: 1;"></span>
+        <button class="btn" type="button" style="background: transparent; color: #fff; border-color: rgba(255,255,255,.3);">Move to section ▾</button>
+        <button class="btn" type="button" style="background: transparent; color: #fff; border-color: rgba(255,255,255,.3);">Move up</button>
+        <button class="btn" type="button" style="background: transparent; color: #fff; border-color: rgba(255,255,255,.3);">Move down</button>
+        <button class="btn" type="button" style="background: transparent; color: #fff; border-color: rgba(255,255,255,.3);">Edit together</button>
+        <button class="btn" type="button" style="background: transparent; color: #fff; border-color: rgba(255,255,255,.3);">Save as a block</button>
+        <button class="btn" type="button" style="background: transparent; color: #ffb3b3; border-color: rgba(255,179,179,.5);">Delete {{ selCount }}</button>
+        <button class="btn" type="button" onClick="{{ clearSel }}" style="background: transparent; color: #fff; border-color: transparent;">Clear</button>
+      </div>
+      </sc-if>
+
+      <div class="{{ cardA }}">
+        <input type="checkbox" checked="{{ selA }}" onChange="{{ toggleA }}" aria-label="Select this question" style="width: 18px; height: 18px; margin: 3px 0 0; accent-color: #0070ad;">
+        <span style="color: #7d8da1; padding-top: 1px;" aria-hidden="true">⋮⋮</span>
+        <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 8px;">
+          <strong style="font-size: 15px;">Has your body weight been stable for the past 3 months?</strong>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="chip ok">Yes - continue ✅</span><span class="chip bad">No - exclude 🚫</span></div>
+        </div>
+        <button class="ib" type="button" aria-label="Edit question">✎</button>
+        <button class="ib del" type="button" aria-label="Delete question" onClick="{{ delOne }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"></path></svg></button>
+      </div>
+
+      <div class="{{ cardB }}">
+        <input type="checkbox" checked="{{ selB }}" onChange="{{ toggleB }}" aria-label="Select this question" style="width: 18px; height: 18px; margin: 3px 0 0; accent-color: #0070ad;">
+        <span style="color: #7d8da1; padding-top: 1px;" aria-hidden="true">⋮⋮</span>
+        <div style="flex-grow: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start;">
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <strong style="font-size: 15px;">Could you please confirm the following in the past 3 months? A rough estimate is accepted</strong>
+            <span style="font-size: 13px; color: #56657a;">Log of medications</span>
+          </div>
+          <div class="note">
+            <div class="cap" style="color: #7a4806; margin-bottom: 4px;">Recruiter note · for this question</div>
+            <div style="color: #c0392b; font-weight: 600;">Please use the following formula to calculate bodyweight stability in the past 3 months</div>
+            <div style="margin-top: 6px;">Highest body weight - Lowest body weight / Highest body weight = n</div>
+            <div>n x 100 = percentage of weight loss in the past 3 months</div>
+            <div style="margin-top: 6px; font-weight: 600;">The percentage of weight loss in the past 3 months needs to be 5% or under.</div>
+          </div>
+        </div>
+        <button class="ib" type="button" aria-label="Edit question">✎</button>
+        <button class="ib del" type="button" aria-label="Delete question" onClick="{{ delOne }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"></path></svg></button>
+      </div>
+
+      <div class="{{ cardC }}">
+        <input type="checkbox" checked="{{ selC }}" onChange="{{ toggleC }}" aria-label="Select this question" style="width: 18px; height: 18px; margin: 3px 0 0; accent-color: #0070ad;">
+        <span style="color: #7d8da1; padding-top: 1px;" aria-hidden="true">⋮⋮</span>
+        <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 8px;">
+          <strong style="font-size: 15px;">[DO NOT READ] Has this participant had a fluctuation of body weight of 5% or less in the past 3 months, if any at all?</strong>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="chip ok">5% or less - continue ✅</span><span class="chip ok">No change - continue ✅</span><span class="chip bad">Greater than 5% - exclude 🚫</span></div>
+        </div>
+        <button class="ib" type="button" aria-label="Edit question">✎</button>
+        <button class="ib del" type="button" aria-label="Delete question" onClick="{{ delOne }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"></path></svg></button>
+      </div>
+
+      <div class="{{ cardD }}">
+        <input type="checkbox" checked="{{ selD }}" onChange="{{ toggleD }}" aria-label="Select this question" style="width: 18px; height: 18px; margin: 3px 0 0; accent-color: #0070ad;">
+        <span style="color: #7d8da1; padding-top: 1px;" aria-hidden="true">⋮⋮</span>
+        <div style="flex-grow: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start;">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <strong style="font-size: 15px;">How are you currently managing your type 2 diabetes?</strong>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="chip ok">Diet and exercise alone - continue ✅</span><span class="chip ok">Oral antidiabetic drug with stable dose for last 2 months - continue ✅</span><span class="chip bad">Non-oral antidiabetic drug - exclude 🚫</span></div>
+          </div>
+          <div class="note">
+            <div class="cap" style="color: #7a4806; margin-bottom: 4px;">Recruiter note · for this question</div>
+            If on a drug, check that it is orally taken . Non-oral (injectable) drugs like insulin are exclusionary
+          </div>
+        </div>
+        <button class="ib" type="button" aria-label="Edit question">✎</button>
+        <button class="ib del" type="button" aria-label="Delete question" onClick="{{ delOne }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"></path></svg></button>
+      </div>
+
+      <sc-if value="{{ deleted }}" hint-placeholder-val="{{ false }}">
+      <div style="align-self: center; display: flex; align-items: center; gap: 14px; background: #0f1e33; color: #fff; border-radius: 10px; padding: 8px 8px 8px 16px; box-shadow: 0 0 0 1px rgba(13,48,96,.06),0 2px 4px rgba(13,48,96,.08),0 12px 28px -6px rgba(13,48,96,.16);">
+        Question deleted.
+        <button class="btn" type="button" onClick="{{ undoDel }}" style="background: transparent; color: #5fd0fb; border-color: rgba(255,255,255,.3);">Undo</button>
+      </div>
+      </sc-if>
+    </main>
+
+    <sc-if value="{{ insOpen }}" hint-placeholder-val="{{ false }}">
+    <aside class="card" style="width: 320px; flex-shrink: 0; padding: 14px; display: flex; flex-direction: column; gap: 10px;" aria-label="Question settings">
+      <div style="display: flex; align-items: center; justify-content: space-between;"><span class="cap">Question settings</span><button class="ib" type="button" aria-label="Hide settings panel" onClick="{{ toggleIns }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
+      <p style="margin: 0; font-size: 13px; color: #3f4f64;">Pick a question to change its wording, answers, outcomes and when it shows.</p>
+    </aside>
+    </sc-if>
+    <sc-if value="{{ insShut }}" hint-placeholder-val="{{ true }}">
+      <button class="btn" type="button" onClick="{{ toggleIns }}" style="flex-shrink: 0; writing-mode: vertical-rl; padding: 12px 6px; min-height: 120px;">‹ Settings</button>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1120}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { pal: true, ins: false, a: true, b: false, c: true, d: false, deleted: false }; }
+  renderVals() {
+    const s = this.state, n = ['a', 'b', 'c', 'd'].filter((k) => s[k]).length;
+    const flip = (k) => () => this.setState({ [k]: !s[k] });
+    return {
+      palOpen: s.pal, palShut: !s.pal, insOpen: s.ins, insShut: !s.ins,
+      togglePal: flip('pal'), toggleIns: flip('ins'),
+      selA: s.a, selB: s.b, selC: s.c, selD: s.d,
+      toggleA: flip('a'), toggleB: flip('b'), toggleC: flip('c'), toggleD: flip('d'),
+      cardA: 'qcard' + (s.a ? ' on' : ''), cardB: 'qcard' + (s.b ? ' on' : ''), cardC: 'qcard' + (s.c ? ' on' : ''), cardD: 'qcard' + (s.d ? ' on' : ''),
+      anySel: n > 0, selCount: n,
+      clearSel: () => this.setState({ a: false, b: false, c: false, d: false }),
+      deleted: s.deleted, delOne: () => this.setState({ deleted: true }), undoDel: () => this.setState({ deleted: false }),
+    };
+  }
+}
+</script>
+</body>
+</html>

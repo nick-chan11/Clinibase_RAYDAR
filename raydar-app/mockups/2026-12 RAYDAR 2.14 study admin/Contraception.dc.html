@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contraception set flow</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ad{font-family:"Fira Sans",system-ui,sans-serif;font-size:14px;line-height:1.45;color:#0f1e33;background:#ebf0f5}
+.col{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.st{background:#fff;border:1px solid #d3dce6;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.n{font-size:12px;font-weight:700;color:#00669c;letter-spacing:.04em}
+.st strong{font-size:14px;font-weight:600}
+.br{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px}
+.br span{border-radius:6px;padding:2px 8px;background:#f5f8fb;border:1px solid #d3dce6}
+.x{background:#fce8e8!important;border-color:#e88a8a!important;color:#9b2222}
+.ok{background:#e6f4da!important;border-color:#86bc4f!important;color:#2e6410}
+.go{background:#e3f5fd!important;border-color:#9fdcf7!important;color:#0d3060}
+.dr{background:#fdf0d9!important;border-color:#e8a33a!important;color:#7a4806}
+.ind{margin-left:22px;border-left:2px solid #9fdcf7;padding-left:12px;display:flex;flex-direction:column;gap:8px}
+.opt{font-size:12px;font-weight:600;color:#7a4806;background:#fff7e8;border:1px solid #efc77c;border-radius:6px;padding:1px 7px;align-self:flex-start}
+h2{margin:0;font-size:18px;line-height:1.25;font-weight:700}
+</style>
+</helmet>
+<div class="ad" style="min-height: 1260px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+  <div style="display: flex; flex-direction: column; gap: 4px;">
+    <h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700;">Contraception set: the flow</h1>
+    <p style="margin: 0; font-size: 13.5px; color: #3f4f64;">Built from the original RAYDAR and the eSource files (EMBOLD, EQ and others). Wording is each study's own and can be edited. <span class="opt">Per study</span> marks a part each study switches on or sets.</p>
+  </div>
+
+  <div class="st" style="max-width: 760px;">
+    <span class="n">START</span>
+    <strong>The next few questions will be regarding contraception. Is that okay?</strong>
+    <div class="br"><span class="go">Yes → by sex (from the Sex question)</span><span class="x">No → Exclude</span></div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+    <div class="col">
+      <h2>Women</h2>
+      <div class="st"><span class="n">W1</span><strong>Are you pregnant, breastfeeding or planning to become pregnant?</strong>
+        <div class="br"><span class="go">No → W2</span><span class="x">Yes → Exclude</span></div></div>
+      <div class="st"><span class="n">W2</span><strong>Are you able to fall pregnant?</strong>
+        <div class="br"><span class="go">Yes → W4</span><span class="go">No → W3</span></div></div>
+      <div class="ind">
+        <div class="st"><span class="n">W3 · only if No</span><strong>Which of the following applies to you?</strong>
+          <div class="br"><span class="ok">Infertile due to surgery (hysterectomy, removal of both ovaries or both tubes) → done</span><span class="ok">Postmenopausal, no periods for at least 12 months → done</span><span class="go">None of the above → treated as able to fall pregnant → W4</span></div></div>
+      </div>
+      <div class="st"><span class="n">W4</span><strong>Can you please tell me if any of these apply to you?</strong>
+        <div class="br"><span class="go">Abstinent as a lifestyle choice → W4a</span><span class="ok">Same-sex relationship → done</span><span class="go">Sexually active with men → W5</span></div></div>
+      <div class="ind">
+        <div class="st"><span class="n">W4a · abstinent</span><strong>The study asks that you remain abstinent for the duration of the study. Is that okay?</strong>
+          <div class="br"><span class="ok">Yes → done</span><span class="x">No → Exclude</span></div></div>
+      </div>
+      <div class="st"><span class="n">W5</span><strong>Which method of highly effective contraception are you using?</strong>
+        <span class="opt">Per study: which methods count, and from when to when</span>
+        <div class="br"><span class="ok">A listed method → W6</span><span class="dr">Combined pill → ask brand and dose, Dr enquiry</span><span class="x">None of these → Exclude</span></div></div>
+      <div class="st"><span class="n">W6</span><strong>This study requires a double barrier method. Are you and your partner OK with using condoms in addition to your contraceptive method?</strong>
+        <span class="opt">Per study: double barrier on or off</span>
+        <div class="br"><span class="ok">Yes → done</span><span class="x">No → Exclude</span></div></div>
+    </div>
+
+    <div class="col">
+      <h2>Men</h2>
+      <div class="st"><span class="n">M1</span><strong>Are you still able to have children?</strong>
+        <div class="br"><span class="go">Yes → M2</span><span class="ok">No, surgically sterile (vasectomy) → done</span></div></div>
+      <div class="st"><span class="n">M2</span><strong>Do you engage in sexual activity with a partner of the opposite sex?</strong>
+        <div class="br"><span class="go">Yes → M3</span><span class="ok">No, same-sex partner → done</span><span class="go">No, abstinent as a lifestyle choice → M2a</span></div>
+        <span class="opt">Per study: same-sex men still asked to use a condom (when the drug may pass in body fluids, as in EQ)</span></div>
+      <div class="ind">
+        <div class="st"><span class="n">M2a · abstinent</span><strong>If you are sexually active in the future, would using a condom be OK with you?</strong>
+          <div class="br"><span class="ok">Yes → M6</span><span class="x">No → Exclude</span></div></div>
+      </div>
+      <div class="st"><span class="n">M3</span><strong>Do you currently have a female partner who can fall pregnant?</strong>
+        <div class="br"><span class="go">Yes → M4</span><span class="go">No → M4b</span></div></div>
+      <div class="ind">
+        <div class="st"><span class="n">M4 · partner can fall pregnant</span><strong>This study requires you to use a condom AS WELL AS your female partner using a highly effective method of contraception. Is this the case for you?</strong>
+          <div class="br"><span class="go">Yes → M5</span><span class="x">No → Exclude</span></div></div>
+        <div class="st"><span class="n">M5</span><strong>What method of contraception is your partner currently using?</strong>
+          <span class="opt">Per study: which methods count</span>
+          <div class="br"><span class="ok">A listed method → M6</span><span class="x">None of these → Exclude</span></div></div>
+        <div class="st"><span class="n">M4b · partner can't fall pregnant</span><strong>Would using a condom throughout the trial be OK with you?</strong>
+          <div class="br"><span class="ok">Yes → M6</span><span class="x">No → Exclude</span></div></div>
+      </div>
+      <div class="st"><span class="n">M6</span><strong>Male participants are required to refrain from donating sperm for the duration of the study, and for a minimum of [N] days after the last dose. Is that okay?</strong>
+        <span class="opt">Per study: on or off, and the number of days</span>
+        <div class="br"><span class="ok">Yes → done</span><span class="x">No → Exclude</span></div></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

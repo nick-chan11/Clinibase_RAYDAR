@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ready-made sets and call script</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#00669c}a:hover{color:#0d3060}
+.ad{font-family:"Fira Sans",system-ui,sans-serif;font-size:14px;line-height:1.5;color:#0f1e33;background:#ebf0f5}
+.card{background:#fff;border:1px solid #d3dce6;border-radius:12px;box-shadow:0 0 0 1px rgba(13,48,96,.03),0 1px 2px rgba(13,48,96,.06),0 8px 24px -6px rgba(13,48,96,.12);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.h{margin:0;font-size:16px;line-height:1.3;font-weight:600}
+.sub{margin:0;font-size:13px;color:#3f4f64}
+.q{border:1px solid #d3dce6;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.q strong{font-size:14px}
+.chip{font-size:12.5px;border-radius:6px;padding:2px 9px}
+.ok{background:#e6f4da;color:#2e6410}.bad{background:#fce8e8;color:#9b2222}.warn{background:#fdf0d9;color:#7a4806}
+.fu{margin-left:22px;border-left:2px solid #9fdcf7;padding-left:12px;display:flex;flex-direction:column;gap:6px}
+.lab{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#56657a}
+.btn{font:inherit;font-size:13px;font-weight:500;color:#0f1e33;background:#fff;border:1px solid #a9b7c6;border-radius:8px;padding:6px 14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500;color:#3f4f64}
+.inp{font:inherit;font-size:14px;color:#0f1e33;border:1px solid #a9b7c6;border-radius:8px;height:34px;padding:0 10px;box-sizing:border-box;width:100%}
+.box{border:1px dashed #a9b7c6;border-radius:8px;padding:10px 12px;font-size:13px;color:#56657a;background:#f5f8fb}
+.tick{display:flex;gap:8px;align-items:flex-start;font-size:13px;border:1px solid #d3dce6;border-radius:8px;padding:6px 10px}
+</style>
+</helmet>
+<div class="ad" style="min-height: 1320px; box-sizing: border-box; padding: 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+
+  <div style="flex: 1 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+    <h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700;">Ready-made question sets</h1>
+
+    <section class="card">
+      <h2 class="h">Question with follow-ups</h2>
+      <p class="sub">Drop it in, type the question, then add the questions that only show for one answer. RAYDAR writes the "show when" rule for you.</p>
+      <div class="q"><strong>[Your question]</strong><div style="display: flex; gap: 6px;"><span class="chip ok">Yes - continue ✅</span><span class="chip ok">No - continue ✅</span></div></div>
+      <div class="fu">
+        <span class="lab" style="color: #00669c;">Shows when the answer is "Yes - continue ✅"</span>
+        <div class="q"><strong>[Follow-up question 1]</strong></div>
+        <div class="q"><strong>[Follow-up question 2]</strong></div>
+        <div><button class="btn" type="button">+ Add a follow-up</button> <button class="btn" type="button">Change which answer opens them</button></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="h">Holidays and time away</h2>
+      <p class="sub">The question, with the away dates from Quick check and a button to the visit calculator for this study's dates, on the recruiter's screen.</p>
+      <div class="q"><strong>Do you have any holidays planned that would interfere with the study visits we have discussed?</strong>
+        <div style="font-size: 13px; color: #56657a;">Answers and outcomes set per study</div></div>
+      <div style="border: 1px solid #9fdcf7; background: #f2fafe; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;">
+        <span class="lab" style="color: #00669c;">What the recruiter sees under it</span>
+        <span style="font-size: 13.5px;"><strong>Away (from Quick check):</strong> [dates the participant gave] · or "None noted in Quick check"</span>
+        <div><button class="btn" type="button" style="border-color: #00aff5; color: #00669c; background: #e3f5fd;">Open the visit calculator with this study's dates</button></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="h">Contraception</h2>
+      <p class="sub">Women and men, each branch as the studies ask it today. The methods allowed, time windows and double-barrier rule are set per study. See board 3 for the flow to check.</p>
+    </section>
+
+    <section class="card">
+      <h2 class="h">Conclusion and referral</h2>
+      <p class="sub">Word for word as in 21 of the 25 eSource files.</p>
+      <div class="q"><strong>Please note that by booking in your appointment this does not guarantee your participation in the trial. Clinical trials can experience delays or cancellations due to various factors. We will aim to notify you 24 to 48 hours before your appointment if we need to cancel or reschedule, however there are chances of same day cancellations. Is this okay?</strong>
+        <div style="display: flex; gap: 6px;"><span class="chip ok">Yes - continue to screen ✅</span><span class="chip bad">No - exclude 🚫</span></div></div>
+      <div style="font-size: 13px; color: #b42318; font-weight: 600;">Thank you for your time today. Before I finalise your booking, I need to run you through some quick questions to confirm that I have explained the following to you. By answering yes to these questions, you acknowledge that I have explained these things to you in full and that if any information you have given is incomplete or inaccurate, this may affect both your eligibility and your reimbursement.</div>
+      <div class="q"><strong>Can you please confirm the following?</strong>
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <span class="tick">☐ I have explained the study medication/background to you</span>
+          <span class="tick">☐ I have explained the study commitment and dates to you</span>
+          <span class="tick">☐ You don't have any upcoming travel plans that will clash with the study dates</span>
+          <span class="tick">☐ I have explained the reimbursement to you</span>
+          <span class="tick">☐ You have answered the medical questions honestly and to the best of your ability</span>
+          <span class="tick">☐ I have explained that by not disclosing medical information relevant to this study, that can have an impact on the reimbursement, which may include the site choosing not to reimburse you at all</span>
+          <span class="tick">☐ Please confirm you understand that you must read the consent form that will be sent to you prior to attending your visit. If you don’t your appointment may be delayed or rescheduled</span>
+        </div></div>
+      <div class="q"><strong>Before we wrap up, I’d like to share details about our referral program. If you refer someone to us you can receive up to $250 if they enrol and participate in the study. Would you like to hear more?</strong>
+        <div style="display: flex; gap: 6px;"><span class="chip ok">Yes</span><span class="chip ok">No</span></div>
+        <div style="font-size: 13px; color: #3f4f64;">Yes opens the referral details ("Great! Here's how it works: …"), copied from the eSource.</div></div>
+    </section>
+  </div>
+
+  <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+    <h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700;">Call script templates</h1>
+    <p class="sub">In "Study notes and call script", the same way as question sets. Each adds its heading and a box to fill in.</p>
+
+    <section class="card">
+      <h2 class="h">Study protocol opening</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+        <label class="fld">Protocol<input class="inp" type="text" placeholder="e.g. SRSD384-101"></label>
+        <label class="fld">Sponsor<input class="inp" type="text" placeholder="e.g. Sirius Therapeutics"></label>
+        <label class="fld">Phase<input class="inp" type="text" placeholder="e.g. 1/2a"></label>
+      </div>
+      <span class="fld">Opening</span>
+      <div class="box">The opening the recruiter reads: what the study is for and why it matters.</div>
+    </section>
+
+    <section class="card">
+      <h2 class="h">Study Drug and Design</h2>
+      <div class="box">What the study drug is, how it's given, and how the study is set up.</div>
+    </section>
+
+    <section class="card">
+      <h2 class="h">Study Duration and Scheduling</h2>
+      <div class="box">How long the study goes for, the visits and stays.</div>
+    </section>
+
+    <section class="card">
+      <h2 class="h">Reimbursement</h2>
+      <div class="box">You will be reimbursed … (amounts per visit, as the study sets them)</div>
+    </section>
+
+    <section class="card">
+      <div style="display: flex; align-items: center; gap: 8px;"><h2 class="h">Disclosure</h2><span class="chip ok">Filled in · same in every study</span></div>
+      <div style="font-size: 13.5px; line-height: 1.55; border: 1px solid #d3dce6; border-radius: 8px; padding: 10px 12px;">Before we go any further, I want to explain exactly how the reimbursement works, so there are no surprises for you later. The reimbursement I just went through is what you'd receive if everything goes ahead as planned. That can look a bit different depending on what happens on the day. For example, if the doctor looks over your information early on and finds you're not eligible before you even get to the consent form, if you decide not to sign the consent form yourself, or if something doesn't line up with what you've told me today, you'd likely only get a partial amount, or in some cases nothing, instead of the full reimbursement. That's actually a big part of why it matters that you're as accurate as possible with me right now. The doctor's early review is based on exactly what you tell me today, so the more accurate you are, the better your chances of making it all the way through screening and getting the full reimbursement.</div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
