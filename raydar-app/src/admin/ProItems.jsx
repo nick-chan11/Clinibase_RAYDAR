@@ -28,7 +28,9 @@ export function Prohibited({ b, s }) {
   const srcs = [...new Set(all.map((p) => p.src))];
   // items read from a question are labelled with the question; the rest with the note they came from
   const title = (src) => { const n = ((s.proNotes || {})[kind] || []).find((x) => x.name === src); if (n) return n.title; const q = all.find((p) => p.src === src && p.from === 'q'); return q ? 'From the question' : src; };
-  const shown = all.filter((p) => !skip.includes(p.src));
+  const hide = set.proHide || [];
+  const shown = all.filter((p) => !skip.includes(p.src) && !hide.includes(itemKey(p)));
+  const hidden = all.filter((p) => !skip.includes(p.src) && hide.includes(itemKey(p)));
   const left = kind === 'med' ? unconfirmed(s, b).length : 0;
   const cur = shown.find((p) => itemKey(p) === sel) || (kind === 'med' ? shown.find((p) => !((set.proItems || {})[itemKey(p)] || {}).conf) : null) || shown[0];
   const v = dictVersion();
@@ -42,7 +44,7 @@ export function Prohibited({ b, s }) {
         {kind === 'med' ? <span className="ad-seg" style={{ marginLeft: 'auto' }}><button className={mode === 'table' ? 'on' : ''} onClick={() => setMode('table')}>All in one table</button><button className={mode === 'one' ? 'on' : ''} onClick={() => setMode('one')}>One at a time</button></span> : null}
       </div>
       <Faster key={kind} b={b} s={s} shown={kind === 'med' ? shown : []} kind={kind} />
-      {!srcs.length ? <p className="ad-mut">None found.</p> : kind === 'med' && mode === 'table' ? <ProTable b={b} s={s} shown={shown} open={(k) => { setSel(k); setMode('one'); }} /> : kind === 'hx' ? <Conditions b={b} s={s} srcs={srcs} all={all} skip={skip} title={title} /> : (
+      {!srcs.length ? <p className="ad-mut">None found.</p> : kind === 'med' && mode === 'table' ? <><ProTable b={b} s={s} shown={shown} open={(k) => { setSel(k); setMode('one'); }} /><Removed hidden={hidden} /></> : kind === 'hx' ? <Conditions b={b} s={s} srcs={srcs} all={all} skip={skip} title={title} /> : (
         <div className="ad-pro2">
           <div className="ad-pro2-list">
             {srcs.map((src) => (
@@ -84,6 +86,24 @@ function setItems(keys, fn, s, shown) {
   }, 'esource');
 }
 
+/** Example brands: the common (original) brand first, then single medicines, then combinations */
+function examples(brands, n) {
+  const d = dictionary(), parts = (b) => ((d.names[b] || [[]])[0] || []).length || 9;
+  return brands.slice().sort((a, b) => (isCommon(b) - isCommon(a)) || (parts(a) > 1) - (parts(b) > 1) || a.length - b.length).slice(0, n).map(cap);
+}
+/** 2.14: items removed from the study's lists; any can come back */
+function Removed({ hidden }) {
+  const [open, setOpen] = useState(false);
+  if (!hidden.length) return null;
+  const back = (keys) => edit((x) => { x.settings.proHide = (x.settings.proHide || []).filter((k) => !keys.includes(k)); if (!x.settings.proHide.length) delete x.settings.proHide; }, 'esource');
+  return (
+    <div className="ad-small" style={{ marginTop: 6 }}>
+      <button className="ad-link" onClick={() => setOpen(!open)}>{open ? 'Hide' : 'Show'} the {hidden.length} removed item{hidden.length > 1 ? 's' : ''}</button>
+      {open ? <ul style={{ margin: '4px 0', paddingLeft: 18 }}>{hidden.map((p) => <li key={itemKey(p)}>{p.n} <button className="ad-link" onClick={() => back([itemKey(p)])}>Put it back</button></li>)}</ul> : null}
+    </div>
+  );
+}
+
 /** Every item on one screen: RAYDAR's reading, the outcome and window, and whether it's sure. Tick many, change once. */
 function ProTable({ b, s, shown, open }) {
   const [tick, setTick] = useState([]), [wn, setWn] = useState(90), [wu, setWu] = useState('d');
@@ -91,6 +111,9 @@ function ProTable({ b, s, shown, open }) {
   const all = (f) => setTick(rows.filter(f).map((r) => r.k));
   const ticked = rows.filter((r) => tick.includes(r.k));
   const apply = (fn, what) => { setItems(tick, (it) => ({ ...plainItem(it), ...fn(it), conf: false }), s, shown); say(what + ' for ' + tick.length + '. Confirm them when they look right.', 'ok', [{ label: 'Undo', fn: undo }]); };
+  // 2.14: remove ticked items from the study's lists (the eSource wording stays; RAYDAR stops using them)
+  const removeT = () => { const n = tick.length; edit((x) => { x.settings = x.settings || {}; x.settings.proHide = [...new Set([...(x.settings.proHide || []), ...tick])]; }, 'esource'); setTick([]); say('Removed ' + n + ' from the prohibited list. Recruiters won\'t be checked against ' + (n > 1 ? 'them' : 'it') + '.', 'ok', [{ label: 'Undo', fn: undo }]); };
+  const flip = (k) => setTick(tick.includes(k) ? tick.filter((x) => x !== k) : tick.concat(k));
   const confirmT = () => { const n = tick.length; setItems(tick, (it) => ({ ...plainItem(it), conf: true, by: W.name || '', at: new Date().toISOString().slice(0, 10) }), s, shown); setTick([]); say(n + ' confirmed.', 'ok', [{ label: 'Undo', fn: undo }]); };
   const sureLeft = rows.filter((r) => r.sure && !r.it.conf).length, lookLeft = rows.filter((r) => !r.sure && !r.it.conf).length;
   return (
@@ -115,6 +138,7 @@ function ProTable({ b, s, shown, open }) {
           <button className="ad-btn sm" onClick={() => apply(() => ({ win: { k: 'cur' } }), 'Window set to current use')}>Current</button>
           <button className="ad-btn sm" onClick={() => apply(() => ({ win: { k: 'ever' } }), 'Window set to ever used')}>Ever</button>
           <button className="ad-btn sm pri" onClick={confirmT}><Ic n="ti-check" /> Confirm {ticked.length}</button>
+          <button className="ad-btn sm danger" onClick={removeT}><Ic n="ti-trash" /> Remove {ticked.length}</button>
           <button className="ad-btn sm ghost" onClick={() => setTick([])}>Clear</button>
         </div>
       ) : null}
@@ -122,12 +146,12 @@ function ProTable({ b, s, shown, open }) {
         <table className="ad-ptab">
           <thead><tr><th><input type="checkbox" aria-label="Tick all" checked={rows.length > 0 && tick.length === rows.length} onChange={(e) => setTick(e.target.checked ? rows.map((r) => r.k) : [])} /></th><th>eSource item</th><th>RAYDAR's reading</th><th>Outcome</th><th>Window</th><th>Status</th><th /></tr></thead>
           <tbody>
-            {rows.map(({ p, k, it, sure }) => {
+            {rows.map(({ p, k, it, sure }, idx) => {
               const m = it.ask ? { brands: [] } : itemMatches(it);
-              const ex = m.brands.filter(isCommon).concat(m.brands.filter((x) => !isCommon(x))).slice(0, 3).map(cap);
+              const ex = examples(m.brands, 3);
               return (
-                <tr key={k} className={tick.includes(k) ? 'on' : ''}>
-                  <td><input type="checkbox" aria-label={'Tick ' + p.n} checked={tick.includes(k)} onChange={() => setTick(tick.includes(k) ? tick.filter((x) => x !== k) : tick.concat(k))} /></td>
+                <tr key={k + '#' + idx} className={tick.includes(k) ? 'on' : ''} onClick={(e) => { if (!e.target.closest('button,input,a,select')) flip(k); }}>
+                  <td><input type="checkbox" aria-label={'Tick ' + p.n} checked={tick.includes(k)} onChange={() => flip(k)} /></td>
                   <td>{p.n}{p.w ? <div className="ad-mut ad-small">under "{String(p.w).slice(0, 60)}"</div> : null}</td>
                   <td>{it.ask ? <span className="ad-mut">Recruiters ask about it</span> : coverWords(it) || <span className="ad-err">Nothing matched</span>}{ex.length ? <div className="ad-mut ad-small">e.g. {ex.join(', ')}</div> : null}</td>
                   <td><span className={'ad-tag ' + (it.o === 'x' ? 'bad' : 'warn')}>{it.o === 'x' ? 'Exclude' : 'Doctor check'}</span></td>

@@ -20,6 +20,10 @@ if (previewEvents) previewEvents.addEventListener('end', (e) => { finishPreview(
 
 const Ic = ({ n, style }) => <i className={'ti ' + n} style={style} aria-hidden="true" />;
 
+/* 2.14: a 4-digit passcode guards the study admin in the all-in-one RAYDAR. Until one is saved in the studies folder
+   it's 1234; "Turn the passcode off" (Studies folder page) saves 'off'. */
+const DEFAULT_PIN = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4'; // the SHA-256 of 1234
+const pinHash = () => (SETTINGS.adminPin === 'off' ? '' : SETTINGS.adminPin || DEFAULT_PIN);
 async function sha(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -46,7 +50,7 @@ export default function AdminApp({ embedded, onExit }) {
 }
 
 function Shell({ embedded, onExit }) {
-  const pinNeeded = ADMIN_MODE === 'combined' && SETTINGS.adminPin && !W.unlocked;
+  const pinNeeded = ADMIN_MODE === 'combined' && pinHash() && !W.unlocked;
   return (
     <div className="ad">
       <header className="ad-top">
@@ -97,12 +101,12 @@ function NameBox() {
 function PinGate() {
   const [v, setV] = useState(''), [err, setErr] = useState('');
   return (
-    <form className="ad-card ad-pin" onSubmit={async (e) => { e.preventDefault(); if ((await sha(v)) === SETTINGS.adminPin) { W.unlocked = true; notify(); } else setErr('That PIN isn\'t right.'); }}>
-      <h2>Study admin PIN</h2>
-      <p className="ad-mut">This all-in-one RAYDAR asks for the admin PIN set in the studies folder. It keeps the admin out of the way of recruiters; it isn't real security (the two-file setup is).</p>
-      <label className="ad-field">PIN <input type="password" value={v} onChange={(e) => setV(e.target.value)} autoFocus /></label>
+    <form className="ad-card ad-pin" onSubmit={async (e) => { e.preventDefault(); if ((await sha(v)) === pinHash()) { W.unlocked = true; notify(); } else { setErr('That passcode isn\'t right.'); setV(''); } }}>
+      <h2>Study admin passcode</h2>
+      <p className="ad-mut">Enter the 4-digit passcode to open the study admin. It keeps the admin out of the way of recruiters; it isn't real security.</p>
+      <label className="ad-field">Passcode <input type="password" inputMode="numeric" autoComplete="off" maxLength={4} value={v} onChange={(e) => { setV(e.target.value.replace(/\D/g, '').slice(0, 4)); setErr(''); }} autoFocus style={{ width: 120, letterSpacing: '.4em', fontSize: 18 }} /></label>
       {err ? <p className="ad-err">{err}</p> : null}
-      <button className="ad-btn pri">Open the study admin</button>
+      <button className="ad-btn pri" disabled={v.length !== 4}>Open the study admin</button>
     </form>
   );
 }
@@ -278,9 +282,9 @@ function FolderPage() {
         <div className="ad-card">
           <h2>Admin PIN for the all-in-one file</h2>
           <p className="ad-mut">Asks for a PIN before the study admin opens from Tools. Anyone with the file could get round it, so it only keeps the admin out of recruiters' way.</p>
-          <div className="ad-row"><input type="password" value={pin} onChange={(e) => setPin(e.target.value)} placeholder={SETTINGS.adminPin ? 'A PIN is set. Type a new one' : 'Choose a PIN'} aria-label="Admin PIN" />
-            <button className="ad-btn" disabled={pin.length < 4} onClick={async () => { await saveSetting('adminPin', await sha(pin)); setPin(''); say('PIN saved.'); }}>Save PIN</button>
-            {SETTINGS.adminPin ? <button className="ad-btn ghost" onClick={async () => { await saveSetting('adminPin', ''); say('PIN removed.'); }}>Remove the PIN</button> : null}
+          <div className="ad-row"><input type="password" value={pin} onChange={(e) => setPin(e.target.value)} inputMode="numeric" maxLength={4} placeholder={SETTINGS.adminPin && SETTINGS.adminPin !== 'off' ? 'A passcode is set. Type a new one' : 'Now 1234. Type a new one'} aria-label="Admin passcode" />
+            <button className="ad-btn" disabled={!/^\d{4}$/.test(pin)} onClick={async () => { await saveSetting('adminPin', await sha(pin)); setPin(''); say('Passcode saved.'); }}>Save passcode</button>
+            {SETTINGS.adminPin !== 'off' ? <button className="ad-btn ghost" onClick={async () => { await saveSetting('adminPin', 'off'); say('Passcode turned off.'); }}>Turn the passcode off</button> : null}
           </div>
         </div>
       ) : null}

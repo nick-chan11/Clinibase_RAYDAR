@@ -28,6 +28,13 @@ Mockups in `mockups/2026-12 RAYDAR 2.14 study admin/` (https://claude.ai/artifac
   question section as a red "please exclude" list, the way TST writes them). Copy confirmed items from another study
   with the same wording. A shared library of confirmed items (`proLibrary` in RAYDAR study settings.json).
 - 2.13 fix: the admin header's Clinibase logo letters were white on white.
+- **Later in 2.14 (all-in-one file only):** a 4-digit passcode for the study admin (1234 until one is saved in the
+  studies folder; "Turn the passcode off" saves 'off'). In the prohibited-list table, click anywhere on a row to tick
+  it, and remove ticked items (or all, with the tick in the header): they're kept in the study's settings as `proHide`,
+  listed as "removed" with "Put it back", and the eSource wording is untouched. Undo now also undoes these settings
+  changes (confirming, removing, copying). Example brands put the common brand first, then single medicines, then
+  combinations. `npm run dict:brands` stamps a new build date, so the refreshed dictionary wins over an older copy in a
+  studies folder.
 
 ## New in 2.13
 

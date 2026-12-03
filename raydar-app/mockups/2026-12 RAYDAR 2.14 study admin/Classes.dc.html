@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rule out a drug class</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ad{font-family:"Fira Sans",system-ui,sans-serif;font-size:14px;line-height:1.5;color:#0f1e33;background:#ebf0f5}
+.card{background:#fff;border:1px solid #d3dce6;border-radius:12px;box-shadow:0 0 0 1px rgba(13,48,96,.03),0 1px 2px rgba(13,48,96,.06),0 8px 24px -6px rgba(13,48,96,.12);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.btn{font:inherit;font-size:13px;font-weight:500;color:#0f1e33;background:#fff;border:1px solid #a9b7c6;border-radius:8px;padding:6px 14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:32px;transition:transform 150ms cubic-bezier(.32,.72,0,1)}
+.btn:active{transform:scale(.97)}
+.pri{background:#0070ad;color:#fff;border-color:transparent;font-weight:600}
+.lab{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#56657a}
+.res{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #d3dce6;border-radius:8px;background:#fff;cursor:pointer;font:inherit;text-align:left;width:100%}
+.res.on{border-color:#00aff5;background:#e3f5fd}
+.chip{font-size:12.5px;border-radius:999px;padding:2px 10px;font-weight:600;white-space:nowrap}
+.med{display:flex;align-items:center;gap:10px;padding:7px 10px;border-bottom:1px solid #e6ecf2;cursor:pointer}
+.med:last-child{border-bottom:0}
+.x{background:#fce8e8;color:#9b2222;border:1px solid #e88a8a}.ok{background:#e6f4da;color:#2e6410;border:1px solid #86bc4f}
+.seg{display:inline-flex;border:1px solid #a9b7c6;border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;border:0;padding:6px 12px;background:#fff;cursor:pointer}
+.seg button+button{border-left:1px solid #a9b7c6}
+.seg .on{background:#e3f5fd;color:#0d3060;font-weight:600}
+</style>
+</helmet>
+<div class="ad" style="min-height: 1100px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+  <div style="display: flex; flex-direction: column; gap: 4px;">
+    <h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700;">Rule out a drug class</h1>
+    <p style="margin: 0; font-size: 13.5px; color: #3f4f64;">In Quick check and lists › Prohibited lists, a new "Rule out a drug class" button. Classes come from the medicines dictionary (the PBS's ATC groups), so every medicine in them is covered, by brand or ingredient.</p>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+    <section class="card" style="flex: 1 1 420px; min-width: 0;">
+      <span class="lab">1. Find the class</span>
+      <label style="display: flex; align-items: center; gap: 8px; border: 2px solid #00aff5; border-radius: 8px; padding: 0 10px; height: 38px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#56657a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input type="text" value="SSRI" aria-label="Search drug classes" style="border: 0; outline: 0; font: inherit; width: 100%;">
+      </label>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <button class="{{ resA }}" type="button" onClick="{{ pickA }}"><span style="flex-grow: 1;"><strong>Selective serotonin reuptake inhibitors</strong> <span style="color: #56657a;">(SSRIs)</span><div style="font-size: 12.5px; color: #56657a;">Antidepressants › N06AB · 6 medicines</div></span><span class="chip" style="background: #e3f5fd; color: #00669c;">{{ tagA }}</span></button>
+        <button class="{{ resB }}" type="button" onClick="{{ pickB }}"><span style="flex-grow: 1;"><strong>Antidepressants</strong> <span style="color: #56657a;">(all)</span><div style="font-size: 12.5px; color: #56657a;">Psychoanaleptics › N06A · 29 medicines</div></span><span class="chip" style="background: #e3f5fd; color: #00669c;">{{ tagB }}</span></button>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #3f4f64;">Everyday words work too: "statin", "SSRI", "GLP-1", "blood thinner". Pick more than one class to rule them out together.</p>
+    </section>
+
+    <section class="card" style="flex: 1.3 1 520px; min-width: 0;">
+      <span class="lab">2. Check the medicines it rules out</span>
+      <p style="margin: 0; font-size: 13px; color: #3f4f64;">Every medicine in the class, with its common brand. Untick one to make it an exception (allowed).</p>
+      <div style="border: 1px solid #d3dce6; border-radius: 10px; overflow: hidden;">
+        <sc-for list="{{ meds }}" as="m" hint-placeholder-count="6">
+          <div class="med" onClick="{{ m.flip }}">
+            <input type="checkbox" checked="{{ m.on }}" aria-label="{{ m.name }}" style="width: 17px; height: 17px; margin: 0; accent-color: #0070ad;">
+            <span style="flex-grow: 1;"><strong style="font-weight: 600;">{{ m.name }}</strong> <span style="color: #56657a; font-size: 13px;">{{ m.brand }}</span></span>
+            <span class="{{ m.cls }}">{{ m.word }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <span class="lab">3. Outcome and time window</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+        <span class="seg"><button class="on" type="button">Exclude</button><button type="button">Doctor check</button></span>
+        <span class="seg"><button type="button">Current</button><button class="on" type="button">Within</button><button type="button">Ever</button></span>
+        <input type="number" value="3" aria-label="How many" style="width: 60px; height: 32px; border: 1px solid #a9b7c6; border-radius: 8px; font: inherit; padding: 0 8px;">
+        <select aria-label="Unit" style="height: 32px; border: 1px solid #a9b7c6; border-radius: 8px; font: inherit;"><option>months</option></select>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+        <button class="btn pri" type="button">Add "SSRIs" to the prohibited list</button>
+        <span style="font-size: 13px; color: #3f4f64;">{{ summary }}</span>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cls: 'a', off: { sertraline: true } }; }
+  renderVals() {
+    const s = this.state;
+    const list = s.cls === 'a'
+      ? [['citalopram', 'Cipramil'], ['escitalopram', 'Lexapro'], ['fluoxetine', 'Lovan, Prozac'], ['fluvoxamine', 'Luvox'], ['paroxetine', 'Aropax'], ['sertraline', 'Zoloft']]
+      : [['amitriptyline', ''], ['citalopram', 'Cipramil'], ['clomipramine', 'Anafranil'], ['desvenlafaxine', 'Pristiq'], ['duloxetine', ''], ['escitalopram', 'Lexapro'], ['sertraline', 'Zoloft'], ['and 22 more', '']];
+    const meds = list.map(([n, b]) => {
+      const on = !s.off[n];
+      return { name: n, brand: b, on, word: on ? 'Ruled out' : 'Exception: allowed', cls: 'chip ' + (on ? 'x' : 'ok'),
+        flip: () => this.setState({ off: Object.assign({}, s.off, { [n]: on }) }) };
+    });
+    const ex = meds.filter((m) => !m.on).map((m) => m.name);
+    return {
+      meds, resA: 'res' + (s.cls === 'a' ? ' on' : ''), resB: 'res' + (s.cls === 'b' ? ' on' : ''),
+      tagA: s.cls === 'a' ? 'Picked' : 'Pick', tagB: s.cls === 'b' ? 'Picked' : 'Pick',
+      pickA: () => this.setState({ cls: 'a' }), pickB: () => this.setState({ cls: 'b' }),
+      summary: 'Excluded within 3 months' + (ex.length ? ', except ' + ex.join(', ') : ''),
+    };
+  }
+}
+</script>
+</body>
+</html>

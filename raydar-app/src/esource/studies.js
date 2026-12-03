@@ -94,6 +94,8 @@ export function studyFrom(file, json, origin) {
       s.pro[k] = s.pro[k].filter((p) => !set.proSkip.includes(p.src));
       if (s.proNotes && s.proNotes[k]) s.proNotes[k] = s.proNotes[k].filter((n) => !set.proSkip.includes(n.name));
     }
+    // 2.14: single items TST removed in the study admin (the eSource keeps its wording; RAYDAR just doesn't use them)
+    if (Array.isArray(set.proHide) && set.proHide.length) s.pro[k] = s.pro[k].filter((p) => !set.proHide.includes((p.src || '') + ' | ' + p.n));
     if (set.proKeys) s.pro[k].forEach((p) => { const kk = set.proKeys[p.n]; if (Array.isArray(kk)) p.k = kk.map((w) => String(w).toLowerCase().trim()).filter(Boolean); });
   });
   quickRules(s);

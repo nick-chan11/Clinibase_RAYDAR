@@ -79,7 +79,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   }
   const before = Object.keys(dict.common || {});
   dict.common = common;
-  dict.version = Object.assign({}, dict.version, { items: schedule });
+  // a new build date, so this dictionary wins over an older copy in a studies folder (src/esource/studies.js)
+  dict.version = Object.assign({}, dict.version, { items: schedule, built: new Date().toISOString().slice(0, 10) });
   if (!/common:/.test(dict._about)) dict._about += ' common: original brand (PBS innovator) → [ingredient numbers, dictionary names].';
   writeFileSync(OUT, JSON.stringify(dict) + '\n');
   const now = Object.keys(common);

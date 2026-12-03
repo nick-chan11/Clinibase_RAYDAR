@@ -281,3 +281,6 @@
 #rd .ad-ptab tr.on td{background:var(--bg-accent)}
 #rd .ad-warn{color:var(--text-warning);font-size:13px}
 #rd .ad-tag.bad{background:var(--bg-danger);color:var(--text-danger)}
+#rd .ad-ptab tbody tr{cursor:pointer}
+#rd .ad-ptab tbody tr:hover td{background:var(--hover-tint)}
+#rd .ad-ptab tbody tr.on:hover td{background:var(--bg-accent)}

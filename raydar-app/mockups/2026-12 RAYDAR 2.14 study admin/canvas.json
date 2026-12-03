@@ -1,19 +1,91 @@
 {
   "v": 3,
-  "createdOnFiles": {"v": 1, "at": "2026-12-02T09:00:00Z"},
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-02T09:00:00Z"
+  },
   "title": "RAYDAR 2.14 study admin mockups",
-  "launch": {"view": "canvas"},
+  "launch": {
+    "view": "canvas"
+  },
   "pages": [],
   "boards": {
-    "Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 1120, "title": "1. Questions builder: select several, delete on the card, notes beside, save draft, hide panels", "expand": "fill", "is_interactive": true},
-    "Presets.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1320, "title": "2. Ready-made sets and call script templates", "expand": "fill"},
-    "Contraception.dc.html": {"x": 0, "y": 1440, "w": 1440, "h": 1260, "title": "3. Contraception set: the flow to check", "expand": "fill"},
-    "Preview.dc.html": {"x": 1520, "y": 1440, "w": 1440, "h": 760, "title": "4. Back to your draft from preview", "expand": "fill"},
-    "Prohibited.dc.html": {"x": 0, "y": 2820, "w": 1440, "h": 1080, "title": "5. Prohibited lists, faster", "expand": "fill"}
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1120,
+      "title": "1. Questions builder: select several, delete on the card, notes beside, save draft, hide panels",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Presets.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1320,
+      "title": "2. Ready-made sets and call script templates",
+      "expand": "fill"
+    },
+    "Contraception.dc.html": {
+      "x": 0,
+      "y": 1440,
+      "w": 1440,
+      "h": 1260,
+      "title": "3. Contraception set: the flow to check",
+      "expand": "fill"
+    },
+    "Preview.dc.html": {
+      "x": 1520,
+      "y": 1440,
+      "w": 1440,
+      "h": 760,
+      "title": "4. Back to your draft from preview",
+      "expand": "fill"
+    },
+    "Prohibited.dc.html": {
+      "x": 0,
+      "y": 2820,
+      "w": 1440,
+      "h": 1080,
+      "title": "5. Prohibited lists, faster",
+      "expand": "fill"
+    },
+    "Classes.dc.html": {
+      "x": 1520,
+      "y": 2820,
+      "w": 1440,
+      "h": 1100,
+      "title": "6. Rule out a drug class",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Exceptions.dc.html": {
+      "x": 0,
+      "y": 4040,
+      "w": 1440,
+      "h": 1060,
+      "title": "7. Exceptions: what doctors allow",
+      "expand": "fill"
+    }
   },
-  "order": ["Main.dc.html", "Presets.dc.html", "Contraception.dc.html", "Preview.dc.html", "Prohibited.dc.html"],
+  "order": [
+    "Main.dc.html",
+    "Presets.dc.html",
+    "Contraception.dc.html",
+    "Preview.dc.html",
+    "Prohibited.dc.html",
+    "Classes.dc.html",
+    "Exceptions.dc.html"
+  ],
   "notes": {
-    "head": {"x": 0, "y": -300, "text": "RAYDAR 2.14 · study admin proposals", "kind": "title1", "maxW": 2960}
+    "head": {
+      "x": 0,
+      "y": -300,
+      "text": "RAYDAR 2.14 \u00b7 study admin proposals",
+      "kind": "title1",
+      "maxW": 2960
+    }
   },
   "designSystems": []
 }

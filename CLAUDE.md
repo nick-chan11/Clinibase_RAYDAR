@@ -52,5 +52,7 @@ Tools they use, run from `raydar-app/`: `npm run study:report`, `npm run study:d
 - **Design changes get a mockup first.** Show the person mockups and wait for their choice before changing how
   RAYDAR looks or behaves.
 - **Branches:** work on the development branch, not `main`. Merge to `main` only when asked.
+- **Only the all-in-one file for now** (RAYDAR lead, 3 Dec 2026): build with `npm run build:combined` and test it with
+  `npm run test:offline -- --all-in-one`. Leave the separate recruiter and admin files alone until asked.
 - Run the tests before saying something works, and report failures with their output.
 - Write for recruiters and team leads: plain words, no jargon, in anything they'll see.

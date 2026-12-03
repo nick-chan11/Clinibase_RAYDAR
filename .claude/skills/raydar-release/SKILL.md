@@ -20,6 +20,9 @@ All commands run from `raydar-app/`.
   `index.html`, and the title set in `src/admin/AdminApp.jsx`. Add a "New in <version>" section at the top of
   `raydar-app/README.md`.
 
+> **For now (3 Dec 2026) only the all-in-one file is released:** run `npm run build:combined` instead of `build:all`, and
+> `npm run test:offline -- --all-in-one`. Don't rebuild `RAYDAR_<version>.html` or `_Admin.html` until the RAYDAR lead asks.
+
 ## 2. Check and test
 
 ```bash

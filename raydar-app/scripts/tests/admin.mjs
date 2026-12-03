@@ -14,7 +14,12 @@ let failed = 0;
 const check = (ok, what) => { if (!ok) failed++; console.log((ok ? 'ok   ' : 'FAIL ') + what); };
 
 await p.evaluate(() => window.raydar.act('admin:open')); await p.waitForTimeout(700);
-check(await p.locator('.ad-badge').count() === 1, 'the study admin opens');
+// 2.14: a 4-digit passcode (1234 until one is saved) guards the admin
+check(await p.locator('.ad-pin').count() === 1 && await p.locator('.ad-navi').count() === 0, 'the study admin asks for its passcode');
+await p.fill('.ad-pin input', '0000'); await p.click('.ad-pin button'); await p.waitForTimeout(200);
+check(await p.locator('.ad-pin .ad-err').count() === 1, 'a wrong passcode is refused');
+await p.fill('.ad-pin input', '1234'); await p.click('.ad-pin button'); await p.waitForTimeout(300);
+check(await p.locator('.ad-badge').count() === 1 && await p.locator('.ad-navi').count() > 0, 'the study admin opens with 1234');
 await p.fill('.ad-namebox input', 'Test Admin'); await p.click('.ad-namebox button');
 await p.click('button.ad-navi:has-text("Studies folder")');
 await p.click('button:has-text("Connect the studies folder")'); await p.waitForTimeout(1200);
@@ -92,6 +97,15 @@ check(pasted.length === 2 && /Orlistat/.test(pasted[0]) && /Phentermine/.test(pa
 await p.click('button:has-text("sure ones")'); const nt = +(await p.locator('.ad-protable .ad-bulk b').innerText()).split(' ')[0];
 await p.click('.ad-protable .ad-bulk button:has-text("Confirm")'); await p.waitForTimeout(200);
 check(nt > 0 && (await p.locator('.ad-ptab .ad-tag.ok').count()) >= nt, 'the items RAYDAR is sure about confirm together (' + nt + ')');
+// 2.14: click anywhere on a row to tick it; remove ticked items, and Undo
+const before = await p.locator('.ad-ptab tbody tr').count();
+await p.locator('.ad-ptab tbody tr').nth(0).locator('td').nth(1).click(); await p.locator('.ad-ptab tbody tr').nth(1).locator('td').nth(2).click(); await p.waitForTimeout(100);
+check(/^2 ticked/.test(await p.locator('.ad-protable .ad-bulk b').innerText()), 'clicking a row ticks it');
+await p.click('.ad-protable .ad-bulk button:has-text("Remove 2")'); await p.waitForTimeout(200);
+const after = await p.locator('.ad-ptab tbody tr').count(), rmText = ((await p.locator('.ad-pro-card').innerText()).match(/Show the \d+ removed items?/) || [''])[0];
+check(after === before - 2 && /2 removed/.test(rmText), 'ticked items are removed from the list, and listed as removed (' + before + ' → ' + after + ', "' + rmText + '")');
+await p.click('.ad-msg[role=status] button:has-text("Undo")'); await p.waitForTimeout(200);
+check(await p.locator('.ad-ptab tbody tr').count() === before, 'and Undo puts them back');
 
 if (errors.length) { failed++; console.log('Page errors: ' + errors.slice(0, 3).join(' | ')); }
 await browser.close(); await srv.close();

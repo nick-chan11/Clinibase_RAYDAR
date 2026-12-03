@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exceptions doctors allow</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ad{font-family:"Fira Sans",system-ui,sans-serif;font-size:14px;line-height:1.5;color:#0f1e33;background:#ebf0f5}
+.card{background:#fff;border:1px solid #d3dce6;border-radius:12px;box-shadow:0 0 0 1px rgba(13,48,96,.03),0 1px 2px rgba(13,48,96,.06),0 8px 24px -6px rgba(13,48,96,.12);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.btn{font:inherit;font-size:13px;font-weight:500;color:#0f1e33;background:#fff;border:1px solid #a9b7c6;border-radius:8px;padding:6px 14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.lab{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#56657a}
+.rule{border:1px solid #d3dce6;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.rule b{font-weight:600}
+.chip{font-size:12.5px;border-radius:999px;padding:2px 10px;font-weight:600;white-space:nowrap}
+.x{background:#fce8e8;color:#9b2222;border:1px solid #e88a8a}.ok{background:#e6f4da;color:#2e6410;border:1px solid #86bc4f}.d{background:#fdf0d9;color:#7a4806;border:1px solid #e8a33a}
+.inp{font:inherit;font-size:13px;height:32px;border:1px solid #a9b7c6;border-radius:8px;padding:0 8px;box-sizing:border-box}
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid}
+</style>
+</helmet>
+<div class="ad" style="min-height: 1060px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+  <div style="display: flex; flex-direction: column; gap: 4px;">
+    <h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700;">Exceptions: what the doctors allow</h1>
+    <p style="margin: 0; font-size: 13.5px; color: #3f4f64;">Each prohibited item gets an "Exceptions" box with three kinds, picked from lists rather than typed as rules. RAYDAR applies them in the med log and the prohibited-list search.</p>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+    <section class="card" style="flex: 1 1 600px; min-width: 0;">
+      <div style="display: flex; align-items: center; gap: 10px;"><strong style="font-size: 16px; flex-grow: 1;">SSRIs</strong><span class="chip x">Exclude · within 3 months</span></div>
+      <span class="lab">Exceptions</span>
+
+      <div class="rule">
+        <b>1. Except these medicines</b>
+        <span style="font-size: 13px; color: #3f4f64;">"No SSRIs except sertraline". Pick from the medicines in the class (or untick them when ruling out the class).</span>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;"><span class="chip ok">sertraline (Zoloft) · allowed</span><button class="btn" type="button">+ Add a medicine</button></div>
+      </div>
+
+      <div class="rule">
+        <b>2. Allowed when stable</b>
+        <span style="font-size: 13px; color: #3f4f64;">"No antidepressants unless taken for 6 months on a stable dose". Applies to the whole item, or only the medicines picked.</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 13px;">
+          Allowed if taken for at least <input class="inp" type="number" value="6" aria-label="How long" style="width: 60px;"> <select class="inp" aria-label="Unit"><option>months</option></select>
+          <select class="inp" aria-label="Dose rule"><option>on the same dose</option><option>any dose</option></select>
+          <select class="inp" aria-label="Which medicines"><option>for all of them</option><option>only for…</option></select>
+        </div>
+      </div>
+
+      <div class="rule">
+        <b>3. Allowed up to a dose</b>
+        <span style="font-size: 13px; color: #3f4f64;">Already in RAYDAR: "aspirin up to 100 mg a day is allowed".</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 13px;"><select class="inp" aria-label="Ingredient"><option>Ingredient…</option></select><input class="inp" type="number" placeholder="mg/day" aria-label="Most mg a day" style="width: 90px;"><button class="btn" type="button">+ Add an allowed dose</button></div>
+      </div>
+
+      <div class="rule" style="background: #f5f8fb;">
+        <b>Where the exception came from</b>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 13px;">
+          <select class="inp" aria-label="Source"><option>Doctors' advice (Dr enquiry)</option><option>The protocol</option><option>The eSource</option></select>
+          <input class="inp" type="text" placeholder="Who and when, e.g. Dr Smith, 3 Dec" style="flex: 1 1 200px;" aria-label="Who and when">
+        </div>
+        <span style="font-size: 12.5px; color: #56657a;">Shown to recruiters beside the result, so they know it's an exception and not a mistake.</span>
+      </div>
+    </section>
+
+    <section class="card" style="flex: 1 1 480px; min-width: 0;">
+      <span class="lab">What recruiters see in the med log</span>
+      <div class="row" style="border-color: #86bc4f; background: #e6f4da;">
+        <span style="flex-grow: 1;"><strong>Zoloft</strong> · 50 mg · daily<div style="font-size: 13px; color: #2e6410;">Allowed on this study: sertraline is an exception to "SSRIs" (doctors' advice)</div></span>
+        <span class="chip ok">Allowed</span>
+      </div>
+      <div class="row" style="border-color: #e8a33a; background: #fdf0d9;">
+        <span style="flex-grow: 1;"><strong>Lexapro</strong> · 10 mg · started 2024<div style="font-size: 13px; color: #7a4806;">SSRIs are allowed if taken for at least 6 months on the same dose. Started 2024, so ask: has the dose changed in the last 6 months?</div>
+          <div style="display: flex; gap: 6px; margin-top: 6px;"><button class="btn" type="button">Same dose 6+ months: allowed</button><button class="btn" type="button">Changed: exclude</button></div></span>
+        <span class="chip d">Ask</span>
+      </div>
+      <div class="row" style="border-color: #e88a8a; background: #fce8e8;">
+        <span style="flex-grow: 1;"><strong>Lexapro</strong> · 10 mg · started last month<div style="font-size: 13px; color: #9b2222;">Excluded: started less than 6 months ago (SSRIs within 3 months)</div></span>
+        <span class="chip x">Exclude</span>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #3f4f64;">With no start date in the med log, RAYDAR asks for it before deciding. RAYDAR never decides a "stable" question on its own: the recruiter's answer is saved in the PDF.</p>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

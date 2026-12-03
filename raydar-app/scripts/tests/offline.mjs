@@ -7,7 +7,8 @@ import { pathToFileURL } from 'node:url';
 import { playwright, APP, openPage } from './lib.mjs';
 
 const ver = JSON.parse(readFileSync(path.join(APP, 'package.json'), 'utf8')).version.split('.').slice(0, 2).join('.');
-const file = path.resolve(APP, '..', 'RAYDAR_' + ver + '.html');
+// 2.14: --all-in-one checks RAYDAR_<version>_All-in-one.html (the one file the team uses for now)
+const file = path.resolve(APP, '..', 'RAYDAR_' + ver + (process.argv.includes('--all-in-one') ? '_All-in-one' : '') + '.html');
 const OUT = mkdtempSync(path.join(tmpdir(), 'raydar-offline-'));
 const { chromium } = playwright();
 const browser = await chromium.launch();
