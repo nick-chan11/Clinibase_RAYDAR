@@ -35,6 +35,15 @@ Mockups in `mockups/2026-12 RAYDAR 2.14 study admin/` (https://claude.ai/artifac
   changes (confirming, removing, copying). Example brands put the common brand first, then single medicines, then
   combinations. `npm run dict:brands` stamps a new build date, so the refreshed dictionary wins over an older copy in a
   studies folder.
+- **Prohibited lists, kept in the study's settings** (`src/esource/proextra.js`): pasted lists and ruled-out drug classes
+  go in `proAdd` (never into the questions), removed items in `proHide`. Recruiters see added items in the Prohibited
+  list panel under "Added in the study admin", and removed items leave the eSource notes shown there too. "Paste a list"
+  previews RAYDAR's reading of each line before adding. Lists pasted the first way (into a question section) get a
+  "Move to the prohibited list" button.
+- **Rule out a drug class:** search a class (or "SSRI", "statin", "GLP-1"…), see every medicine in it with its common
+  brand, untick any to allow them (an exception, `not` on the item, with a reason shown to recruiters), set the outcome
+  and window, and add it confirmed. A medicine left out shows "Allowed: an exception" in the med log and search, unless
+  another item on the list still excludes it.
 
 ## New in 2.13
 

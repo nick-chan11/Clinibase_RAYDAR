@@ -101,7 +101,7 @@ export function ProPanel() {
             <div style={{ marginTop: 6 }}>
               {(notes[tab] || []).map((n) => (
                 <div key={n.name} style={{ marginBottom: 8 }}>
-                  <div className="mut" style={{ fontSize: 12, marginBottom: 2 }}>From the eSource: {n.title}</div>
+                  <div className="mut" style={{ fontSize: 12, marginBottom: 2 }}>{n.added ? 'Added in the study admin' + (n.title ? ': ' + n.title : '') : 'From the eSource: ' + n.title}</div>
                   <HtmlBlocks blocks={[n]} style={{ fontSize: 12 }} />
                 </div>
               ))}

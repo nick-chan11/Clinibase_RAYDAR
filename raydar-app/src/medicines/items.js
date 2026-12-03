@@ -173,6 +173,9 @@ export function checkMed(e, s, today = new Date()) {
     const hit = r.ings.filter((i) => covers.has(i));
     if (!hit.length) continue;
     const via = hit.map(ingName).join(' + ') + ((it.cov.g || []).length ? ' (' + (it.cov.g || []).filter((g) => hit.some((i) => inGroup(i, g))).map(groupName).join(', ') + ')' : '');
+    // 2.14: exceptions ("no SSRIs except sertraline"): a medicine the item leaves out is allowed, and says so
+    const notI = new Set((it.not || []).map(ingIndex).filter((i) => i >= 0));
+    if (notI.size && hit.every((i) => notI.has(i))) { out.push({ ...base, o: 'ok', via, why: hit.map(ingName).join(' + ') + ' is an exception to this item: allowed on this study' + (it.notWhy ? ' (' + it.notWhy + ')' : '') }); continue; }
     let o = it.o, why = [];
     // the form: an item for oral/injectable use doesn't exclude a cream outright
     if (it.rt) {
@@ -237,7 +240,7 @@ export function checkHx(e, s) {
 
 /** Medicines that match an item, for the study admin's preview */
 export function itemMatches(it) {
-  const d = dictionary(), ings = coveredIngs(it);
+  const d = dictionary(), notI = new Set((it.not || []).map(ingIndex)), ings = new Set([...coveredIngs(it)].filter((i) => !notI.has(i)));
   if (!ings.size) return { ings: [], brands: [] };
   const brands = Object.entries(d.names).filter(([, v]) => v[3] === 'b' && v[0].some((i) => ings.has(i))).map(([k]) => k);
   return { ings: [...ings].map(ingName), brands };

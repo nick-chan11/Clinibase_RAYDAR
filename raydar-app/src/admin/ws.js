@@ -6,6 +6,7 @@ import { useSyncExternalStore } from 'react';
 import { ALL, SETTINGS, liveSource, liveDates, liveData, useData, startPreview, endPreview, rebuild } from '../esource/studies.js';
 import { SCHEDULES, scheduleKeyFor, scheduleData } from '../esource/schedule.js';
 import { convert, nameParts } from '../esource/convert.js';
+import { applyProSettings } from '../esource/proextra.js';
 import { QC, parseConfig, rulesFor, missingConditions } from '../esource/qcrules.js';
 import { FOLDER, reload, setLoadedVersion } from '../esource/connect.js';
 import { ESOURCE_DIR, FILES, writeJson, readAt, listJson, removeFile, stampName, download, writeBundle } from '../esource/folder.js';
@@ -101,13 +102,7 @@ export function draftStudy(b) {
     s = convert(b.file, b.esource, b.dates || undefined);
     const set = b.settings || {};
     s.proItems = set.proItems || {};
-    ['med', 'hx'].forEach((k) => {
-      if (!s.pro || !s.pro[k]) return;
-      s.proAll = s.proAll || {}; s.proAll[k] = s.pro[k].slice();
-      if (Array.isArray(set.proSkip)) s.pro[k] = s.pro[k].filter((p) => !set.proSkip.includes(p.src));
-      if (Array.isArray(set.proHide)) s.pro[k] = s.pro[k].filter((p) => !set.proHide.includes((p.src || '') + ' | ' + p.n));
-      if (set.proKeys) s.pro[k].forEach((p) => { if (Array.isArray(set.proKeys[p.n])) p.k = set.proKeys[p.n]; });
-    });
+    applyProSettings(s, set, true);
     const cfg = parseConfig(W.qc);
     s.qc = rulesFor(s, cfg);
     s.qcMissing = missingConditions(s, cfg);

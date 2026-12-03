@@ -10,6 +10,7 @@ import { rulesFor, missingConditions, setConfig, QC } from './qcrules.js';
 import DATES from '../../../RAYDAR cohort dates.json';
 import SETTINGS_JSON from '../../../RAYDAR study settings.json';
 import { useDictionary, dictionary } from '../medicines/dict.js';
+import { applyProSettings } from './proextra.js';
 
 const BUILT_IN = import.meta.glob('../../../Pre-screening eSource JSONs/*.json', { eager: true, import: 'default' });
 const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -88,16 +89,8 @@ export function studyFrom(file, json, origin) {
   s.protocolOverride = set.protocol || '';
   s.proItems = set.proItems || {}; // the prohibited items TST confirmed in the study admin (src/medicines/items.js)
   // 2.8: corrections to the prohibited lists, made in the study admin
-  ['med', 'hx'].forEach((k) => {
-    if (!s.pro || !s.pro[k]) return;
-    if (Array.isArray(set.proSkip) && set.proSkip.length) {
-      s.pro[k] = s.pro[k].filter((p) => !set.proSkip.includes(p.src));
-      if (s.proNotes && s.proNotes[k]) s.proNotes[k] = s.proNotes[k].filter((n) => !set.proSkip.includes(n.name));
-    }
-    // 2.14: single items TST removed in the study admin (the eSource keeps its wording; RAYDAR just doesn't use them)
-    if (Array.isArray(set.proHide) && set.proHide.length) s.pro[k] = s.pro[k].filter((p) => !set.proHide.includes((p.src || '') + ' | ' + p.n));
-    if (set.proKeys) s.pro[k].forEach((p) => { const kk = set.proKeys[p.n]; if (Array.isArray(kk)) p.k = kk.map((w) => String(w).toLowerCase().trim()).filter(Boolean); });
-  });
+  // 2.14: added and removed items, skipped lists and keywords (src/esource/proextra.js)
+  applyProSettings(s, set);
   quickRules(s);
   // Emeritus studies recruit on a rolling basis: their visits come from the protocol schedule, not fixed cohorts
   s.sched = !s.cohorts && /emeritus/i.test(s.site) ? scheduleKeyFor(s.code) : null;

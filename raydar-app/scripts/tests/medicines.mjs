@@ -35,6 +35,15 @@ ok(cb('paracetamol').includes('Panadol'), 'paracetamol: common brand Panadol', c
 ok(isCommon('lipitor') && !isCommon('lorstat'), 'Lipitor is the original atorvastatin brand, Lorstat is not');
 ok(!isCommon('panadol allergy sinus'), 'Panadol Allergy Sinus is not counted as plain Panadol');
 
+/* 2.14: a drug class ruled out in the study admin, with an exception */
+{
+  const p = { n: 'Selective serotonin reuptake inhibitors', w: 'Drug class ruled out in the study admin', o: 'x', k: [], no: [], src: 'Added in the study admin' };
+  const st = { pro: { med: [p] }, proItems: { [itemKey(p)]: { cov: { i: [], g: ['N06AB'] }, o: 'x', win: { k: 'cur' }, rt: '', ex: [], ask: false, not: ['sertraline'], notWhy: "doctors' advice", conf: true } } };
+  const lx = checkMed({ t: 'med', n: 'Lexapro' }, st), zo = checkMed({ t: 'med', n: 'Zoloft' }, st);
+  ok(lx && lx.o === 'x', 'SSRIs ruled out: Lexapro is excluded', lx && lx.o);
+  ok(zo && zo.o === 'ok' && /exception/.test(zo.why), 'SSRIs except sertraline: Zoloft is allowed, as an exception', zo);
+}
+
 /* reading the eSource wording */
 ok(JSON.stringify(readWindow('Receipt of antibiotics within the past 6 weeks')) === '{"k":"in","n":6,"u":"w"}', 'window: past 6 weeks', readWindow('Receipt of antibiotics within the past 6 weeks'));
 ok(readWindow('in the past month').n === 1, 'window: past month');
