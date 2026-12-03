@@ -19,7 +19,7 @@ import { FolderBanner } from './views/Folder.jsx';
 import { autoConnect, startUpdateChecks } from './esource/connect.js';
 import { SOURCE } from './esource/studies.js';
 import { ADMIN_MODE, AdminApp } from './admin/gate.js';
-import { PreviewBar } from './views/PreviewBar.jsx';
+import { PreviewBar, StudyProblems } from './views/PreviewBar.jsx';
 import { TestBanner } from './views/TestMode.jsx';
 
 const stageKey = () =>
@@ -243,6 +243,7 @@ export default function App() {
   return (
     <div id="rd" ref={rootRef} className={(S.dark ? 'dk' : '') + (slim ? ' slim' : '')} style={{ fontSize: S.fs }}>
       {SOURCE.preview ? <PreviewBar /> : null}
+      <StudyProblems />
       <div id="h" ref={headRef}>
         <div id="hin" ref={innerRef}>
           <TestBanner />

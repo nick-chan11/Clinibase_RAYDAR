@@ -29,7 +29,7 @@ export const builtInData = () => ({ ...clone(BUILT), medicines: BUILT_MEDICINES 
 export const ST = [];
 /** Every study, paused ones too (the study admin) */
 export const ALL = [];
-export const SOURCE = { builtAt: typeof __BUILD_DATE__ !== 'undefined' ? __BUILD_DATE__ : '', loaded: [], folder: null, preview: null };
+export const SOURCE = { builtAt: typeof __BUILD_DATE__ !== 'undefined' ? __BUILD_DATE__ : '', loaded: [], folder: null, preview: null, failed: [] };
 export let SETTINGS = clone(SETTINGS_JSON);
 /** 2.11: the study settings this file was built with. A studies folder published before 2.11 has no site addresses,
     so travel falls back to these (src/views/Travel.jsx). */
@@ -90,7 +90,8 @@ export function studyFrom(file, json, origin) {
   s.proItems = set.proItems || {}; // the prohibited items TST confirmed in the study admin (src/medicines/items.js)
   // 2.8: corrections to the prohibited lists, made in the study admin
   // 2.14: added and removed items, skipped lists and keywords (src/esource/proextra.js)
-  applyProSettings(s, set);
+  // 2.14: a problem in the study admin's prohibited-list changes never loses the study; it shows without them
+  try { applyProSettings(s, set); } catch (e) { console.error('RAYDAR: prohibited-list changes for ' + s.file + ' left out', e); (SOURCE.settingsFailed = SOURCE.settingsFailed || []).push(s.file + ': ' + e.message); }
   quickRules(s);
   // Emeritus studies recruit on a rolling basis: their visits come from the protocol schedule, not fixed cohorts
   s.sched = !s.cohorts && /emeritus/i.test(s.site) ? scheduleKeyFor(s.code) : null;
@@ -104,8 +105,10 @@ export function studyFrom(file, json, origin) {
 /** Convert every source again (after the data behind them changed) and tell the app */
 export function rebuild() {
   const next = [];
+  SOURCE.failed = []; SOURCE.settingsFailed = [];
   for (const [file, { json, origin }] of SRC) {
-    try { next.push(studyFrom(file, json, origin)); } catch (e) { console.error('RAYDAR: could not read ' + file, e); }
+    // 2.14: a study that can't be read is named on screen (StudyProblems), not only in the console
+    try { next.push(studyFrom(file, json, origin)); } catch (e) { console.error('RAYDAR: could not read ' + file, e); SOURCE.failed.push({ file, why: String(e && e.message || e) }); }
   }
   next.sort(order);
   ALL.splice(0, ALL.length, ...next);

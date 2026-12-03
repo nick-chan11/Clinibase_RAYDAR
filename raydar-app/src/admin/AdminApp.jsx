@@ -13,6 +13,7 @@ import { newStudy, clone } from './ops.js';
 import { Editor } from './Editor.jsx';
 import { QcPage } from './QcPage.jsx';
 import './admin.css';
+import { StudyProblems } from '../views/PreviewBar.jsx';
 import { ClinibaseLogo } from '../views/Logo.jsx';
 
 // The recruiter screens' "Back to the study admin" button ends a preview
@@ -77,6 +78,7 @@ function Shell({ embedded, onExit }) {
             </div>
           </nav>
           <main className="ad-main">
+            <StudyProblems />
             {W.msg ? <div className={'ad-msg ' + W.msg.kind} role="status"><span style={{ flex: 1 }}>{W.msg.text}</span>{(W.msg.acts || []).map((a) => <button key={a.label} className="ad-btn sm" onClick={() => { const f = a.fn; say(''); f(); }}>{a.label}</button>)}<button className="ad-x" onClick={() => say('')} aria-label="Dismiss"><Ic n="ti-x" /></button></div> : null}
             {W.view === 'studies' ? <Studies /> : W.view === 'study' ? <Editor /> : W.view === 'qc' ? <QcPage /> : W.view === 'history' ? <History /> : <FolderPage />}
           </main>

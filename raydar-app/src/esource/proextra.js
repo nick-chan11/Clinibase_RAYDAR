@@ -11,7 +11,8 @@ const key = (p) => (p.src || '') + ' | ' + p.n;
 
 /** The added items, as list items like the ones read from the eSource */
 export function addedItems(set, k) {
-  return (((set || {}).proAdd || {})[k] || []).filter((x) => x && x.n).map((x) => ({
+  const l = ((set || {}).proAdd || {})[k];
+  return (Array.isArray(l) ? l : []).filter((x) => x && x.n).map((x) => ({
     n: String(x.n), w: x.w || ADDED, o: x.o === 'd' ? 'd' : 'x', k: k === 'med' ? proKeywords(String(x.n)) : [], no: [], src: ADDED, added: true,
   }));
 }
@@ -55,7 +56,7 @@ export function applyProSettings(s, set, all) {
       // removed items leave their notes too (an added item's note is rebuilt from what's left)
       s.proNotes[k] = s.proNotes[k].map((n) => {
         const g = gone.filter((p) => p.src === n.name || (n.added && p.added && n.name === ADDED + ' · ' + p.w)).map((p) => p.n);
-        return g.length ? { ...n, html: n.added ? n.html.replace(new RegExp('<li>(' + g.map((t) => esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')</li>', 'g'), '') : trimHtml(n.html, g) } : n;
+        return g.length ? { ...n, html: n.added ? String(n.html || '').replace(new RegExp('<li>(' + g.map((t) => esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')</li>', 'g'), '') : trimHtml(String(n.html || ''), g) } : n;
       }).filter((n) => !n.added || /<li>/.test(n.html));
     }
     if (set.proKeys) s.pro[k].forEach((p) => { const kk = set.proKeys[p.n]; if (Array.isArray(kk)) p.k = kk.map((w) => String(w).toLowerCase().trim()).filter(Boolean); });

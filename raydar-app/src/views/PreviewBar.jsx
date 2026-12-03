@@ -14,3 +14,15 @@ export function PreviewBar() {
     </div>
   );
 }
+
+/** 2.14: studies RAYDAR couldn't read are named here (they used to vanish with only a console message) */
+export function StudyProblems() {
+  const f = SOURCE.failed || [], sf = SOURCE.settingsFailed || [];
+  if (!f.length && !sf.length) return null;
+  return (
+    <div role="alert" style={{ margin: '0 0 8px', padding: '8px 12px', borderRadius: 10, border: '1px solid var(--border-danger)', background: 'var(--bg-danger)', color: 'var(--text-danger)', fontSize: 13 }}>
+      {f.length ? <div><b>{f.length} {f.length === 1 ? 'study' : 'studies'} couldn't be read{SOURCE.folder && SOURCE.folder.name ? ' from "' + SOURCE.folder.name + '"' : ''}</b>, so {f.length === 1 ? 'it is' : 'they are'} missing from the list. Send this to the RAYDAR lead: {f.slice(0, 4).map((x) => x.file.replace(/ - pre-screening\.json$/, '') + ' (' + x.why + ')').join('; ')}{f.length > 4 ? '; and ' + (f.length - 4) + ' more' : ''}.</div> : null}
+      {sf.length ? <div><b>Prohibited-list changes left out for {sf.length} {sf.length === 1 ? 'study' : 'studies'}</b> (the studies still show): {sf.slice(0, 3).join('; ')}.</div> : null}
+    </div>
+  );
+}
