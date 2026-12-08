@@ -76,15 +76,19 @@ export async function readFolder(h) {
   const esource = {}, problems = [];
   let ed = null;
   try { ed = await dir(h, [ESOURCE_DIR]); } catch (e) { /* no eSource folder: empty or not a studies folder */ }
+  // 2.14: the "Pre-screening eSource JSONs" folder itself was picked (not the studies folder around it): read its files
+  if (!ed) ed = h;
   if (ed) {
     for await (const [name, e] of ed.entries()) {
       if (e.kind !== 'file' || !/\.json$/i.test(name)) continue;
-      try { const j = JSON.parse(await (await e.getFile()).text()); if (j && Array.isArray(j.pages)) esource[name] = j; else problems.push(name + ': not an eSource form'); } catch (err) { problems.push(name + ': not valid JSON'); }
+      if (ed === h && Object.values(FILES).includes(name)) continue; // RAYDAR's own files, read below
+      try { const j = JSON.parse(await (await e.getFile()).text()); if (j && Array.isArray(j.pages)) esource[name] = j; else if (ed !== h) problems.push(name + ': not an eSource form'); } catch (err) { problems.push(name + ': couldn\'t be read (' + (err && err.name === 'NotReadableError' ? 'not downloaded to this computer yet?' : 'not valid JSON') + ')'); }
     }
   }
   const out = { esource, problems };
   for (const [k, name] of Object.entries(FILES)) {
-    try { out[k] = await readJsonAt(h, name); } catch (e) { problems.push(e.message); out[k] = null; }
+    // with only the eSource folder picked, RAYDAR's dates and settings come from the file itself: not a problem
+    try { out[k] = await readJsonAt(h, name); } catch (e) { if (ed !== h) problems.push(e.message); out[k] = null; }
   }
   return out;
 }
@@ -98,8 +102,9 @@ export async function readPicked(fileList) {
     if (!/\.json$/i.test(name) || parts.includes('_drafts') || parts.includes('_history')) continue;
     let j;
     try { j = JSON.parse(await f.text()); } catch (e) { problems.push(name + ': not valid JSON'); continue; }
-    if (parts.includes(ESOURCE_DIR)) { if (j && Array.isArray(j.pages)) esource[name] = j; continue; }
     const k = Object.keys(FILES).find((x) => FILES[x] === name);
+    // 2.14: eSource forms are read from "Pre-screening eSource JSONs", or from any folder when that one itself was picked
+    if (parts.includes(ESOURCE_DIR) || (!k && j && Array.isArray(j.pages))) { if (j && Array.isArray(j.pages)) esource[name] = j; continue; }
     if (k) out[k] = j;
   }
   return out;
