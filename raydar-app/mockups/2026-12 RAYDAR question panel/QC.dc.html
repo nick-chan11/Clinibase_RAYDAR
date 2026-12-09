@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C · Check first, then ask</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#00669c}a:hover{color:#0d3060}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1060px; box-sizing: border-box; padding: 40px 48px; background: #ebf0f5; font-family: 'Fira Sans', system-ui, sans-serif; color: #0f1e33; display: flex; flex-direction: column; gap: 22px">
+<div>
+<h1 style="margin: 0 0 6px; font-size: 28px; font-weight: 600; color: #0d3060">C · Check first, then ask</h1>
+<p style="margin: 0; font-size: 15px; color: #3f4f64; max-width: 1150px">Built on A. Some recruiter notes are things to do before asking ("double check participant profile"). Those show above the question as a short checklist; the question below stays big. Other notes stay under the question, as in A.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 880px minmax(0, 1fr); gap: 40px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #d3dce6; background: #f5f8fb; font-size: 13px; color: #3f4f64">
+<span style="border: 2px solid #0d3060; background: #fff; border-radius: 8px; padding: 4px 10px; font-weight: 600; color: #0d3060">Demographics</span>
+<span style="border: 1px solid #d3dce6; background: #fff; border-radius: 8px; padding: 5px 10px">Medical History</span>
+<span style="border: 1px solid #d3dce6; background: #fff; border-radius: 8px; padding: 5px 10px">Medication History</span>
+<span style="border: 1px solid #d3dce6; background: #fff; border-radius: 8px; padding: 5px 10px">Contraception Criteria</span>
+<span style="flex: 1"></span>
+<span style="border: 1px solid #a9b7c6; border-radius: 8px; padding: 5px 10px; background: #fff">Search</span>
+<span style="border: 1px solid #a9b7c6; border-radius: 8px; padding: 5px 10px; background: #fff">View ▾</span>
+</div>
+<div style="padding: 20px 32px 18px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 13px; color: #3f4f64">Demographics · <b style="color: #0f1e33; font-weight: 600">Question 1</b> of 53</div>
+<div style="background: #fff7e8; border: 1px solid #efc77c; border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 12px; font-weight: 700; color: #7a4806; letter-spacing: .05em">BEFORE YOU ASK</div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; cursor: pointer"><input type="checkbox" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #0070ad; flex: none"><b style="color: #b42318">Please double check participant profile to ensure that they have not participated in previous parts of this study!</b></label>
+</div>
+<div>
+<div style="font-size: 12px; font-weight: 700; color: #00669c; letter-spacing: .06em; margin-bottom: 4px">SAY</div>
+<div style="font-family: 'Atkinson Hyperlegible', sans-serif; font-size: 30px; font-weight: 700; line-height: 1.25; color: #0d3060">Have you previously participated in and been dosed in the previous part of this study?</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button style="font: inherit; font-size: 17px; font-weight: 600; min-height: 56px; border: 1px solid #86bc4f; background: #fff; border-radius: 10px; cursor: pointer; color: #0f1e33">No - continue <span style="display: inline-block; min-width: 20px; font-size: 12px; background: #0070ad; color: #fff; border-radius: 4px; margin-left: 6px">1</span></button>
+<button style="font: inherit; font-size: 17px; font-weight: 600; min-height: 56px; border: 1px solid #e88a8a; background: #fff; border-radius: 10px; cursor: pointer; color: #0f1e33">Yes - exclude <span style="display: inline-block; min-width: 20px; font-size: 12px; border: 1px solid #a9b7c6; border-radius: 4px; margin-left: 6px">2</span></button>
+</div>
+<div style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; background: #fff7e8; border: 1px solid #efc77c; border-radius: 10px; padding: 10px 14px"><span style="font-size: 12px; font-weight: 700; color: #7a4806; letter-spacing: .05em; padding-top: 2px; white-space: nowrap">IF YES</span><b style="color: #b42318">Any previous OLX dosing (from part 1A or 1B) is excluded.</b></div>
+<div style="display: flex; gap: 18px; align-items: center; font-size: 14px; border-top: 1px solid #d3dce6; padding-top: 12px">
+<span style="color: #00669c">+ Add a note</span><span style="color: #00669c">Park for later</span><span style="flex: 1"></span>
+<button style="font: inherit; font-size: 14px; font-weight: 600; height: 40px; border: 1px solid #7d8da1; border-radius: 8px; background: #fff; padding: 0 16px; cursor: pointer">Skip to next ›</button>
+</div>
+</div>
+</div>
+
+<div style="background: #fff; border: 1px dashed #7d8da1; border-radius: 12px; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12px; font-weight: 700; color: #56657a; letter-spacing: .05em">IN THE STUDY ADMIN · RECRUITER NOTE, SELECTED</div>
+<div style="font-size: 14px; color: #3f4f64">"Please double check participant profile to ensure that they have not participated in previous parts of this study!"</div>
+<div style="display: flex; gap: 10px; align-items: center; font-size: 14px; flex-wrap: wrap"><span style="font-weight: 500">Show this note</span>
+<span style="display: inline-flex; border: 1px solid #a9b7c6; border-radius: 8px; overflow: hidden; font-size: 13px"><span style="padding: 6px 12px; background: #e3f5fd; color: #00669c; font-weight: 500">Before the question, to tick</span><span style="padding: 6px 12px; border-left: 1px solid #a9b7c6">Under the question</span><span style="padding: 6px 12px; border-left: 1px solid #a9b7c6">After an answer</span></span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div>
+<h2 style="margin: 0 0 6px; font-size: 18px; font-weight: 600; color: #0d3060">What changes</h2>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.55; color: #3f4f64">
+<li>Everything in A.</li>
+<li>"Before you ask" notes come first, with a tick box. Ticking is for the recruiter's own pace; it's not saved and never blocks the answers.</li>
+<li>A note tied to one answer ("If yes") shows next to the answers, in the eSource's words.</li>
+<li>The wording never changes, only where it sits.</li>
+</ul>
+</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 10px; padding: 12px 14px">
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 600; color: #0d3060">Study admin: a change is needed</h2>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: #3f4f64">
+<li>A "Show this note" choice on each recruiter note: before the question (to tick), under it, or after an answer.</li>
+<li>Kept in the study's settings in the studies folder, never in the eSource file, like the prohibited-list changes in 2.14.</li>
+<li>Until someone sets it, every note shows under the question, so studies work as they are.</li>
+<li>"After an answer" needs the answer picked (most notes already sit after a "show when" answer in the eSource, and RAYDAR can suggest it).</li>
+</ul>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3f4f64">Most work to set up, but it puts each instruction where the recruiter needs it.</p>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -67,6 +67,15 @@ const pop = await page.evaluate(() => { const p = document.querySelector('.toolp
 check(sy > 300 && pop && pop.inView && pop.top >= pop.btn && !pop.rail, 'scrolled down, Tools opens under its button, on screen, not in the side panel', { sy, pop });
 await page.keyboard.press('Escape'); await page.waitForTimeout(300);
 check(await page.evaluate(() => !window.raydar.S.tool && !document.querySelector('.toolpop')), 'Esc closes Tools', null);
+
+// 6. the toolbar is the same height at the top and scrolled down, and searching leaves no blank space under it
+await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(400);
+const hTop = await page.evaluate(() => [document.querySelector('.qbar').offsetHeight, document.getElementById('rd').classList.contains('slim')]);
+await page.fill('#qSearch', 'skin'); await page.waitForTimeout(300);
+await page.mouse.move(500, 600); await page.mouse.wheel(0, 400); await page.waitForTimeout(500);
+const hDown = await page.evaluate(() => { const q = document.querySelector('.qbar'), n = q.nextElementSibling; return [q.offsetHeight, document.getElementById('rd').classList.contains('slim'), n && !n.classList.contains('xp') && n.offsetHeight > 0 && !n.textContent.trim() ? n.offsetHeight : 0]; });
+check(hTop[0] === hDown[0] && !hTop[1] && hDown[1] && hDown[2] === 0, 'the toolbar keeps its height when the header slims, with no blank space after a search', { hTop, hDown });
+await page.fill('#qSearch', ''); await page.waitForTimeout(200);
 await page.click('[data-toolbtn="guide"]'); await page.waitForTimeout(300);
 await page.mouse.click(300, 700); await page.waitForTimeout(300);
 check(await page.evaluate(() => !window.raydar.S.tool), 'a click outside closes Guide', await page.evaluate(() => window.raydar.S.tool));

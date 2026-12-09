@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D · One conversation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#00669c}a:hover{color:#0d3060}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1060px; box-sizing: border-box; padding: 40px 48px; background: #ebf0f5; font-family: 'Fira Sans', system-ui, sans-serif; color: #0f1e33; display: flex; flex-direction: column; gap: 22px">
+<div>
+<h1 style="margin: 0 0 6px; font-size: 28px; font-weight: 600; color: #0d3060">D · One conversation, the current question always in the middle</h1>
+<p style="margin: 0; font-size: 15px; color: #3f4f64; max-width: 1150px">The call reads top to bottom like a script: the last answer, small and faded, above; the question to ask now, large, in the middle of the screen; the next one, faded, below. Answering slides everything up one step, so your eyes never have to move.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 880px minmax(0, 1fr); gap: 40px; align-items: start">
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #d3dce6; font-size: 13px; color: #3f4f64">
+<span style="border: 2px solid #0d3060; border-radius: 8px; padding: 4px 10px; font-weight: 600; color: #0d3060">Demographics</span>
+<span style="border: 1px solid #d3dce6; border-radius: 8px; padding: 5px 10px; background: #f5f8fb">Medical History</span>
+<span style="border: 1px solid #d3dce6; border-radius: 8px; padding: 5px 10px; background: #f5f8fb">Medication History</span>
+<span style="border: 1px solid #d3dce6; border-radius: 8px; padding: 5px 10px; background: #f5f8fb">Contraception Criteria</span>
+<span style="flex: 1"></span>
+<button aria-label="More: search, view, call script" style="font: inherit; font-size: 16px; width: 36px; height: 34px; border: 1px solid #a9b7c6; border-radius: 8px; background: #fff; cursor: pointer">⋯</button>
+</div>
+
+<div style="padding: 14px 32px 0; display: flex; flex-direction: column; gap: 0">
+<div style="display: flex; gap: 12px; align-items: center; padding: 10px 0; opacity: .6; border-bottom: 1px dashed #d3dce6">
+<span style="font-size: 13px; color: #56657a; width: 34px">Q4</span>
+<span style="flex: 1; font-size: 15px; color: #3f4f64">What is your height and weight?</span>
+<span style="font-size: 13px; border: 1px solid #86bc4f; color: #2e6410; background: #e6f4da; border-radius: 6px; padding: 2px 8px">172 cm · 75 kg</span>
+<span style="font-size: 13px; color: #00669c">Change</span>
+</div>
+
+<div style="margin: 18px -14px; padding: 22px 26px; border-radius: 14px; background: #f2fafe; border: 1px solid #9fdcf7; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #3f4f64"><span style="font-weight: 700; color: #00669c; letter-spacing: .06em">SAY · Q5 of 53</span><span style="flex: 1"></span><span style="color: #00669c">Park</span></div>
+<div style="font-family: 'Atkinson Hyperlegible', sans-serif; font-size: 30px; font-weight: 700; line-height: 1.25; color: #0d3060">Have you previously participated in and been dosed in the previous part of this study?</div>
+<div style="font-size: 14px; line-height: 1.5; background: #fff7e8; border: 1px solid #efc77c; border-radius: 10px; padding: 10px 14px"><span style="font-size: 12px; font-weight: 700; color: #7a4806; letter-spacing: .05em">RECRUITER ONLY · </span><b style="color: #b42318">Any previous OLX dosing (from part 1A or 1B) is excluded. Please double check participant profile to ensure that they have not participated in previous parts of this study!</b></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button style="font: inherit; font-size: 17px; font-weight: 600; min-height: 56px; border: 1px solid #86bc4f; background: #fff; border-radius: 10px; cursor: pointer; color: #0f1e33">No - continue <span style="display: inline-block; min-width: 20px; font-size: 12px; background: #0070ad; color: #fff; border-radius: 4px; margin-left: 6px">1</span></button>
+<button style="font: inherit; font-size: 17px; font-weight: 600; min-height: 56px; border: 1px solid #e88a8a; background: #fff; border-radius: 10px; cursor: pointer; color: #0f1e33">Yes - exclude <span style="display: inline-block; min-width: 20px; font-size: 12px; border: 1px solid #a9b7c6; border-radius: 4px; margin-left: 6px">2</span></button>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; font-size: 14px; color: #00669c"><span>+ Add a note</span><span style="flex: 1"></span><span>Skip ›</span></div>
+</div>
+
+<div style="display: flex; gap: 12px; align-items: center; padding: 10px 0; opacity: .55; border-top: 1px dashed #d3dce6">
+<span style="font-size: 13px; color: #56657a; width: 34px">Q6</span>
+<span style="flex: 1; font-size: 15px; color: #3f4f64">Do you have any skin conditions that affect your scalp?</span>
+<span style="font-size: 13px; color: #56657a">next</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 10px 0 18px; opacity: .35">
+<span style="font-size: 13px; color: #56657a; width: 34px">Q7</span>
+<span style="flex: 1; font-size: 15px; color: #3f4f64">What is your Date of Birth?</span>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div>
+<h2 style="margin: 0 0 6px; font-size: 18px; font-weight: 600; color: #0d3060">What changes</h2>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.55; color: #3f4f64">
+<li>"One at a time" and "Up next" merge: the question you're on is always at the same height on screen, with the last and next ones around it.</li>
+<li>The last answer shows with Change, so a mistake is fixed in place (this replaces the green "recorded" strip and Undo).</li>
+<li>Search, View and Call script go into the ⋯ menu.</li>
+<li>Click a faded question to preview it, as Up next does now.</li>
+</ul>
+</div>
+<div>
+<h2 style="margin: 0 0 6px; font-size: 18px; font-weight: 600; color: #0d3060">Watch out for</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3f4f64">The biggest change for recruiters used to 2.14; the sliding has to be quick (under a quarter of a second) and switch off for people who turn off motion. Section list stays as it is.</p>
+</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 10px; padding: 12px 14px">
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 600; color: #0d3060">Study admin</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3f4f64">No change. It uses the eSource's question names and the answers already given.</p>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -562,27 +562,6 @@ function SectionRows({ sec }) {
 }
 
 /** Section list: the section's name and arrows, shown in the locked toolbar */
-/**
- * 2.15: scrolled down, the toolbar keeps to one line of sections and so gets shorter. This space right after it makes
- * up the difference, so the page keeps the same height whether the header is full or slim and never jumps (as 2.11).
- */
-function QbarKeep() {
-  const ref = useRef(null);
-  useEffect(() => {
-    const sp = ref.current, q = sp && sp.previousElementSibling, rd = document.getElementById('rd');
-    if (!q || !rd || typeof ResizeObserver === 'undefined') return undefined;
-    let full = 0;
-    const fit = () => {
-      const h = q.offsetHeight;
-      if (!rd.classList.contains('slim')) { full = h; sp.style.height = '0px'; } else sp.style.height = Math.max(0, full - h) + 'px';
-    };
-    const ro = new ResizeObserver(fit), mo = new MutationObserver(fit);
-    ro.observe(q); mo.observe(rd, { attributes: true, attributeFilter: ['class'] }); fit();
-    return () => { ro.disconnect(); mo.disconnect(); };
-  }, []);
-  return <div ref={ref} aria-hidden="true" />;
-}
-
 /** Test mode: show questions that earlier answers would hide (2.15: beside the cohorts, out of the toolbar) */
 function TmAll() {
   return <label className="tmtog"><input type="checkbox" checked={!!S.tmAll} onChange={() => upd(() => { S.tmAll = !S.tmAll; })} /> Show questions hidden by earlier answers</label>;
@@ -595,14 +574,14 @@ function TmAll() {
 function SectionMap({ L, q, secs }) {
   const si = secs.indexOf(q.sec), Zc = L.filter((z) => z.sec === q.sec), nc = Zc.filter((z) => S.out[z.id]).length;
   const nextSec = si < secs.length - 1 ? secs[si + 1] : null;
+  // 2.15: one slim line of sections, the same at the top of the page and scrolled down (the toolbar never changes
+  // height, so the page never jumps). Counts and Dr check / Exclude are in each button's tip and its bar's colour.
   return (
     <div className="secmap">
       <div className="sec-head">
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div className="sec-of">Section {si + 1} of {secs.length}</div>
-          <h2 className="sec-name">{q.sec}</h2>
-          <div className="sec-n">{nc} of {Zc.length} answered</div>
-        </div>
+        <h2 className="sec-name">{q.sec}</h2>
+        <span className="sec-n">Section {si + 1} of {secs.length} · {nc} of {Zc.length} answered</span>
+        <span style={{ flex: 1 }} />
         {si > 0 ? <button className="pill ib" {...A('secstep:-1')} aria-label="Previous section" title={'Previous section: ' + secs[si - 1]}><Ic n="ti-chevron-left" /></button> : null}
         {nextSec ? (
           <button className="secnext" {...A('secstep:1')} title={'Next section: ' + nextSec}>
@@ -611,30 +590,25 @@ function SectionMap({ L, q, secs }) {
         ) : <span className="sec-n">Last section</span>}
       </div>
       {secs.length > 1 ? (
-        <>
-          <div className="sec-jump">Jump to a section</div>
-          <div className="sec-grid">
-            {secs.map((sn) => {
-              const Z = L.filter((z) => z.sec === sn), n = Z.filter((z) => S.out[z.id]).length, cur = q.sec === sn;
-              const flag = Z.some((z) => S.out[z.id] === 'x') ? 'bad' : Z.some((z) => S.out[z.id] === 'd') ? 'warn' : n === Z.length ? 'ok' : '';
-              const word = flag === 'bad' ? ' · Exclude' : flag === 'warn' ? ' · Dr check' : flag === 'ok' ? ' · done' : '';
-              const bar = <span className="sec-bar"><span style={{ width: (Z.length ? (100 * n) / Z.length : 0) + '%' }} /></span>;
-              return cur ? (
-                <div key={sn} className={'secb cur ' + flag} aria-current="true">
-                  {bar}
-                  <span className="secb-name">{sn}</span>
-                  <span className="secb-n">You're here · {n} of {Z.length}{word}</span>
-                </div>
-              ) : (
-                <button key={sn} className={'secb ' + flag} {...A('sec:' + encodeURIComponent(sn))} title={'Go to ' + sn + ' · first unanswered question'}>
-                  {bar}
-                  <span className="secb-row"><span className="secb-name">{sn}</span><Ic n="ti-chevron-right" /></span>
-                  <span className="secb-n">{n} of {Z.length}{word}</span>
-                </button>
-              );
-            })}
-          </div>
-        </>
+        <div className="sec-grid" role="group" aria-label="Jump to a section">
+          {secs.map((sn) => {
+            const Z = L.filter((z) => z.sec === sn), n = Z.filter((z) => S.out[z.id]).length, cur = q.sec === sn;
+            const flag = Z.some((z) => S.out[z.id] === 'x') ? 'bad' : Z.some((z) => S.out[z.id] === 'd') ? 'warn' : n === Z.length ? 'ok' : '';
+            const word = flag === 'bad' ? ' · Exclude' : flag === 'warn' ? ' · Dr check' : flag === 'ok' ? ' · done' : '';
+            const bar = <span className="sec-bar"><span style={{ width: (Z.length ? (100 * n) / Z.length : 0) + '%' }} /></span>;
+            return cur ? (
+              <div key={sn} className={'secb cur ' + flag} aria-current="true" title={sn + " · you're here · " + n + ' of ' + Z.length + word}>
+                {bar}
+                <span className="secb-row"><span className="secb-name">{sn}</span></span>
+              </div>
+            ) : (
+              <button key={sn} className={'secb ' + flag} {...A('sec:' + encodeURIComponent(sn))} title={'Go to ' + sn + ' · ' + n + ' of ' + Z.length + word}>
+                {bar}
+                <span className="secb-row"><span className="secb-name">{sn}</span><Ic n="ti-chevron-right" /></span>
+              </button>
+            );
+          })}
+        </div>
       ) : null}
     </div>
   );
@@ -794,7 +768,6 @@ export function PreScreen() {
         </div>
       </Piece>
       </div>
-      <QbarKeep />
       <Expander open={mapOpen}>
         <Resizable id="qmap" style={{ ...(S.sz.qmap ? null : S.qs.trim() ? { maxHeight: 260 } : { height: 220 }), padding: '4px 8px', marginTop: 6, background: 'var(--surface-1)', borderRadius: 'var(--radius)' }}>
           {mapOpen ? <QMapList /> : null}

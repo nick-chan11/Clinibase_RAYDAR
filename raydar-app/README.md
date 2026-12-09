@@ -23,11 +23,12 @@ Chosen from the mockups in `mockups/2026-12 RAYDAR 2.15 headings/` (https://clau
   (`--tone-*` in `src/styles.css`). Every `Panel` (`src/views/ui.jsx`) gets the heading band; `tone` adds the colour.
 - **Questions toolbar and sections (C1).** Tools on one line (search, One at a time / Section list, Call script, All,
   test mode's Dates and study info); then the section you're in as a heading ("Section 1 of 5", answered count) with
-  a filled "Next section: …" button, and every section as a button with its own progress bar under "Jump to a
-  section". The one you're in says "You're here"; a Dr check, an Exclude or a finished section is said in words and
-  by the bar's colour. Scrolled down, the toolbar keeps to one line of sections; `QbarKeep` adds the difference below
-  it so the page height never changes (the 2.11 rule). Test mode's "Show questions hidden by earlier answers" moved
-  down beside the cohorts (`SectionMap`, `TmAll`, `src/views/PreScreen.jsx`).
+  a filled "Next section: …" button, and every section as a slim button with its own progress bar in one row that
+  scrolls sideways (the slim row first shown only when scrolled is now the usual look). A Dr check, an Exclude or a
+  finished section shows in the bar's colour and in the button's tooltip. The toolbar is the same height scrolled
+  or not, so the page height never changes (the 2.11 rule) and no blank space opens under it (the first build used
+  a spacer, `QbarKeep`, that left a gap after searching and scrolling; removed). Test mode's "Show questions hidden
+  by earlier answers" moved down beside the cohorts (`SectionMap`, `TmAll`, `src/views/PreScreen.jsx`).
 - **Tools and Guide drop down from the header (4A).** They float under their header button over the page, wherever
   you've scrolled to, instead of opening at the top of the side panel. Esc, a click outside, or picking a tool closes
   them (`ToolsPop`, `src/views/Drawer.jsx`).
