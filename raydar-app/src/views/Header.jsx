@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { S, SITE, age, bmi, nextStep, curQ, RAYDAR_VERSION } from '../engine/store.js';
+import { S, SITE, age, bmi, nextStep, curQ, ranked, RAYDAR_VERSION } from '../engine/store.js';
 import { SITES } from '../esource/studies.js';
 import { keyName } from '../engine/keys.js';
 import { A, Ic, B } from './ui.jsx';
@@ -7,6 +7,7 @@ import { Expander, IconSwap } from '../motion/components.jsx';
 import { DUR, tr } from '../motion/tokens.js';
 import { ClinibaseLogo } from './Logo.jsx';
 import { TravelChip } from './Travel.jsx';
+import { fz } from './fz.js';
 
 export function Legend() {
   const L = [['--fill-success', 'Eligible'], ['--fill-warning', 'Dr check'], ['--fill-danger', 'Exclude'], ['--fill-accent', 'Opens a follow-up']];
@@ -20,8 +21,9 @@ export function Legend() {
 }
 
 function HBtn({ a, ic, lab, tip, on }) {
+  const tb = a.startsWith('tool:') ? a.slice(5) : undefined;
   return (
-    <button className={'pill' + (on ? ' on' : '')} {...A(a)} title={tip} aria-label={tip} aria-pressed={!!on}>
+    <button className={'pill' + (on ? ' on' : '')} {...A(a)} title={tip} aria-label={tip} aria-pressed={!!on} data-toolbtn={tb} aria-expanded={tb ? !!on : undefined}>
       <IconSwap k={ic}><Ic n={ic} /></IconSwap>
       {lab ? ' ' + lab : ''}
     </button>
@@ -42,7 +44,7 @@ export function Header() {
     <div className="bar">
       <span className="cblogo"><ClinibaseLogo /></span>
       <span className="brand" title={RAYDAR_VERSION}>
-        RAYDAR <span className="ver">2.14</span>
+        RAYDAR <span className="ver">2.15</span>
       </span>
       {S.tm ? (
         <span className="pill tmpill" style={{ cursor: 'default' }}>
@@ -62,10 +64,10 @@ export function Header() {
       )}
       <TravelChip />
       {s && (S.stage === 'ps' || S.stage === 'finish') ? (
-        <button className="pill" {...A('tool:switch')} title="Switch study">{s.c} <Ic n="ti-selector" /></button>
+        <button className="pill" {...A('tool:switch')} title="Switch study" data-toolbtn="switch">{s.c} <Ic n="ti-selector" /></button>
       ) : null}
       <span className="slim-hide"><SitePicker /></span>
-      <span className="only-slim mut" style={{ fontSize: 13, whiteSpace: 'nowrap' }}>{slimLine()}</span>
+      <span className="only-slim mut" style={{ fontSize: fz(13), whiteSpace: 'nowrap' }}>{slimLine()}</span>
       {/* 2.13: the actions stay together; when the line is full they move to a second line, at the right */}
       <span className="hact">
       <button className={'slim-hide pill ' + (S.discard ? 'bad' : 'ib')} {...A('discard')} title="Clear this call and start again" style={S.discard ? null : { color: 'var(--text-danger)' }}>
@@ -92,7 +94,7 @@ export function SitePicker() {
   const inCity = SITES.filter((x) => SITE.city === 'all' || x.city === SITE.city);
   return (
     <span className="sitepick" role="group" aria-label="Site">
-      <span className="mut" style={{ fontSize: 13 }}>Site</span>
+      <span className="mut" style={{ fontSize: fz(13) }}>Site</span>
       <span className="seg big">
         {[['all', 'All'], ['melbourne', 'Melbourne'], ['sydney', 'Sydney']].map(([k, l]) => (
           <button key={k} {...A('city:' + k)} className={SITE.city === k ? 'sel' : ''} aria-pressed={SITE.city === k}>{l}</button>
@@ -112,39 +114,68 @@ export function SitePicker() {
 
 const STEPS = [['id', 'Identity'], ['qc', 'Quick check'], ['ps', 'Pre-screen'], ['finish', 'Finish']];
 
-/** Steps: the underline slides to the current step, finished steps swap their number for a check. */
+/** What a study is called on the steps line: the short name in brackets if it has one, e.g. EMBOLD */
+const shortName = (s) => { const m = /\(([^)]+)\)/.exec(s.c || ''); return m ? m[1] : s.c; };
+
+/** 2.15: the second line under each step says what a click does there (1A in the 2.15 mockups) */
+function stepLine(k, i, ix) {
+  if (i === ix) {
+    if (k === 'id') return "You're here · check PID and date of birth";
+    if (k === 'qc') return "You're here · rule studies in or out";
+    if (k === 'ps') {
+      if (!S.study) return "You're here · choose a study";
+      if (S.qon) { const { L, i: qi } = curQ(); if (L.length) return "You're here · " + shortName(S.study) + ', Q' + (qi + 1) + ' of ' + L.length; }
+      return "You're here · " + shortName(S.study) + ', dates and study info';
+    }
+    return "You're here · outcome and PDF";
+  }
+  if (i < ix) {
+    if (k === 'id') return S.tm ? 'Skipped in test mode' : 'Go back to check';
+    if (k === 'qc') { const n = ranked(false).filter((x) => x.r[0] === 'no').length; return 'Go back' + (n ? ' · ' + n + ' stud' + (n > 1 ? 'ies' : 'y') + ' ruled out' : ' to Quick check'); }
+    if (k === 'ps') return 'Go back to the questions';
+  }
+  return { id: 'Go to Identity', qc: 'Go to Quick check', ps: 'Go to Pre-screen', finish: 'Go to outcome and PDF' }[k];
+}
+
+/**
+ * Steps: each step is a button with an edge, an arrow and a line that says what a click does (2.15).
+ * The underline slides to the current step; finished steps swap their number for a check.
+ */
 export function Steps() {
   const ix = STEPS.findIndex((x) => x[0] === S.stage), n = nextStep();
   // 2.4: once this stage is done, the next step's number lights up once to point the way (2.13: one short ring)
   const ready = n ? STEPS.findIndex((x) => x[1] === n.to) : -1;
   return (
-    <div className="stepsrow" style={{ display: 'flex', gap: 4, marginTop: 8 }}>
-      {STEPS.map((x, i) => (
-        <button
-          key={x[0]}
-          className="pill wide"
-          {...A('go:' + x[0])}
-          aria-current={i === ix ? 'step' : undefined}
-          style={{
-            flex: 1, border: 0, borderBottom: '3px solid ' + (i < ix ? 'var(--border-success)' : 'var(--border)'), borderRadius: 0, position: 'relative',
-            color: i === ix ? 'var(--text-primary)' : 'var(--text-secondary)', fontWeight: i === ix ? 600 : 400,
-          }}
-        >
-          <span className={'sn ' + (i < ix ? 'done' : i === ix ? 'cur' : '') + (i === ready ? ' ready' : '')}>
-            <IconSwap k={i < ix ? 'done' : 'n'}>{i < ix ? <Ic n="ti-check" /> : i + 1}</IconSwap>
-          </span>
-          {x[1]}
-          {S.tm && x[0] === 'id' ? <span className="tmskip"> · skipped</span> : null}
-          {i === ix ? (
-            <motion.span
-              layoutId="step-underline"
-              transition={tr(DUR.move, 'io')}
-              style={{ position: 'absolute', left: 0, right: 0, bottom: -3, height: 3, background: 'var(--border-accent)' }}
-            />
-          ) : null}
-        </button>
-      ))}
-    </div>
+    <nav className="stepsrow" aria-label="Steps">
+      {STEPS.map((x, i) => {
+        const cur = i === ix, done = i < ix;
+        return (
+          <button
+            key={x[0]}
+            className={'step' + (cur ? ' cur' : done ? ' done' : '')}
+            {...A('go:' + x[0])}
+            aria-current={cur ? 'step' : undefined}
+            title={done ? 'Answers are kept. You can come back here.' : undefined}
+          >
+            <span className={'sn ' + (done ? 'done' : cur ? 'cur' : '') + (i === ready ? ' ready' : '')}>
+              <IconSwap k={done ? 'done' : 'n'}>{done ? <Ic n="ti-check" /> : i + 1}</IconSwap>
+            </span>
+            <span className="st-txt">
+              <span className="st-name">{x[1]}</span>
+              <span className="st-go">{stepLine(x[0], i, ix)}</span>
+            </span>
+            {cur ? null : <Ic n="ti-chevron-right" style={{ marginLeft: 'auto', flex: 'none' }} />}
+            {cur ? (
+              <motion.span
+                layoutId="step-underline"
+                transition={tr(DUR.move, 'io')}
+                className="st-line"
+              />
+            ) : null}
+          </button>
+        );
+      })}
+    </nav>
   );
 }
 

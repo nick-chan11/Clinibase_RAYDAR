@@ -15,6 +15,7 @@ import { QcPage } from './QcPage.jsx';
 import './admin.css';
 import { StudyProblems } from '../views/PreviewBar.jsx';
 import { ClinibaseLogo } from '../views/Logo.jsx';
+import { fz, textVars } from '../views/fz.js';
 
 // The recruiter screens' "Back to the study admin" button ends a preview
 if (previewEvents) previewEvents.addEventListener('end', (e) => { finishPreview(e && e.detail); if (ADMIN_MODE === 'combined') act('admin:open'); });
@@ -33,7 +34,7 @@ async function sha(text) {
 export default function AdminApp({ embedded, onExit }) {
   useWS();
   useSyncExternalStore(subscribe, getVersion);
-  useEffect(() => { if (!embedded) document.title = 'RAYDAR 2.14 Study admin'; (async () => { if (FOLDER.status === 'built-in') await autoConnect(); await loadDrafts(); })(); }, []);
+  useEffect(() => { if (!embedded) document.title = 'RAYDAR 2.15 Study admin'; (async () => { if (FOLDER.status === 'built-in') await autoConnect(); await loadDrafts(); })(); }, []);
   // keyboard: Ctrl/Cmd+Z and Shift+Ctrl/Cmd+Z undo and redo in the builder
   useEffect(() => {
     const k = (e) => {
@@ -47,7 +48,7 @@ export default function AdminApp({ embedded, onExit }) {
 
   if (W.previewing) return ADMIN_MODE === 'admin' ? <App /> : null;
   const body = <Shell embedded={embedded} onExit={onExit} />;
-  return embedded ? body : <div id="rd" className={S.dark ? 'dk' : ''} style={{ fontSize: S.fs, minHeight: '100vh' }}>{body}</div>;
+  return embedded ? body : <div id="rd" className={S.dark ? 'dk' : ''} style={{ ...textVars(S), minHeight: '100vh' }}>{body}</div>;
 }
 
 function Shell({ embedded, onExit }) {
@@ -56,7 +57,7 @@ function Shell({ embedded, onExit }) {
     <div className="ad">
       <header className="ad-top">
         <span className="cblogo"><ClinibaseLogo /></span>
-        <span className="ad-brand">RAYDAR <span>2.14</span></span>
+        <span className="ad-brand">RAYDAR <span>2.15</span></span>
         <span className="ad-badge">STUDY ADMIN</span>
         <span className="ad-sub">Changes reach recruiters only when you publish</span>
         <span style={{ flex: 1 }} />
@@ -106,7 +107,7 @@ function PinGate() {
     <form className="ad-card ad-pin" onSubmit={async (e) => { e.preventDefault(); if ((await sha(v)) === pinHash()) { W.unlocked = true; notify(); } else { setErr('That passcode isn\'t right.'); setV(''); } }}>
       <h2>Study admin passcode</h2>
       <p className="ad-mut">Enter the 4-digit passcode to open the study admin. It keeps the admin out of the way of recruiters; it isn't real security.</p>
-      <label className="ad-field">Passcode <input type="password" inputMode="numeric" autoComplete="off" maxLength={4} value={v} onChange={(e) => { setV(e.target.value.replace(/\D/g, '').slice(0, 4)); setErr(''); }} autoFocus style={{ width: 120, letterSpacing: '.4em', fontSize: 18 }} /></label>
+      <label className="ad-field">Passcode <input type="password" inputMode="numeric" autoComplete="off" maxLength={4} value={v} onChange={(e) => { setV(e.target.value.replace(/\D/g, '').slice(0, 4)); setErr(''); }} autoFocus style={{ width: 120, letterSpacing: '.4em', fontSize: fz(18) }} /></label>
       {err ? <p className="ad-err">{err}</p> : null}
       <button className="ad-btn pri" disabled={v.length !== 4}>Open the study admin</button>
     </form>

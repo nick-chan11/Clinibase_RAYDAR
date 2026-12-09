@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { S, upd } from '../engine/store.js';
 import { importCallback } from '../pdf/report.js';
 import { Ic, A } from './ui.jsx';
+import { fz } from './fz.js';
 
 /** "Import callback": pick a RAYDAR PDF (or its CSV) and carry on that call. */
 export function ImportButton({ label, className, style }) {
@@ -39,11 +40,11 @@ export function ImportNote() {
   return (
     <div className="card" role="status" style={{ borderLeft: '3px solid var(--border-' + (ok ? 'accent' : 'warning') + ')', marginBottom: 10 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' }}>
-        <div style={{ fontSize: 13 }}>
+        <div style={{ fontSize: fz(13) }}>
           <b style={{ fontWeight: 600 }}>{ok ? 'Callback reopened' + (S.pid ? ' for ' + S.pid : '') : 'Couldn\'t reopen this callback'}</b>
-          {r ? <div className="mut" style={{ fontSize: 12, marginTop: 2 }}>{r.file}{r.at ? ' · saved ' + new Date(r.at).toLocaleString('en-AU') : ''}{r.reason ? ' · ' + r.reason : ''}</div> : null}
+          {r ? <div className="mut" style={{ fontSize: fz(12), marginTop: 2 }}>{r.file}{r.at ? ' · saved ' + new Date(r.at).toLocaleString('en-AU') : ''}{r.reason ? ' · ' + r.reason : ''}</div> : null}
           {m ? <p style={{ margin: '6px 0 0' }}>{m.msg}</p> : null}
-          {r && r.changed.length ? <p className="mut" style={{ margin: '4px 0 0', fontSize: 12 }}>Ask again: {r.changed.slice(0, 8).join('; ')}{r.changed.length > 8 ? ' …' : ''}</p> : null}
+          {r && r.changed.length ? <p className="mut" style={{ margin: '4px 0 0', fontSize: fz(12) }}>Ask again: {r.changed.slice(0, 8).join('; ')}{r.changed.length > 8 ? ' …' : ''}</p> : null}
         </div>
         {m ? <button className="pill ib" {...A('impclose')} aria-label="Dismiss"><Ic n="ti-x" /></button> : null}
       </div>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Questions toolbar and sections</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#00669c}a:hover{color:#0d3060}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 940px; box-sizing: border-box; padding: 40px 48px; background: #ebf0f5; font-family: 'Fira Sans', system-ui, sans-serif; color: #0f1e33; display: flex; flex-direction: column; gap: 22px">
+<div style="display: grid; grid-template-columns: 640px minmax(0, 1fr); gap: 40px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 600; color: #56657a; text-transform: uppercase; letter-spacing: .06em">Now (2.14)</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; padding: 10px 12px; font-size: 12px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 4px; align-items: center"><span style="flex: 1; border: 1px solid #a9b7c6; border-radius: 6px; padding: 4px 8px; color: #56657a">Search questions, e.g. tyramine</span><span style="border: 1px solid #a9b7c6; border-radius: 6px; padding: 3px 8px">All 73</span><span style="border: 1px solid #a9b7c6; border-radius: 6px; padding: 3px 8px; background: #e3f5fd; color: #00669c">One at a time</span><span style="border: 1px solid #a9b7c6; border-radius: 6px; padding: 3px 8px">Section list</span></div>
+<div style="display: flex; gap: 4px; flex-wrap: wrap"><span style="border: 1px solid #c2185b; color: #c2185b; border-radius: 6px; padding: 3px 8px">Dates and study info</span><span style="border: 1px solid #a9b7c6; border-radius: 6px; padding: 3px 8px">Call script</span><span style="background: #e3f5fd; color: #00669c; border-radius: 6px; padding: 3px 8px">Demographics 0/6</span><span style="border: 1px solid #a9b7c6; border-radius: 6px; padding: 3px 8px">Obesity and T2D Questions - 1 0/29</span><span style="border: 1px solid #a9b7c6; border-radius: 6px; padding: 3px 8px">Obesity and T2D Questions - 2 0/23</span><span style="border: 1px solid #a9b7c6; border-radius: 6px; padding: 3px 8px">Contraception 0/11</span><span style="border: 1px solid #a9b7c6; border-radius: 6px; padding: 3px 8px">Miscellaneous 0/4</span><span style="color: #c2185b; padding: 3px 4px">☑ Show questions hidden by earlier answers</span></div>
+<div style="height: 4px; background: #d3dce6; border-radius: 2px"></div>
+<div style="color: #3f4f64">Cohorts: <span style="border: 1px solid #a9b7c6; border-radius: 6px; padding: 1px 6px">Day 1 14 Dec (screening 11 Dec)</span> <span style="color: #00669c">Study info</span></div>
+</div>
+</div>
+<div>
+<h1 style="margin: 0 0 8px; font-size: 28px; font-weight: 600; color: #0d3060">3 · Questions toolbar and section headings</h1>
+<p style="margin: 0 0 10px; font-size: 15px; color: #3f4f64">Now: tools, sections and test-mode switches share one crowded block, sections wrap onto a second line and "0/29" runs into the name.</p>
+<p style="margin: 0; font-size: 15px; color: #3f4f64">Both options: one tidy line of tools on top, then the sections on their own, with room, a clear current section and how many are answered. Test mode's switch moves down to the Cohorts line.</p>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: start">
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 600; color: #00669c; text-transform: uppercase; letter-spacing: .06em">A · Section tabs with a progress line (recommended)</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12)">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<span style="flex: 1; min-width: 180px; border: 1px solid #a9b7c6; border-radius: 8px; padding: 7px 10px; font-size: 14px; color: #56657a">Search questions, e.g. tyramine</span>
+<span style="display: inline-flex; border: 1px solid #a9b7c6; border-radius: 8px; overflow: hidden; font-size: 13px"><span style="padding: 7px 12px; background: #e3f5fd; color: #00669c; font-weight: 500">One at a time</span><span style="padding: 7px 12px; border-left: 1px solid #a9b7c6">Section list</span></span>
+<span style="border: 1px solid #a9b7c6; border-radius: 8px; padding: 7px 12px; font-size: 13px">Call script</span>
+<span style="border: 1px solid #a9b7c6; border-radius: 8px; padding: 7px 12px; font-size: 13px">All 73</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; border-top: 1px solid #d3dce6; padding-top: 12px">
+<div style="padding: 8px 10px 10px; border-radius: 8px; background: #e3f5fd; box-shadow: inset 0 -3px 0 #0d3060"><div style="font-size: 15px; font-weight: 600; color: #0d3060; line-height: 1.25">Demographics</div><div style="font-size: 12px; color: #3f4f64; margin: 2px 0 6px">2 of 6</div><div style="height: 4px; background: #d3dce6; border-radius: 2px"><div style="width: 33%; height: 4px; background: #0070ad; border-radius: 2px"></div></div></div>
+<div style="padding: 8px 10px 10px; border-radius: 8px"><div style="font-size: 15px; font-weight: 500; line-height: 1.25">Obesity and T2D Questions - 1</div><div style="font-size: 12px; color: #3f4f64; margin: 2px 0 6px">0 of 29</div><div style="height: 4px; background: #d3dce6; border-radius: 2px"></div></div>
+<div style="padding: 8px 10px 10px; border-radius: 8px"><div style="font-size: 15px; font-weight: 500; line-height: 1.25">Obesity and T2D Questions - 2</div><div style="font-size: 12px; color: #3f4f64; margin: 2px 0 6px">0 of 23</div><div style="height: 4px; background: #d3dce6; border-radius: 2px"></div></div>
+<div style="padding: 8px 10px 10px; border-radius: 8px"><div style="font-size: 15px; font-weight: 500; line-height: 1.25">Contraception</div><div style="font-size: 12px; color: #3f4f64; margin: 2px 0 6px">0 of 11</div><div style="height: 4px; background: #d3dce6; border-radius: 2px"></div></div>
+<div style="padding: 8px 10px 10px; border-radius: 8px"><div style="font-size: 15px; font-weight: 500; line-height: 1.25">Miscellaneous</div><div style="font-size: 12px; color: #3f4f64; margin: 2px 0 6px">0 of 4</div><div style="height: 4px; background: #d3dce6; border-radius: 2px"></div></div>
+</div>
+<div style="font-size: 13px; color: #3f4f64; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; border-top: 1px solid #d3dce6; padding-top: 10px">Cohorts: <span style="border: 1px solid #a9b7c6; border-radius: 6px; padding: 2px 8px">Day 1 14 Dec (screening 11 Dec)</span><span style="color: #00669c">Study info</span><span style="flex: 1"></span><span style="color: #c2185b">☑ Show hidden questions (test mode)</span></div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #3f4f64">A section with an Exclude turns red, a Doctor check amber, a finished one green. With more sections they carry on to a further row.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 600; color: #56657a; text-transform: uppercase; letter-spacing: .06em">B · Current section as a heading, others in a menu</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12)">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<span style="flex: 1; min-width: 180px; border: 1px solid #a9b7c6; border-radius: 8px; padding: 7px 10px; font-size: 14px; color: #56657a">Search questions, e.g. tyramine</span>
+<span style="display: inline-flex; border: 1px solid #a9b7c6; border-radius: 8px; overflow: hidden; font-size: 13px"><span style="padding: 7px 12px; background: #e3f5fd; color: #00669c; font-weight: 500">One at a time</span><span style="padding: 7px 12px; border-left: 1px solid #a9b7c6">Section list</span></span>
+<span style="border: 1px solid #a9b7c6; border-radius: 8px; padding: 7px 12px; font-size: 13px">Call script</span>
+<span style="border: 1px solid #a9b7c6; border-radius: 8px; padding: 7px 12px; font-size: 13px">All 73</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; border-top: 1px solid #d3dce6; padding-top: 12px">
+<div style="flex: 1"><div style="font-size: 12px; color: #56657a; text-transform: uppercase; letter-spacing: .05em">Section 1 of 5</div><div style="font-size: 21px; font-weight: 600; color: #0d3060; line-height: 1.25">Demographics</div><div style="font-size: 13px; color: #3f4f64">2 of 6 answered</div></div>
+<span style="border: 1px solid #a9b7c6; border-radius: 8px; padding: 8px 12px; font-size: 13px">All sections ▾</span>
+<span style="border: 1px solid #a9b7c6; border-radius: 8px; padding: 8px 12px; font-size: 13px">Next section ›</span>
+</div>
+<div style="height: 4px; background: #d3dce6; border-radius: 2px"><div style="width: 3%; height: 4px; background: #0070ad; border-radius: 2px"></div></div>
+<div style="font-size: 13px; color: #3f4f64; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; border-top: 1px solid #d3dce6; padding-top: 10px">Cohorts: <span style="border: 1px solid #a9b7c6; border-radius: 6px; padding: 2px 8px">Day 1 14 Dec (screening 11 Dec)</span><span style="color: #00669c">Study info</span><span style="flex: 1"></span><span style="color: #c2185b">☑ Show hidden questions (test mode)</span></div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #3f4f64">Calmest, but the other sections are one click further away, and you can't see at a glance which one has an Exclude.</p>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

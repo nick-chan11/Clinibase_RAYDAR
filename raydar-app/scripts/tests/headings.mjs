@@ -1,0 +1,78 @@
+// Headings, text size and Tools (RAYDAR 2.15): the two text size sliders reach every part of the page and are kept
+// for next time; the steps say what a click does; the sections jump; Tools drops down wherever you've scrolled to.
+// npm run test:headings
+import { playwright, startRaydar, openPage } from './lib.mjs';
+
+const { chromium } = playwright();
+const srv = await startRaydar();
+const browser = await chromium.launch();
+const { page, errors } = await openPage(browser, srv.url, { viewport: { width: 1440, height: 900 } });
+let failed = 0;
+const check = (ok, what, got) => { if (!ok) failed++; console.log((ok ? 'ok   ' : 'FAIL ') + what + (ok ? '' : ' · got ' + JSON.stringify(got))); };
+const px = (sel) => page.evaluate((sel) => { const e = document.querySelector(sel); return e ? parseFloat(getComputedStyle(e).fontSize) : null; }, sel);
+
+await page.evaluate(() => localStorage.removeItem('raydar.text.v1'));
+await page.reload(); await page.waitForTimeout(800);
+const toQuestions = () => page.evaluate(() => { const R = window.raydar, S = R.S;
+  S.pid = 'p123456_0000'; S.dob = '1970-06-15'; S.match = true; R.act('confirm');
+  S.sex = 'f'; S.wt = '75'; S.ht = '172'; S.preg = 'n'; R.act('norest'); S.meds = 'n'; S.smoke = 'n';
+  R.act('start:' + R.ranked(true).map((x) => x.s.c).find((c) => /D7260/.test(c))); const s = R.S.study;
+  if (s.cohorts) { const c = s.cohorts.find((c) => R.cStat(c) === 'open'); if (c) R.act('avail:' + s.c + ':' + c.id); R.act('dok'); }
+  R.act('read'); R.act('startq'); R.commit(); });
+await toQuestions();
+await page.waitForTimeout(500);
+
+// 1. steps: each says what a click does
+const steps = await page.$$eval('.stepsrow .step', (b) => b.map((x) => x.innerText.replace(/\s+/g, ' ').trim()));
+check(steps.length === 4 && /Go back/.test(steps[0]) && /You're here/.test(steps[2]) && /Go to outcome and PDF/.test(steps[3]), 'steps: Go back, You\'re here, Go to', steps);
+await page.click('.stepsrow .step:nth-child(2)'); await page.waitForTimeout(300);
+check(await page.evaluate(() => window.raydar.S.stage) === 'qc', 'clicking a finished step goes back to it', await page.evaluate(() => window.raydar.S.stage));
+await page.click('.stepsrow .step:nth-child(3)'); await page.waitForTimeout(400);
+
+// 2. side panels: coloured heading bands
+const tones = await page.$$eval('#rail .pnl.tone', (p) => p.map((x) => x.className.match(/tone-(\w+)/)[1]));
+check(tones.join() === 'stud,log,pro', 'side panels have their colours: studies, meds, prohibited list', tones);
+
+// 3. sections: heading, Next section, and every section as a button
+const sec = await page.evaluate(() => ({ head: document.querySelector('.sec-name')?.textContent, n: document.querySelectorAll('.sec-grid .secb').length, cur: document.querySelectorAll('.sec-grid .secb.cur').length, secs: [...new Set(window.raydar.qset().map((z) => z.sec))] }));
+check(sec.head === sec.secs[0] && sec.n === sec.secs.length && sec.cur === 1, 'the section you\'re in is the heading; every section has a button', sec);
+await page.click('.sec-grid button.secb >> nth=1'); await page.waitForTimeout(300);
+const curSec = () => page.evaluate(() => window.raydar.curQ().q.sec);
+let at = await curSec();
+check(at === sec.secs[2], 'a section button jumps to that section', at);
+await page.click('.secnext'); await page.waitForTimeout(300);
+at = await curSec();
+check(at === sec.secs[3], 'Next section goes to the section after', at);
+
+// 4. text size: body text and headings apart, everywhere, and kept for next time
+const before = { q: await px('.say-t.big'), pro: await px('#rail .tone-pro .pnl-b input'), stud: await px('#rail .tone-stud .pnl-b .mono'), head: await px('#rail .pnl-t'), step: await px('.st-name'), ans: await px('.ans') };
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.click('[data-toolbtn="menu"]'); await page.waitForTimeout(300);
+await page.fill('#tsz-body', '18'); await page.fill('#tsz-head', '24'); await page.waitForTimeout(300);
+const after = { q: await px('.say-t.big'), pro: await px('#rail .tone-pro .pnl-b input'), stud: await px('#rail .tone-stud .pnl-b .mono'), head: await px('#rail .pnl-t'), step: await px('.st-name'), ans: await px('.ans') };
+check(after.ans > before.ans && after.pro > before.pro && after.stud > before.stud, 'Body text reaches answers, the prohibited list and studies', { before, after });
+check(after.head === 24 && after.step === 24 && after.q === 27, 'Headings reach panel headings, steps and the Say question', { before, after });
+await page.reload(); await page.waitForTimeout(800);
+const kept = await page.evaluate(() => [window.raydar.S.fs, window.raydar.S.fh]);
+check(kept[0] === 18 && kept[1] === 24, 'the sizes are kept after reopening', kept);
+await page.evaluate(() => { window.raydar.act('fsreset'); window.raydar.commit(); });
+
+// 5. Tools drops down from the header wherever you've scrolled to, and closes on Esc or a click outside
+await toQuestions(); await page.waitForTimeout(300);
+await page.evaluate(() => { const R = window.raydar; R.act('mode:list'); R.commit(); }); await page.waitForTimeout(300);
+await page.mouse.move(500, 600); await page.mouse.wheel(0, 1200); await page.waitForTimeout(500);
+await page.click('[data-toolbtn="menu"]'); await page.waitForTimeout(400);
+const sy = await page.evaluate(() => scrollY);
+const pop = await page.evaluate(() => { const p = document.querySelector('.toolpop'); if (!p) return null; const r = p.getBoundingClientRect(), b = document.querySelector('[data-toolbtn="menu"]').getBoundingClientRect(); return { top: Math.round(r.top), btn: Math.round(b.bottom), inView: r.top >= 0 && r.top < innerHeight, rail: !!document.querySelector('#rail .toolpop') }; });
+check(sy > 300 && pop && pop.inView && pop.top >= pop.btn && !pop.rail, 'scrolled down, Tools opens under its button, on screen, not in the side panel', { sy, pop });
+await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+check(await page.evaluate(() => !window.raydar.S.tool && !document.querySelector('.toolpop')), 'Esc closes Tools', null);
+await page.click('[data-toolbtn="guide"]'); await page.waitForTimeout(300);
+await page.mouse.click(300, 700); await page.waitForTimeout(300);
+check(await page.evaluate(() => !window.raydar.S.tool), 'a click outside closes Guide', await page.evaluate(() => window.raydar.S.tool));
+check(!errors.length, 'no page errors', errors);
+
+await browser.close();
+await srv.close();
+console.log(failed ? '\n' + failed + ' failed' : '\nHeadings, text size and Tools work as expected.');
+process.exit(failed ? 1 : 0);

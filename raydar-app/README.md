@@ -1,6 +1,37 @@
-# RAYDAR 2.14 (React + Motion)
+# RAYDAR 2.15 (React + Motion)
 
 A component-based port of `RAYDAR_2.2.html`, built to use the full charles-ux-animation skill.
+
+## New in 2.15: headings, text size and Tools
+
+Chosen from the mockups in `mockups/2026-12 RAYDAR 2.15 headings/` (https://claude.ai/artifact/U9AERFr5EpMUbcRUFMQV8m):
+1A (made clickable), B3, C1 (from H1), 4A and the two sliders. Built as the all-in-one file only.
+
+- **Text size, body text and headings apart.** Tools › Text size has two sliders: Body text (12–20 px, usually 14)
+  and Headings (15–28 px, usually 19), and "Back to the usual sizes". Every piece of text now follows one of them:
+  before, A− / A+ only reached text with no size of its own, so questions, answers, the prohibited list, studies and
+  the med log never changed. Fixed sizes in the code are now `fz(n)` (`src/views/fz.js`: n px at the usual size,
+  scaled by `--k` = body size / 14, never under 12 px); the stylesheet does the same. Headings use `--fh` (steps,
+  panel headings, section heading, the big Say question at --fh + 3). Kept in this browser (`raydar.text.v1`),
+  from call to call. The PDF doesn't change.
+- **Steps as headings you can click (1A).** Each step is a button with an edge and an arrow; its second line says what
+  a click does ("Go back · 3 studies ruled out", "Go to outcome and PDF"); the step you're on says "You're here ·
+  EMBOLD, Q3 of 73". Blue tint on hover, a blue ring for the keyboard.
+- **Side panel headings (B3).** Pivotable studies (Clinibase Blue), Meds and history (navy) and Prohibited list (slate
+  grey) each have a pale heading band, a coloured strip along the top and an icon square, with Hide on the right.
+  Green, amber and red stay for Eligible, Dr check and Exclude; pink for test mode. Dark mode has toned-down versions
+  (`--tone-*` in `src/styles.css`). Every `Panel` (`src/views/ui.jsx`) gets the heading band; `tone` adds the colour.
+- **Questions toolbar and sections (C1).** Tools on one line (search, One at a time / Section list, Call script, All,
+  test mode's Dates and study info); then the section you're in as a heading ("Section 1 of 5", answered count) with
+  a filled "Next section: …" button, and every section as a button with its own progress bar under "Jump to a
+  section". The one you're in says "You're here"; a Dr check, an Exclude or a finished section is said in words and
+  by the bar's colour. Scrolled down, the toolbar keeps to one line of sections; `QbarKeep` adds the difference below
+  it so the page height never changes (the 2.11 rule). Test mode's "Show questions hidden by earlier answers" moved
+  down beside the cohorts (`SectionMap`, `TmAll`, `src/views/PreScreen.jsx`).
+- **Tools and Guide drop down from the header (4A).** They float under their header button over the page, wherever
+  you've scrolled to, instead of opening at the top of the side panel. Esc, a click outside, or picking a tool closes
+  them (`ToolsPop`, `src/views/Drawer.jsx`).
+- New test: `npm run test:headings`.
 
 ## New in 2.14: the study admin
 

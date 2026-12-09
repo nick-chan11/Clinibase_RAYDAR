@@ -4,6 +4,7 @@
    (body.tm in styles.css), "Test mode" in the header, and PDFs stamped TEST with names starting TEST-. */
 import { S } from '../engine/store.js';
 import { A, Ic } from './ui.jsx';
+import { fz } from './fz.js';
 
 /** The banner across the top while test mode is on */
 export function TestBanner() {
@@ -31,7 +32,7 @@ export function TestIdentity() {
   return (
     <div className="card">
       <p style={{ fontWeight: 500, margin: 0 }}>Identity check skipped in test mode</p>
-      <p className="mut" style={{ margin: '4px 0 10px', fontSize: 12 }}>There's no participant in test mode. Pick any study in Pivotable studies to open its questions, or try Quick check.</p>
+      <p className="mut" style={{ margin: '4px 0 10px', fontSize: fz(12) }}>There's no participant in test mode. Pick any study in Pivotable studies to open its questions, or try Quick check.</p>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <button className="pill pri" {...A('go:qc')}>Go to Quick check</button>
         <button className="pill tmbtn" {...A('tmoff')}><Ic n="ti-arrow-back-up" /> Back to normal mode</button>

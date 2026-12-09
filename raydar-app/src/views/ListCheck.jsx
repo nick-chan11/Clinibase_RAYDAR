@@ -7,6 +7,7 @@ import { classOf, ingName, cap } from '../medicines/dict.js';
 import { checkMed, windowWords } from '../medicines/items.js';
 import { Ic, B } from './ui.jsx';
 import { Expander } from '../motion/components.jsx';
+import { fz } from './fz.js';
 
 const BADGE = { x: ['bad', 'Excluded'], d: ['warn', 'Doctor check'], ok: ['ok', 'OK'] };
 const Pill = ({ m }) => (m ? <span className={'pill bdg ' + BADGE[m.o][0]}>{BADGE[m.o][1]}</span> : <span className="pill bdg" style={{ background: 'var(--surface-1)' }}>Not on the list</span>);
@@ -30,7 +31,7 @@ function Line({ l, i, study }) {
     return (
       <div className="lc-line">
         <span className="lc-typed">{l.typed}</span>
-        <span className="mut" style={{ fontSize: 12 }}>{l.ask}</span>
+        <span className="mut" style={{ fontSize: fz(12) }}>{l.ask}</span>
         <div className="lc-chips">
           {l.opts.map((o, j) => {
             const m = checkMed({ t: 'med', n: o.label }, study);
@@ -51,13 +52,13 @@ function Line({ l, i, study }) {
     <div className="lc-line">
       <div className="lc-top">
         <span style={{ minWidth: 0 }}>
-          <B>{e ? showName(l, e) : cap(l.name)}</B> {e ? <span className="mut" style={{ fontSize: 12 }}>{sub(e)}{details ? ' · ' + details : ''}</span> : null}
+          <B>{e ? showName(l, e) : cap(l.name)}</B> {e ? <span className="mut" style={{ fontSize: fz(12) }}>{sub(e)}{details ? ' · ' + details : ''}</span> : null}
         </span>
         {e ? <Pill m={m} /> : <span className="pill bdg" style={{ background: 'var(--bg-accent)', color: 'var(--text-accent)' }}>Not recognised</span>}
       </div>
       {e && l.fixed ? <span className="lc-fix">Spelling fixed from "{l.name}"</span> : null}
-      {l.kind === 'choose' ? <span className="lc-fix">You chose this for "{l.name}". <button type="button" className="lnk" style={{ fontSize: 12 }} onClick={() => upd(() => { delete S.rlPick[i]; })}>Change</button></span> : null}
-      {e ? <Hit m={m} /> : <span className="mut" style={{ fontSize: 12 }}>Kept as typed. Ask for the name on the box, or raise an enquiry.</span>}
+      {l.kind === 'choose' ? <span className="lc-fix">You chose this for "{l.name}". <button type="button" className="lnk" style={{ fontSize: fz(12) }} onClick={() => upd(() => { delete S.rlPick[i]; })}>Change</button></span> : null}
+      {e ? <Hit m={m} /> : <span className="mut" style={{ fontSize: fz(12) }}>Kept as typed. Ask for the name on the box, or raise an enquiry.</span>}
     </div>
   );
 }
@@ -86,7 +87,7 @@ export function ListCheck({ study }) {
         onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (n) run(); } }} />
       <div className="lc-go">
         <button type="button" className="pill pri" disabled={!n} onClick={run}>Check {n || ''} medicine{n === 1 ? '' : 's'}</button>
-        <span className="mut" style={{ fontSize: 12 }}>or press Ctrl + Enter</span>
+        <span className="mut" style={{ fontSize: fz(12) }}>or press Ctrl + Enter</span>
       </div>
       {/* 2.13: the prompt opens smoothly instead of jumping in */}
       <Expander open={!!(R && study && (S.rlAdded || !S.rlNo))}>
@@ -118,8 +119,8 @@ export function ListCheck({ study }) {
           </div>
           {R.map((l, i) => <Line key={i + l.typed} l={l} i={i} study={study} />)}
           <div className="lc-sum">
-            <span className="mut" style={{ fontSize: 12 }}>Not listed doesn't mean allowed: check the questions and raise an enquiry if unsure.</span>
-            {S.rlNo && !S.rlAdded ? (pending ? <span className="mut" style={{ fontSize: 12 }}>Choose for {pending} line{pending > 1 ? 's' : ''} first</span>
+            <span className="mut" style={{ fontSize: fz(12) }}>Not listed doesn't mean allowed: check the questions and raise an enquiry if unsure.</span>
+            {S.rlNo && !S.rlAdded ? (pending ? <span className="mut" style={{ fontSize: fz(12) }}>Choose for {pending} line{pending > 1 ? 's' : ''} first</span>
               : <button type="button" className="pill" onClick={addAll}>Add all {R.length} to the med log</button>) : null}
           </div>
         </div>

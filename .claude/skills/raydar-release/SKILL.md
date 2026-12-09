@@ -35,6 +35,7 @@ npm run test:suggest
 npm run test:testmode
 npm run test:scroll
 npm run test:details
+npm run test:headings
 npm run build:all
 npm run test:offline
 ```
@@ -48,6 +49,7 @@ npm run test:offline
 - `test:testmode`: test mode on and off, free movement, the TEST-stamped PDF.
 - `test:scroll`: the header slides without the page jumping.
 - `test:details`: participant details never saved; Travel opens Google Maps to the right place.
+- `test:headings`: the two text size sliders reach every part of the page and are kept; steps, sections and Tools.
 - `build:all` writes `../RAYDAR_<version>.html`, `_Admin.html` and `_All-in-one.html`.
 - `test:offline`: the built file works with the network off.
 

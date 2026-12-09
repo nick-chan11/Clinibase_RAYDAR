@@ -3,6 +3,7 @@ import { S, upd, act } from '../engine/store.js';
 import { FOLDER, connect, reconnect, reload, disconnect, usePicked, folderLine, canOpenFolders, applyUpdate, whenText, loadBundle } from '../esource/connect.js';
 import { SETTINGS } from '../esource/studies.js';
 import { A, Ic, B } from './ui.jsx';
+import { fz } from './fz.js';
 
 /** Tools › Studies folder (2.8): where RAYDAR's studies come from, and connecting the shared Dropbox folder. */
 export function FolderTool() {
@@ -13,11 +14,11 @@ export function FolderTool() {
   return (
     <div className="card" style={{ padding: '10px 12px', marginBottom: 10 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-        <span style={{ fontWeight: 500, fontSize: 15 }}>Studies folder</span>
+        <span style={{ fontWeight: 500, fontSize: fz(15) }}>Studies folder</span>
         <button className="pill ib" {...A('close')} aria-label="Close"><Ic n="ti-x" /></button>
       </div>
-      <p style={{ fontSize: 13, margin: '0 0 6px' }}><B>Using:</B> {folderLine()}</p>
-      <p className="mut" style={{ fontSize: 12, margin: '0 0 10px' }}>
+      <p style={{ fontSize: fz(13), margin: '0 0 6px' }}><B>Using:</B> {folderLine()}</p>
+      <p className="mut" style={{ fontSize: fz(12), margin: '0 0 10px' }}>
         {st === 'file'
           ? 'RAYDAR reads the latest studies from the folder it was opened from, and checks for new ones every few minutes. Nothing to connect.'
           : 'The study admin publishes studies into a shared Dropbox folder. Open RAYDAR from that folder and it reads the latest studies by itself, so a new or changed study needs no new RAYDAR file. Ask your team lead which folder.'}
@@ -31,9 +32,9 @@ export function FolderTool() {
         {st !== 'built-in' ? <button className="pill" onClick={() => run(disconnect())}>Use the built-in studies</button> : null}
       </div>
       <input ref={pick} type="file" webkitdirectory="" directory="" multiple hidden onChange={(e) => { const f = e.target.files; e.target.value = ''; run(usePicked(f)); }} />
-      {FOLDER.busy ? <p className="mut" style={{ fontSize: 12 }}>Reading the folder…</p> : null}
-      {msg || FOLDER.msg ? <p role="status" style={{ fontSize: 12, margin: '8px 0 0' }}>{msg || FOLDER.msg}</p> : null}
-      {!canOpenFolders() && st !== 'file' ? <p className="mut" style={{ fontSize: 12, margin: '8px 0 0' }}>This browser can read a folder but not remember it, so choose it each time. Chrome remembers it.</p> : null}
+      {FOLDER.busy ? <p className="mut" style={{ fontSize: fz(12) }}>Reading the folder…</p> : null}
+      {msg || FOLDER.msg ? <p role="status" style={{ fontSize: fz(12), margin: '8px 0 0' }}>{msg || FOLDER.msg}</p> : null}
+      {!canOpenFolders() && st !== 'file' ? <p className="mut" style={{ fontSize: fz(12), margin: '8px 0 0' }}>This browser can read a folder but not remember it, so choose it each time. Chrome remembers it.</p> : null}
     </div>
   );
 }
@@ -52,21 +53,21 @@ export function FolderBanner() {
       {FOLDER.waiting ? (
         <div className="card" role="status" data-testid="studies-updated" style={{ padding: '8px 12px', display: 'flex', gap: 10, alignItems: 'center', borderLeft: '3px solid var(--border-accent)' }}>
           <Ic n="ti-refresh" style={{ color: 'var(--text-accent)' }} />
-          <span style={{ fontSize: 13, flex: 1 }}><B>Studies were updated</B> ({whenText(FOLDER.waiting.version)}{FOLDER.waiting.by ? ' by ' + FOLDER.waiting.by : ''}). This call keeps its answers.</span>
+          <span style={{ fontSize: fz(13), flex: 1 }}><B>Studies were updated</B> ({whenText(FOLDER.waiting.version)}{FOLDER.waiting.by ? ' by ' + FOLDER.waiting.by : ''}). This call keeps its answers.</span>
           <button className="pill pri" onClick={async () => { await applyUpdate(); upd(() => {}); }}>Use them now</button>
         </div>
       ) : null}
       {FOLDER.status === 'needs-click' ? (
         <div className="card" role="status" style={{ padding: '8px 12px', display: 'flex', gap: 10, alignItems: 'center', borderLeft: '3px solid var(--border-warning)' }}>
           <Ic n="ti-folder" style={{ color: 'var(--text-warning)' }} />
-          <span style={{ fontSize: 13, flex: 1 }}>Chrome needs one click to read the studies folder "{FOLDER.name}" again. Until then RAYDAR uses the studies built into this file.</span>
+          <span style={{ fontSize: fz(13), flex: 1 }}>Chrome needs one click to read the studies folder "{FOLDER.name}" again. Until then RAYDAR uses the studies built into this file.</span>
           <button className="pill pri" onClick={async () => { await reconnect(false); upd(() => {}); }}>Reconnect</button>
         </div>
       ) : null}
       {news.map((n) => (
         <div key={n.id} className="card" role="status" style={{ padding: '8px 12px', display: 'flex', gap: 10, alignItems: 'center', borderLeft: '3px solid var(--border-accent)' }}>
           <Ic n="ti-speakerphone" style={{ color: 'var(--text-accent)' }} />
-          <span style={{ fontSize: 13, flex: 1 }}><B>Study update{n.at ? ' · ' + new Date(n.at).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }) : ''}:</B> {n.text}</span>
+          <span style={{ fontSize: fz(13), flex: 1 }}><B>Study update{n.at ? ' · ' + new Date(n.at).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }) : ''}:</B> {n.text}</span>
           <button className="pill ib" aria-label="Dismiss" onClick={() => { markSeen(n.id); force((x) => x + 1); }}><Ic n="ti-x" /></button>
         </div>
       ))}

@@ -24,6 +24,8 @@ export const DUR = {
   qInDelay: 0.05, // ...just after the answered one starts leaving, so the two barely overlap
   qOut: 0.1, // answered question slides out
   promptIn: 0.24, // "next step" prompt rises in
+  popIn: 0.18, // 2.15: Tools and Guide drop down from their header button
+  popOut: 0.12,
 };
 
 /* ─────────────────────────────────────────────────────────────

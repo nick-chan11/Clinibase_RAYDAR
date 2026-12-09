@@ -7,6 +7,7 @@ import { ImportButton, ImportNote } from './Import.jsx';
 import { TestEntry, TestIdentity } from './TestMode.jsx';
 import { TravelButton } from './Travel.jsx';
 import { useState } from 'react';
+import { fz } from './fz.js';
 
 /* 2.12: height in cm, or in feet and inches converted to cm (as RAYDAR Combined's Quick Check did: "use ft/in",
    to one decimal place). The choice is shared with the pre-screen's height question (S.ftin). */
@@ -21,15 +22,15 @@ function HeightBox() {
       {S.ftin ? (
         <>
           <input type="number" inputMode="numeric" aria-label="Height, feet" placeholder="ft" min="2" max="8" value={fi[0]} style={{ width: 48 }} onChange={(e) => setFtIn(e.target.value, fi[1])} />
-          <span className="mut" style={{ fontSize: 12 }}>ft</span>
+          <span className="mut" style={{ fontSize: fz(12) }}>ft</span>
           <input type="number" inputMode="decimal" aria-label="Height, inches" placeholder="in" min="0" max="11.9" step="0.5" value={fi[1]} style={{ width: 52 }} onChange={(e) => setFtIn(fi[0], e.target.value)} />
-          <span className="mut" style={{ fontSize: 12 }}>in</span>
-          <span className="mut" style={{ fontSize: 12, minWidth: 54, fontVariantNumeric: 'tabular-nums' }}>{S.ht ? '= ' + S.ht + ' cm' : ''}</span>
+          <span className="mut" style={{ fontSize: fz(12) }}>in</span>
+          <span className="mut" style={{ fontSize: fz(12), minWidth: 54, fontVariantNumeric: 'tabular-nums' }}>{S.ht ? '= ' + S.ht + ' cm' : ''}</span>
         </>
       ) : (
         <input type="number" inputMode="decimal" aria-label="Height in cm" placeholder="cm" value={S.ht} style={{ width: 60 }} onChange={(e) => upd(() => (S.ht = e.target.value))} />
       )}
-      <button type="button" className="lnk" style={{ fontSize: 12, whiteSpace: 'nowrap' }} onClick={toggle}>{S.ftin ? 'use cm' : 'use ft / in'}</button>
+      <button type="button" className="lnk" style={{ fontSize: fz(12), whiteSpace: 'nowrap' }} onClick={toggle}>{S.ftin ? 'use cm' : 'use ft / in'}</button>
     </span>
   );
 }
@@ -49,7 +50,7 @@ export function Identity() {
             {S.resumed ? null : <ImportButton label="Resume a callback PDF" />}
           </span>
         </div>
-        <p className="mut" style={{ margin: '0 0 10px', fontSize: 12 }}>Check against their profile. Only the PID is saved to any file.</p>
+        <p className="mut" style={{ margin: '0 0 10px', fontSize: fz(12) }}>Check against their profile. Only the PID is saved to any file.</p>
       </Piece>
       <Piece style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
         <div>
@@ -90,15 +91,15 @@ export function Identity() {
           </span>
         </div>
       </Piece>
-      <Piece as="p" className="mut" style={{ fontSize: 12, margin: '8px 0 0', display: 'flex', gap: 6 }}>
+      <Piece as="p" className="mut" style={{ fontSize: fz(12), margin: '8px 0 0', display: 'flex', gap: 6 }}>
         <Ic n="ti-lock" /><span>Name, phone and email stay on this screen to check against the CTMS profile. They are never saved to the PDF, the callback file or the Dr enquiry, and clear when the call ends. Only the postcode is sent to Google Maps, when you check travel.</span>
       </Piece>
       <Piece>
-        <label data-shake="match" style={{ display: 'inline-flex', gap: 8, alignItems: 'center', marginTop: 10, fontSize: 12 }}>
+        <label data-shake="match" style={{ display: 'inline-flex', gap: 8, alignItems: 'center', marginTop: 10, fontSize: fz(12) }}>
           <input type="checkbox" data-f="match" checked={S.match} onChange={(ev) => upd(() => { S.match = ev.target.checked; delete S.err.match; })} />{' '}
           Name, phone and email match the profile
         </label>
-        {detailsLeft().length ? <span style={{ display: 'block', fontSize: 12.5, color: 'var(--text-warning)', paddingLeft: 26, marginTop: 2 }}>Still needed: {detailsLeft().join(', ')}. You can carry on, but fill these in before booking.</span> : null}
+        {detailsLeft().length ? <span style={{ display: 'block', fontSize: fz(12.5), color: 'var(--text-warning)', paddingLeft: 26, marginTop: 2 }}>Still needed: {detailsLeft().join(', ')}. You can carry on, but fill these in before booking.</span> : null}
         <Err msg={e.match} />
         <Err msg={e.id} />
       </Piece>
@@ -155,18 +156,18 @@ export function QuickCheck() {
         <span style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
           <input type="number" inputMode="decimal" aria-label="Weight in kg" placeholder="kg" value={S.wt} style={{ width: 60 }} onChange={(e) => upd(() => (S.wt = e.target.value))} />
           <HeightBox />
-          <span className="mut" style={{ fontSize: 12, minWidth: 52, fontVariantNumeric: 'tabular-nums' }}>{b != null ? 'BMI ' + b : ''}</span>
+          <span className="mut" style={{ fontSize: fz(12), minWidth: 52, fontVariantNumeric: 'tabular-nums' }}>{b != null ? 'BMI ' + b : ''}</span>
         </span>
       </Row>
       {/* 2.11: travel, optional; never rules a study in or out */}
-      <Row label={<>Travel to the study sites <span className="mut" style={{ fontWeight: 400, fontSize: 12 }}>· optional{/^\d{4}$/.test(S.pc) ? ' · from ' + S.pc : ''}</span><div className="mut" style={{ fontWeight: 400, fontSize: 12 }}>Opens travel times in Google Maps. Doesn't rule any study in or out.</div></>}>
+      <Row label={<>Travel to the study sites <span className="mut" style={{ fontWeight: 400, fontSize: fz(12) }}>· optional{/^\d{4}$/.test(S.pc) ? ' · from ' + S.pc : ''}</span><div className="mut" style={{ fontWeight: 400, fontSize: fz(12) }}>Opens travel times in Google Maps. Doesn't rule any study in or out.</div></>}>
         <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <TravelButton s={S.study} label="Check travel" />
           <Seg k="tvOk" opts={[['ok', 'OK'], ['far', 'Too far', 'warn']]} cur={S.tvOk} />
         </span>
       </Row>
       {S.sex !== 'm' ? <Row label="Pregnant or breastfeeding?"><Seg k="preg" opts={[['n', 'No'], ['y', 'Yes', 'bad']]} cur={S.preg} /></Row> : null}
-      <Row label={<>Conditions <span className="mut" style={{ fontWeight: 400, fontSize: 12 }}>{un ? un + ' not asked' : 'all asked'}</span></>}>
+      <Row label={<>Conditions <span className="mut" style={{ fontWeight: 400, fontSize: fz(12) }}>{un ? un + ' not asked' : 'all asked'}</span></>}>
         <button className="pill" {...A('norest')}>No to the rest</button>
       </Row>
       {conds.map((c) => (
@@ -184,7 +185,7 @@ export function QuickCheck() {
       </Row>
       {/* 2.4: what's left, then a prompt to move on once everything is asked */}
       {qcLeft().length ? (
-        <p className="mut" style={{ fontSize: 12, margin: '10px 0 0' }}>Still to ask: {qcLeft().join(', ')}</p>
+        <p className="mut" style={{ fontSize: fz(12), margin: '10px 0 0' }}>Still to ask: {qcLeft().join(', ')}</p>
       ) : null}
       <NextStep sticky style={{ marginTop: 12 }} />
     </div>

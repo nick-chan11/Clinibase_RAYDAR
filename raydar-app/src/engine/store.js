@@ -18,7 +18,7 @@ export function upd(fn){lastAction='input';fn(S);commit()}
 
 /* ---- frequency gate (UX skill, question 1) ----
    Actions people fire many times a call show their result on the next frame: no entrance animations. */
-export const FREQ=new Set(['ans','ansl','ansm','anst','pick','next','prev','goq','goone','navback','sec','secstep','undo','clr','peek','park','crit','avail','set','norest','fs','zoom','psel','pshow','sub','mode','lt','mt','rowadd','rowdel','flag','awdel','theme','key']);
+export const FREQ=new Set(['ans','ansl','ansm','anst','pick','next','prev','goq','goone','navback','sec','secstep','undo','clr','peek','park','crit','avail','set','norest','fs','fh','fsreset','zoom','psel','pshow','sub','mode','lt','mt','rowadd','rowdel','flag','awdel','theme','key']);
 export let lastAction='';
 export const quiet=()=>FREQ.has(lastAction);
 export function markAction(k){lastAction=k}
@@ -40,7 +40,15 @@ function tipVisit(s,c,v){const a=vS(v),b=vE(v),st=vStat(v);return s.c+' · '+cn(
 function tipCohort(s,c){const k=cKey(c);return s.c+' · '+cn(c.n)+'\n'+rk(k)[0]+'\nStay::'+fmtR(c.in,c.out)+'\nFollow-ups::'+(c.v.length?pl(c.v.length,'visit')+', last '+fmt(c.v[c.v.length-1].d):'None dated')+'\nClick to jump::on the calendar'}
 function tipAway(a){return 'Participant away\n\nFrom::'+fmtL(a[0])+'\nUntil::'+fmtL(a[1])+'\nLength::'+pl(dd(a[0],a[1])+1,'day')}
 const EF=()=>({n:'',ind:'',dose:'',fr:'',route:'',st:'',en:''});
-const fresh=c=>({call:c,tm:false,tmAll:true,stage:'id',pid:'',dob:'',nm:'',ph:'',em:'',pc:'',tvOk:null,match:false,idok:false,err:{},sex:null,wt:'',ht:'',preg:null,cond:{},meds:null,smoke:null,study:null,qid:null,out:{},ans:{},why:{},note:{},read:{},datesOk:{},sub:'dates',tool:null,all:false,fin:null,saved:false,discard:false,snapQ:'',toast:'',fs:14,log:[],lt:'med',f:[EF()],logErr:'',focus:null,ed:null,mt:'med',mf:[EF()],mErr:'',med:null,mq:'',mOpen:false,hf:[EF()],hErr:'',hed:null,hq:'',hOpen:false,rebind:null,keyMsg:'',val:{},pick:{},txt:{},fileMsg:null,scr:'',d1:{},script:null,railAll:false,rq:'',rqHi:0,rmode:'one',rlist:'',rlRes:null,rlPick:{},rlAdded:0,rlNo:false,filling:false,fillDone:[],proAll:false,proS:null,last:null,avail:{},plan:false,pShow:null,hideClosed:true,away:[],awF:'',awT:'',psel:null,alc:'',infoOpen:false,zoom:'near',sx:0,jumpTo:null,dre:{open:false,url:'',concern:'',study:null,txt:null},copied:'',col:{},sz:{},lw:null,rail:true,dark:false,tips:true,focusMode:false,scrollQ:false,ry:0,qs:'',mapOpen:false,peek:null,mode:'one',park:{},nav:[],hist:{},showNote:{},critOpen:false,noteOpen:false,logForm:false,drMode:'hold',cbr:'',finalNotes:'',resumed:null,rev:1,impMsg:null,kept:{},carried:null,prevFile:null,savedName:null});
+const fresh=c=>({call:c,tm:false,tmAll:true,stage:'id',pid:'',dob:'',nm:'',ph:'',em:'',pc:'',tvOk:null,match:false,idok:false,err:{},sex:null,wt:'',ht:'',preg:null,cond:{},meds:null,smoke:null,study:null,qid:null,out:{},ans:{},why:{},note:{},read:{},datesOk:{},sub:'dates',tool:null,all:false,fin:null,saved:false,discard:false,snapQ:'',toast:'',fs:TEXT.fs,fh:TEXT.fh,log:[],lt:'med',f:[EF()],logErr:'',focus:null,ed:null,mt:'med',mf:[EF()],mErr:'',med:null,mq:'',mOpen:false,hf:[EF()],hErr:'',hed:null,hq:'',hOpen:false,rebind:null,keyMsg:'',val:{},pick:{},txt:{},fileMsg:null,scr:'',d1:{},script:null,railAll:false,rq:'',rqHi:0,rmode:'one',rlist:'',rlRes:null,rlPick:{},rlAdded:0,rlNo:false,filling:false,fillDone:[],proAll:false,proS:null,last:null,avail:{},plan:false,pShow:null,hideClosed:true,away:[],awF:'',awT:'',psel:null,alc:'',infoOpen:false,zoom:'near',sx:0,jumpTo:null,dre:{open:false,url:'',concern:'',study:null,txt:null},copied:'',col:{},sz:{},lw:null,rail:true,dark:false,tips:true,focusMode:false,scrollQ:false,ry:0,qs:'',mapOpen:false,peek:null,mode:'one',park:{},nav:[],hist:{},showNote:{},critOpen:false,noteOpen:false,logForm:false,drMode:'hold',cbr:'',finalNotes:'',resumed:null,rev:1,impMsg:null,kept:{},carried:null,prevFile:null,savedName:null});
+/* 2.15: text size, body text and headings set apart, kept in this browser from call to call */
+const TEXT_KEY='raydar.text.v1';
+export const TEXT_DEF={fs:14,fh:19},TEXT_LIM={fs:[12,20],fh:[15,28]};
+function loadText(){try{const v=JSON.parse(localStorage.getItem(TEXT_KEY)||'null');if(v)return {fs:clampT('fs',v.fs),fh:clampT('fh',v.fh)}}catch(e){}return {...TEXT_DEF}}
+function clampT(k,v){v=Math.round(+v);if(!isFinite(v))return TEXT_DEF[k];return Math.max(TEXT_LIM[k][0],Math.min(TEXT_LIM[k][1],v))}
+let TEXT=loadText();
+/** Set body text (fs) or headings (fh) size; 'reset' puts both back. Saved for next time. */
+export function setText(k,v){if(k==='reset')TEXT={...TEXT_DEF};else TEXT={...TEXT,[k]:clampT(k,v)};S.fs=TEXT.fs;S.fh=TEXT.fh;try{localStorage.setItem(TEXT_KEY,JSON.stringify(TEXT))}catch(e){}}
 export let S=fresh(1);
 /** 2.7: the call before "Start next call", so a call ended by mistake can be reopened (this tab only) */
 let PREV=null;
@@ -125,7 +133,7 @@ function noteShows(b){if(!b.vis)return true;const vis=new Set(qset().map(q=>q.id
 /** Would answering q with answer b open a question that is hidden now? */
 function opensWith(q,b){const s=S.study;if(!s)return false;const vis=new Set(qset().map(z=>z.id));vis.add(q.id);return s.Q.some(z=>z.vis&&z.deps&&z.deps.includes(q.id)&&!vis.has(z.id)&&z.vis.test(n=>valueOf(n,vis,{id:q.id,v:b[2]})))}
 function srcQ(s){s=s||S.study;return !s?[]:s.Q||[]}
-const RAYDAR_VERSION='RAYDAR 2.14 · questions, scripts and notes from the TST eSource files';
+const RAYDAR_VERSION='RAYDAR 2.15 · questions, scripts and notes from the TST eSource files';
 const oc=o=>o==='c'?'success':o==='d'?'warning':o==='x'?'danger':'accent';
 function curQ(){const L=qset();let i=L.findIndex(q=>q.id===S.qid);if(i<0){i=L.findIndex(q=>!S.out[q.id]);if(i<0)i=0;S.qid=L[i]&&L[i].id}return {L,i,q:L[i]}}
 function qMatches(q){if(!q.carry)return [];return S.log.filter(e=>inCarry(e,q.carry)).map(e=>({e,p:matchP(e)})).filter(z=>z.p&&z.p.o!=='ok')}
@@ -298,18 +306,20 @@ else if(k==='colall'){['plan','dre','stud','log','pro','mlog','upnext'].forEach(
 else if(k==='layoutreset'){S.sz={};S.col={};S.lw=null;S.rail=true;S.tool=null}
 else if(k==='fin')S.fin=x;
 else if(k==='save')S.saved=true;
-else if(k==='discard'){if(S.discard){if(!S.tm){PREV=S;PREV.discard=false}const keep={fs:S.fs,sz:S.sz,col:S.col,lw:S.lw,rail:S.rail,dark:S.dark,tips:S.tips,focusMode:S.focusMode,tm:S.tm,tmAll:S.tmAll};S=Object.assign(fresh(S.call+1),keep);if(S.tm)tmReady()}else S.discard=true}
+else if(k==='discard'){if(S.discard){if(!S.tm){PREV=S;PREV.discard=false}const keep={fs:S.fs,fh:S.fh,sz:S.sz,col:S.col,lw:S.lw,rail:S.rail,dark:S.dark,tips:S.tips,focusMode:S.focusMode,tm:S.tm,tmAll:S.tmAll};S=Object.assign(fresh(S.call+1),keep);if(S.tm)tmReady()}else S.discard=true}
 else if(k==='unsave'){S.saved=false;S.prevFile=S.savedName;S.savedName=null;S.rev=(S.rev||1)+1}
-else if(k==='lastcall'){if(PREV&&!S.tm){const keep={fs:S.fs,sz:S.sz,col:S.col,lw:S.lw,rail:S.rail,dark:S.dark,tips:S.tips,focusMode:S.focusMode,tm:S.tm,tmAll:S.tmAll};S=Object.assign(PREV,keep);PREV=null}}
-else if(k==='new'){if(!S.tm)PREV=S;const keep={fs:S.fs,sz:S.sz,col:S.col,lw:S.lw,rail:S.rail,dark:S.dark,tips:S.tips,focusMode:S.focusMode,tm:S.tm,tmAll:S.tmAll};S=Object.assign(fresh(S.call+1),keep);if(S.tm)tmReady()}
+else if(k==='lastcall'){if(PREV&&!S.tm){const keep={fs:S.fs,fh:S.fh,sz:S.sz,col:S.col,lw:S.lw,rail:S.rail,dark:S.dark,tips:S.tips,focusMode:S.focusMode,tm:S.tm,tmAll:S.tmAll};S=Object.assign(PREV,keep);PREV=null}}
+else if(k==='new'){if(!S.tm)PREV=S;const keep={fs:S.fs,fh:S.fh,sz:S.sz,col:S.col,lw:S.lw,rail:S.rail,dark:S.dark,tips:S.tips,focusMode:S.focusMode,tm:S.tm,tmAll:S.tmAll};S=Object.assign(fresh(S.call+1),keep);if(S.tm)tmReady()}
 /* 2.10 test mode: on from the Identity screen or Tools, off with "Back to normal mode" (a clean call) */
-else if(k==='tmon'){if(!S.tm){if(S.pid||S.study||S.log.length){PREV=S}const keep={fs:S.fs,sz:S.sz,col:S.col,lw:S.lw,rail:S.rail,dark:S.dark,tips:S.tips,focusMode:S.focusMode};S=Object.assign(fresh(S.call+1),keep,{tm:true,tmAll:true});tmReady()}}
-else if(k==='tmoff'){const keep={fs:S.fs,sz:S.sz,col:S.col,lw:S.lw,rail:S.rail,dark:S.dark,tips:S.tips,focusMode:S.focusMode};S=Object.assign(fresh(S.call+1),keep,{tm:false})}
+else if(k==='tmon'){if(!S.tm){if(S.pid||S.study||S.log.length){PREV=S}const keep={fs:S.fs,fh:S.fh,sz:S.sz,col:S.col,lw:S.lw,rail:S.rail,dark:S.dark,tips:S.tips,focusMode:S.focusMode};S=Object.assign(fresh(S.call+1),keep,{tm:true,tmAll:true});tmReady()}}
+else if(k==='tmoff'){const keep={fs:S.fs,fh:S.fh,sz:S.sz,col:S.col,lw:S.lw,rail:S.rail,dark:S.dark,tips:S.tips,focusMode:S.focusMode};S=Object.assign(fresh(S.call+1),keep,{tm:false})}
 else if(k==='tmall'){S.tmAll=!S.tmAll}
 else if(k==='qoff'){if(S.study){S.qon=false;S.sub=S.sub||'dates'}}
 else if(k==='all')S.all=!S.all;
 else if(k==='proall')S.proAll=!S.proAll;
-else if(k==='fs')S.fs=Math.max(11,Math.min(17,S.fs+(+x)));
+else if(k==='fs')setText('fs',S.fs+(+x));
+else if(k==='fh')setText('fh',S.fh+(+x));
+else if(k==='fsreset')setText('reset');
 else if(k==='drmode')S.drMode=x==='book'?'book':'hold';
 else if(k==='cbr')S.cbr=decodeURIComponent(x||'');
 else if(k==='impclose')S.impMsg=null;

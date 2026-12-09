@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Side panel headings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#00669c}a:hover{color:#0d3060}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 780px; box-sizing: border-box; padding: 40px 48px; background: #ebf0f5; font-family: 'Fira Sans', system-ui, sans-serif; color: #0f1e33; display: flex; flex-direction: column; gap: 22px">
+<div>
+<h1 style="margin: 0 0 6px; font-size: 28px; font-weight: 600; color: #0d3060">2 · Side panel headings</h1>
+<p style="margin: 0; font-size: 15px; color: #3f4f64; max-width: 900px">Pivotable studies, Meds and history and Prohibited list become real headings: bigger, with room around them, and Hide moves to the right so the name comes first.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start">
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; font-weight: 600; color: #56657a; text-transform: uppercase; letter-spacing: .06em">Now (2.14)</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; padding: 10px 12px; font-size: 12px">
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px"><span style="border: 1px solid #a9b7c6; border-radius: 6px; padding: 1px 7px">Hide</span><b style="font-size: 14px; font-weight: 600">Pivotable studies</b><span style="color: #3f4f64">0 · 24 · 1</span></div>
+<div style="color: #3f4f64">D7260C00015 (EMBOLD) · Emeritus Melbourne</div>
+</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; padding: 10px 12px; font-size: 12px">
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px"><span style="border: 1px solid #a9b7c6; border-radius: 6px; padding: 1px 7px">Hide</span><b style="font-size: 14px; font-weight: 600">Meds and history</b><span style="color: #3f4f64">0 meds · 0 OTC · 0 hx</span></div>
+<div style="color: #3f4f64; font-style: italic">Nothing logged yet.</div>
+</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; padding: 10px 12px; font-size: 12px">
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px"><span style="border: 1px solid #a9b7c6; border-radius: 6px; padding: 1px 7px">Hide</span><b style="font-size: 14px; font-weight: 600">Prohibited list</b></div>
+<div style="color: #3f4f64">Search a medicine, e.g. Lipitor</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 600; color: #00669c; text-transform: uppercase; letter-spacing: .06em">A · Heading with a line under it (recommended)</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12)">
+<div style="display: flex; align-items: center; gap: 10px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid #d3dce6">
+<h2 style="margin: 0; font-size: 19px; font-weight: 600; color: #0d3060; flex: 1">Pivotable studies</h2>
+<span style="font-size: 13px; color: #3f4f64">24 to ask about</span>
+<button style="font: inherit; font-size: 13px; background: none; border: 0; color: #00669c; cursor: pointer; padding: 6px 4px">Hide</button>
+</div>
+<div style="font-size: 14px">D7260C00015 (EMBOLD)</div>
+<div style="font-size: 14px; color: #3f4f64">Ask about age and BMI</div>
+</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12)">
+<div style="display: flex; align-items: center; gap: 10px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid #d3dce6">
+<h2 style="margin: 0; font-size: 19px; font-weight: 600; color: #0d3060; flex: 1">Meds and history</h2>
+<span style="font-size: 13px; color: #3f4f64">Nothing yet</span>
+<button style="font: inherit; font-size: 13px; background: none; border: 0; color: #00669c; cursor: pointer; padding: 6px 4px">Hide</button>
+</div>
+<div style="font-size: 14px; color: #3f4f64; font-style: italic">Nothing logged yet. Items follow you through the call.</div>
+</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12)">
+<div style="display: flex; align-items: center; gap: 10px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid #d3dce6">
+<h2 style="margin: 0; font-size: 19px; font-weight: 600; color: #0d3060; flex: 1">Prohibited list</h2>
+<span style="font-size: 13px; color: #3f4f64">EMBOLD</span>
+<button style="font: inherit; font-size: 13px; background: none; border: 0; color: #00669c; cursor: pointer; padding: 6px 4px">Hide</button>
+</div>
+<div style="font-size: 14px; color: #3f4f64">Search a medicine, e.g. Lipitor</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 600; color: #56657a; text-transform: uppercase; letter-spacing: .06em">B · Heading on a tinted band</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12)">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: #e3f5fd; border-bottom: 1px solid #9fdcf7">
+<h2 style="margin: 0; font-size: 19px; font-weight: 600; color: #0d3060; flex: 1">Pivotable studies</h2>
+<span style="font-size: 13px; color: #0d3060">24</span>
+<button style="font: inherit; font-size: 13px; background: none; border: 0; color: #00669c; cursor: pointer; padding: 6px 4px">Hide</button>
+</div>
+<div style="padding: 12px 18px 16px"><div style="font-size: 14px">D7260C00015 (EMBOLD)</div><div style="font-size: 14px; color: #3f4f64">Ask about age and BMI</div></div>
+</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12)">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: #e3f5fd; border-bottom: 1px solid #9fdcf7">
+<h2 style="margin: 0; font-size: 19px; font-weight: 600; color: #0d3060; flex: 1">Meds and history</h2>
+<span style="font-size: 13px; color: #0d3060">0 · 0 · 0</span>
+<button style="font: inherit; font-size: 13px; background: none; border: 0; color: #00669c; cursor: pointer; padding: 6px 4px">Hide</button>
+</div>
+<div style="padding: 12px 18px 16px; font-size: 14px; color: #3f4f64; font-style: italic">Nothing logged yet. Items follow you through the call.</div>
+</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12)">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: #e3f5fd; border-bottom: 1px solid #9fdcf7">
+<h2 style="margin: 0; font-size: 19px; font-weight: 600; color: #0d3060; flex: 1">Prohibited list</h2>
+<span style="font-size: 13px; color: #0d3060">EMBOLD</span>
+<button style="font: inherit; font-size: 13px; background: none; border: 0; color: #00669c; cursor: pointer; padding: 6px 4px">Hide</button>
+</div>
+<div style="padding: 12px 18px 16px; font-size: 14px; color: #3f4f64">Search a medicine, e.g. Lipitor</div>
+</div>
+</div>
+
+</div>
+<p style="margin: 0; font-size: 14px; color: #3f4f64; max-width: 1100px">Same treatment for the other boxes with a heading (Up next, Notes for this question, Dates and study info). Hidden panels keep their heading, with Show.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

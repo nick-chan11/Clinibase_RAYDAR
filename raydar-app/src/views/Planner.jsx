@@ -8,6 +8,7 @@ import {
 import { earliestScreen } from '../esource/schedule.js';
 import { A, Ic, Panel } from './ui.jsx';
 import { Row } from '../motion/components.jsx';
+import { fz } from './fz.js';
 
 const kColor = (k) => (k === 'ok' ? 'var(--text-success)' : k === 'caution' ? 'var(--text-warning)' : k === 'clash' ? 'var(--text-danger)' : 'var(--text-secondary)');
 
@@ -41,12 +42,12 @@ function Timeline({ shown, z, B, X }) {
     const D = DD(d);
     if (D.getDate() === 1) {
       grid.push(<div key={'g' + d} style={{ position: 'absolute', top: 0, bottom: 0, left: X(d), borderLeft: '1px solid var(--border-strong)' }} />);
-      ticks.push(<span key={'m' + d} style={{ position: 'absolute', left: X(d) + 3, top: 0, fontSize: 12, fontWeight: 500, whiteSpace: 'nowrap' }}>{D.toLocaleDateString('en-AU', { month: 'short', year: 'numeric' })}</span>);
+      ticks.push(<span key={'m' + d} style={{ position: 'absolute', left: X(d) + 3, top: 0, fontSize: fz(12), fontWeight: 500, whiteSpace: 'nowrap' }}>{D.toLocaleDateString('en-AU', { month: 'short', year: 'numeric' })}</span>);
     }
     if (z > 8 && D.getDay() === 1)
-      ticks.push(<span key={'w' + d} style={{ position: 'absolute', left: X(d), top: 15, fontSize: 12, whiteSpace: 'nowrap', color: 'var(--text-secondary)', borderLeft: '1px solid var(--border)', paddingLeft: 2 }}>{D.getDate()}</span>);
+      ticks.push(<span key={'w' + d} style={{ position: 'absolute', left: X(d), top: 15, fontSize: fz(12), whiteSpace: 'nowrap', color: 'var(--text-secondary)', borderLeft: '1px solid var(--border)', paddingLeft: 2 }}>{D.getDate()}</span>);
   }
-  const labels = [<div key="hd" style={{ height: 32, fontSize: 12, color: 'var(--text-secondary)', display: 'flex', alignItems: 'flex-end', paddingBottom: 3 }}>Cohort</div>];
+  const labels = [<div key="hd" style={{ height: 32, fontSize: fz(12), color: 'var(--text-secondary)', display: 'flex', alignItems: 'flex-end', paddingBottom: 3 }}>Cohort</div>];
   const tracks = [];
   rows.forEach((r, ri) => {
     const h = RH(r);
@@ -55,14 +56,14 @@ function Timeline({ shown, z, B, X }) {
       labels.push(
         <div key={'h' + ri} style={{ height: h, display: 'flex', alignItems: 'center', gap: 4, borderTop: '1px solid var(--border-strong)', overflow: 'hidden', whiteSpace: 'nowrap' }}>
           <span className="dot" style={{ background: COL[e[0]], margin: 0 }} /><span className="mono" style={{ fontWeight: 500 }}>{r.s.c}</span>
-          {r.s.sample ? <span className="mut" style={{ fontSize: 12 }}>sample</span> : null}
+          {r.s.sample ? <span className="mut" style={{ fontSize: fz(12) }}>sample</span> : null}
         </div>
       );
       tracks.push(<div key={'h' + ri} style={{ height: h, borderTop: '1px solid var(--border-strong)' }} />);
       return;
     }
     if (r.e) {
-      labels.push(<div key={'e' + ri} style={{ height: h, fontSize: 12 }} className="mut">No open cohorts</div>);
+      labels.push(<div key={'e' + ri} style={{ height: h, fontSize: fz(12) }} className="mut">No open cohorts</div>);
       tracks.push(<div key={'e' + ri} style={{ height: h }} />);
       return;
     }
@@ -71,8 +72,8 @@ function Timeline({ shown, z, B, X }) {
     labels.push(
       <div key={s.c + c.id} role="button" tabIndex={0} {...A('psel:' + s.c + ':' + c.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act('psel:' + s.c + ':' + c.id); } }}
         style={{ height: h, cursor: 'pointer', overflow: 'hidden', lineHeight: 1.3, paddingTop: 3, background: sel ? 'var(--bg-accent)' : undefined }}>
-        <div style={{ fontSize: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{on ? <><Ic n="ti-user-check" style={{ color: 'var(--text-accent)' }} /> </> : null}{c.n}</div>
-        <div style={{ fontSize: 12, whiteSpace: 'nowrap' }}><span style={{ color: kColor(k), fontWeight: 500 }}>{K[0]}</span> <span className="mut">· {ty.nights ? ty.nights + ' nights' : 'day visit'}</span></div>
+        <div style={{ fontSize: fz(12), whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{on ? <><Ic n="ti-user-check" style={{ color: 'var(--text-accent)' }} /> </> : null}{c.n}</div>
+        <div style={{ fontSize: fz(12), whiteSpace: 'nowrap' }}><span style={{ color: kColor(k), fontWeight: 500 }}>{K[0]}</span> <span className="mut">· {ty.nights ? ty.nights + ' nights' : 'day visit'}</span></div>
       </div>
     );
     tracks.push(
@@ -116,7 +117,7 @@ function Timeline({ shown, z, B, X }) {
 function Detail() {
   const s = SC(S.psel[0]), c = s.cohorts.find((z) => z.id === S.psel[1]), ty = s.types[c.t], on = avl(s.c)[c.id], st = cStat(c);
   const vrow = (key, l, d1, d2, k) => (
-    <div key={key} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 12, padding: '2px 0' }}>
+    <div key={key} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: fz(12), padding: '2px 0' }}>
       <span>{l} <button className="lnk" {...A('jumpd:' + d1)}>{fmtR(d1, d2)}</button></span>
       {k ? <span className={'pill bdg ' + rk(k)[1]}>{rk(k)[0]}</span> : null}
     </div>
@@ -124,7 +125,7 @@ function Detail() {
   return (
     <div className="soft" style={{ marginTop: 10 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-        <span style={{ fontWeight: 500, fontSize: 12 }}>{s.c} · {c.n} <span className="mut" style={{ fontWeight: 400 }}>{ty.l}, {ty.pay}</span></span>
+        <span style={{ fontWeight: 500, fontSize: fz(12) }}>{s.c} · {c.n} <span className="mut" style={{ fontWeight: 400 }}>{ty.l}, {ty.pay}</span></span>
         <span style={{ display: 'flex', gap: 6 }}>
           {st === 'open' ? <button className="pill" {...A('avail:' + s.c + ':' + c.id)}>{on ? 'Unselect' : 'Select for participant'}</button> : null}
           {st === 'open' && (!S.study || S.study.c !== s.c || S.stage !== 'ps') ? <button className="pill pri" {...A('pstart:' + s.c + ':' + c.id)}>Pre-screen for this</button> : null}
@@ -132,7 +133,7 @@ function Detail() {
       </div>
       {vrow('stay', c.in === c.out ? 'Day 1 visit' : 'In clinic', c.in, c.out, st === 'open' ? (stayHit(c) ? 'clash' : 'ok') : null)}
       {c.v.map((v) => vrow(v.d + v.l, v.l, vS(v), vE(v), st === 'open' ? vStat(v) : null))}
-      {ty.note ? <div className="mut" style={{ fontSize: 12 }}>{ty.note}</div> : null}
+      {ty.note ? <div className="mut" style={{ fontSize: fz(12) }}>{ty.note}</div> : null}
     </div>
   );
 }
@@ -164,7 +165,7 @@ export function Planner() {
         </div>
       ) : null}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, margin: '0 0 8px', alignItems: 'center' }}>
-        <span className="mut" style={{ fontSize: 12 }}>Comparing:</span>
+        <span className="mut" style={{ fontSize: fz(12) }}>Comparing:</span>
         {studies.map((s) => {
           const on = pShown(s), r = ev(s);
           return (
@@ -175,7 +176,7 @@ export function Planner() {
         })}
         <button className="pill ib" {...A('pclear')} style={{ color: 'var(--text-danger)' }}>Clear studies</button>
         <button className="pill ib" {...A('pdefault')} style={{ color: 'var(--text-accent)' }}>Show matches</button>
-        <label style={{ fontSize: 12, display: 'flex', gap: 4, alignItems: 'center', marginLeft: 'auto' }}>
+        <label style={{ fontSize: fz(12), display: 'flex', gap: 4, alignItems: 'center', marginLeft: 'auto' }}>
           <input type="checkbox" checked={S.hideClosed} onChange={(e) => upd(() => (S.hideClosed = e.target.checked))} /> Hide closed
         </label>
       </div>
@@ -213,15 +214,15 @@ export function Planner() {
                         <span className="cs">{x.s.c.split('-')[0]}</span>{cn(x.c.n)}{on ? <Ic n="ti-user-check" /> : null}
                       </button>
                     );
-                  }) : <span className="mut" style={{ fontSize: 12, fontStyle: 'italic' }}>None</span>}
+                  }) : <span className="mut" style={{ fontSize: fz(12), fontStyle: 'italic' }}>None</span>}
                 </div>
               </div>
             );
           })}
         </div>
       ) : null}
-      {shown.length ? <Timeline shown={shown} z={z} B={B} X={X} /> : <p className="mut" style={{ fontSize: 12, margin: '10px 0 0' }}>No studies selected. Click a study above to compare it.</p>}
-      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 8, fontSize: 12 }} className="mut">
+      {shown.length ? <Timeline shown={shown} z={z} B={B} X={X} /> : <p className="mut" style={{ fontSize: fz(12), margin: '10px 0 0' }}>No studies selected. Click a study above to compare it.</p>}
+      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 8, fontSize: fz(12) }} className="mut">
         <span>{sw('var(--fill-success)', { border: '1.5px solid var(--text-primary)' })}Available</span>
         <span data-tip={'Caution\nA follow-up window partly overlaps away dates. Check with the team.'} style={{ cursor: 'help' }}>{sw('var(--fill-warning)', { border: '1.5px solid var(--text-primary)' })}Caution</span>
         <span data-tip={'Clash\nThe stay, or a whole follow-up window, overlaps away dates.'} style={{ cursor: 'help' }}>{sw('var(--fill-danger)', { border: '1.5px solid var(--text-primary)' })}Clash</span>

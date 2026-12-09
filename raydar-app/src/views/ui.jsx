@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { S, act, EMRE, upd, followUpLabels, noteShows } from '../engine/store.js';
 import { sanitize } from '../esource/html.js';
 import { Expander } from '../motion/components.jsx';
+import { fz } from './fz.js';
 
 /** Click handler for an engine action, e.g. <button {...A('confirm')}> */
 export const A = (a) => ({
@@ -68,12 +69,12 @@ export function Seg({ k, opts, cur }) {
 }
 
 export function Badge({ p }) {
-  if (!p) return <span className="mut" style={{ fontSize: 12 }}>Not on the list</span>;
+  if (!p) return <span className="mut" style={{ fontSize: fz(12) }}>Not on the list</span>;
   const c = p.o === 'x' ? 'bad' : p.o === 'd' ? 'warn' : 'ok', l = p.pm ? 'Possible match, check' : p.o === 'x' ? 'Excluded' : p.o === 'd' ? 'Doctor check' : 'OK';
   return (
     <>
-      <span className={'pill bdg ' + c}>{l}</span> <span className="mut" style={{ fontSize: 12 }}>{p.n} · {p.w}</span>
-      {p.why ? <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{p.why}.</div> : null}
+      <span className={'pill bdg ' + c}>{l}</span> <span className="mut" style={{ fontSize: fz(12) }}>{p.n} · {p.w}</span>
+      {p.why ? <div style={{ fontSize: fz(12), color: 'var(--text-secondary)' }}>{p.why}.</div> : null}
     </>
   );
 }
@@ -82,7 +83,7 @@ export function FuHint({ q }) {
   const labs = q.a && q.a.length ? followUpLabels(q) : [];
   if (!labs.length) return null;
   return (
-    <p style={{ fontSize: 12, margin: '6px 0 0', color: 'var(--text-accent)' }}>
+    <p style={{ fontSize: fz(12), margin: '6px 0 0', color: 'var(--text-accent)' }}>
       <Ic n="ti-corner-down-right" /> Answering{' '}
       {labs.map((l, i) => <span key={l}>{i ? ' or ' : ''}<B>{l}</B></span>)} opens a follow-up question
     </p>
@@ -119,32 +120,39 @@ function ColToggle({ id, shut, name }) {
 export function PanelHead({ id, title, sub, right }) {
   const c = S.col[id];
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-      <ColToggle id={id} shut={c} name={typeof title === 'string' ? title : ''} />
-      <button className="lnk coltitle" {...A('col:' + id)} tabIndex={-1} style={{ textDecoration: 'none', color: 'var(--text-primary)', fontSize: 13, fontWeight: 500, textAlign: 'left' }}>{title}</button>
-      {sub ? <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{sub}</span> : null}
+    <div className="phead">
+      <button className="lnk coltitle" {...A('col:' + id)} tabIndex={-1}>{title}</button>
+      {sub ? <span className="phead-sub">{sub}</span> : null}
       <span style={{ flex: 1 }} />
       {right}
+      <ColToggle id={id} shut={c} name={typeof title === 'string' ? title : ''} />
     </div>
   );
 }
 
-/** A collapsible card. Collapsing uses the expander, so the panels below glide instead of jumping. */
-export function Panel({ id, title, sub, right, children, rs, style }) {
-  const c = !!S.col[id];
+/** 2.15: each side panel has its own colour from the Clinibase palette and an icon (B3 in the 2.15 mockups) */
+const TONE_ICON = { stud: 'ti-clipboard-list', log: 'ti-pill', pro: 'ti-ban' };
+
+/**
+ * A collapsible card with a heading band. Collapsing uses the expander, so the panels below glide instead of jumping.
+ * tone: 'stud' | 'log' | 'pro' gives the panel its colour (a strip along the top, a pale band, an icon square).
+ */
+export function Panel({ id, title, sub, right, children, rs, style, tone }) {
+  const c = !!S.col[id], ic = TONE_ICON[tone];
   return (
-    <div className="card" style={{ padding: '10px 12px', ...style }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <ColToggle id={id} shut={c} name={typeof title === 'string' ? title : ''} />
-        <button className="lnk coltitle" {...A('col:' + id)} tabIndex={-1} style={{ textDecoration: 'none', color: 'var(--text-primary)', fontSize: 15, fontWeight: 500, textAlign: 'left' }}>{title}</button>
-        {sub ? <span style={{ fontSize: 12, color: 'var(--text-secondary)', marginLeft: 4 }}>{sub}</span> : null}
+    <section className={'card pnl' + (tone ? ' tone tone-' + tone : '') + (c ? ' shut' : '')} style={style} aria-label={typeof title === 'string' ? title : undefined}>
+      <div className="pnl-h">
+        {ic ? <span className="pnl-ic"><Ic n={ic} /></span> : null}
+        <h2 className="pnl-t"><button className="lnk coltitle" {...A('col:' + id)} tabIndex={-1}>{title}</button></h2>
+        {sub ? <span className="pnl-sub">{sub}</span> : null}
         <span style={{ flex: 1 }} />
         {right}
+        <ColToggle id={id} shut={c} name={typeof title === 'string' ? title : ''} />
       </div>
       <Expander open={!c}>
-        {rs ? <Resizable id={id} style={{ marginTop: 6 }}>{children}</Resizable> : <div style={{ marginTop: 6 }}>{children}</div>}
+        {rs ? <Resizable id={id} className="pnl-b">{children}</Resizable> : <div className="pnl-b">{children}</div>}
       </Expander>
-    </div>
+    </section>
   );
 }
 

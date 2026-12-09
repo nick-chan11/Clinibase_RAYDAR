@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Panel colours</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#00669c}a:hover{color:#0d3060}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 900px; box-sizing: border-box; padding: 40px 48px; background: #ebf0f5; font-family: 'Fira Sans', system-ui, sans-serif; color: #0f1e33; display: flex; flex-direction: column; gap: 22px">
+<div>
+<h1 style="margin: 0 0 6px; font-size: 28px; font-weight: 600; color: #0d3060">2B · A colour for each panel, from the Clinibase palette</h1>
+<p style="margin: 0; font-size: 15px; color: #3f4f64; max-width: 1150px">The brand allows Clinibase Blue and its shades, navy blues, greys and white. Each panel gets its own one: Pivotable studies in Clinibase Blue, Meds and history in navy, Prohibited list in slate grey. Green, amber and red stay for Eligible, Dr check and Exclude, and Clinibase Pink stays for test mode, so none of those are used here.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start">
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 600; color: #00669c; text-transform: uppercase; letter-spacing: .06em">B1 · Soft tints (recommended)</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12)">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: #dff3fd; border-bottom: 1px solid #9fdcf7">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0070ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4h6v3H9zM9 12h6M9 16h4"></path></svg>
+<h2 style="margin: 0; font-size: 19px; font-weight: 600; color: #0d3060; flex: 1">Pivotable studies</h2>
+<button style="font: inherit; font-size: 13px; background: none; border: 0; color: #00669c; cursor: pointer; padding: 6px 4px">Hide</button>
+</div>
+<div style="padding: 12px 18px 16px"><div style="font-size: 14px">D7260C00015 (EMBOLD)</div><div style="font-size: 14px; color: #3f4f64">Ask about age and BMI</div></div>
+</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12)">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: #e4e9f3; border-bottom: 1px solid #b3c0d8">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d3060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"></rect><path d="M9.2 9.2l5.6 5.6"></path></svg>
+<h2 style="margin: 0; font-size: 19px; font-weight: 600; color: #0d3060; flex: 1">Meds and history</h2>
+<button style="font: inherit; font-size: 13px; background: none; border: 0; color: #00669c; cursor: pointer; padding: 6px 4px">Hide</button>
+</div>
+<div style="padding: 12px 18px 16px; font-size: 14px; color: #3f4f64; font-style: italic">Nothing logged yet. Items follow you through the call.</div>
+</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12)">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: #eceff3; border-bottom: 1px solid #c4cdd8">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1b2a3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M6 6l12 12"></path></svg>
+<h2 style="margin: 0; font-size: 19px; font-weight: 600; color: #1b2a3f; flex: 1">Prohibited list</h2>
+<button style="font: inherit; font-size: 13px; background: none; border: 0; color: #00669c; cursor: pointer; padding: 6px 4px">Hide</button>
+</div>
+<div style="padding: 12px 18px 16px; font-size: 14px; color: #3f4f64">Search a medicine, e.g. Lipitor</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #3f4f64">Calm, easy on the eye on a long call; the icon and the tint together tell the panels apart.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 600; color: #56657a; text-transform: uppercase; letter-spacing: .06em">B2 · Bold bands</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12)">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: #00aff5">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#04213a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4h6v3H9zM9 12h6M9 16h4"></path></svg>
+<h2 style="margin: 0; font-size: 19px; font-weight: 600; color: #04213a; flex: 1">Pivotable studies</h2>
+<button style="font: inherit; font-size: 13px; background: none; border: 0; color: #04213a; text-decoration: underline; cursor: pointer; padding: 6px 4px">Hide</button>
+</div>
+<div style="padding: 12px 18px 16px"><div style="font-size: 14px">D7260C00015 (EMBOLD)</div><div style="font-size: 14px; color: #3f4f64">Ask about age and BMI</div></div>
+</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12)">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: #0d3060">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9fdcf7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"></rect><path d="M9.2 9.2l5.6 5.6"></path></svg>
+<h2 style="margin: 0; font-size: 19px; font-weight: 600; color: #ffffff; flex: 1">Meds and history</h2>
+<button style="font: inherit; font-size: 13px; background: none; border: 0; color: #b7cce4; text-decoration: underline; cursor: pointer; padding: 6px 4px">Hide</button>
+</div>
+<div style="padding: 12px 18px 16px; font-size: 14px; color: #3f4f64; font-style: italic">Nothing logged yet. Items follow you through the call.</div>
+</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12)">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: #3f4f64">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M6 6l12 12"></path></svg>
+<h2 style="margin: 0; font-size: 19px; font-weight: 600; color: #ffffff; flex: 1">Prohibited list</h2>
+<button style="font: inherit; font-size: 13px; background: none; border: 0; color: #e3e8ee; text-decoration: underline; cursor: pointer; padding: 6px 4px">Hide</button>
+</div>
+<div style="padding: 12px 18px 16px; font-size: 14px; color: #3f4f64">Search a medicine, e.g. Lipitor</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #3f4f64">Easiest to tell apart from across the screen, but strong: three bold bands beside the questions pull the eye away from the Say text.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 600; color: #56657a; text-transform: uppercase; letter-spacing: .06em">B3 · Tint with a coloured edge on top</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-top: 4px solid #00aff5; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12)">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: #f2fafe; border-bottom: 1px solid #d3dce6">
+<span style="width: 30px; height: 30px; border-radius: 8px; background: #00aff5; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#04213a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4h6v3H9zM9 12h6M9 16h4"></path></svg></span>
+<h2 style="margin: 0; font-size: 19px; font-weight: 600; color: #0d3060; flex: 1">Pivotable studies</h2>
+<button style="font: inherit; font-size: 13px; background: none; border: 0; color: #00669c; cursor: pointer; padding: 6px 4px">Hide</button>
+</div>
+<div style="padding: 12px 18px 16px"><div style="font-size: 14px">D7260C00015 (EMBOLD)</div><div style="font-size: 14px; color: #3f4f64">Ask about age and BMI</div></div>
+</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-top: 4px solid #0d3060; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12)">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: #f1f4f9; border-bottom: 1px solid #d3dce6">
+<span style="width: 30px; height: 30px; border-radius: 8px; background: #0d3060; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"></rect><path d="M9.2 9.2l5.6 5.6"></path></svg></span>
+<h2 style="margin: 0; font-size: 19px; font-weight: 600; color: #0d3060; flex: 1">Meds and history</h2>
+<button style="font: inherit; font-size: 13px; background: none; border: 0; color: #00669c; cursor: pointer; padding: 6px 4px">Hide</button>
+</div>
+<div style="padding: 12px 18px 16px; font-size: 14px; color: #3f4f64; font-style: italic">Nothing logged yet. Items follow you through the call.</div>
+</div>
+<div style="background: #fff; border: 1px solid #d3dce6; border-top: 4px solid #56657a; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(13,48,96,.06), 0 8px 24px -6px rgba(13,48,96,.12)">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: #f3f5f8; border-bottom: 1px solid #d3dce6">
+<span style="width: 30px; height: 30px; border-radius: 8px; background: #56657a; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M6 6l12 12"></path></svg></span>
+<h2 style="margin: 0; font-size: 19px; font-weight: 600; color: #1b2a3f; flex: 1">Prohibited list</h2>
+<button style="font: inherit; font-size: 13px; background: none; border: 0; color: #00669c; cursor: pointer; padding: 6px 4px">Hide</button>
+</div>
+<div style="padding: 12px 18px 16px; font-size: 14px; color: #3f4f64">Search a medicine, e.g. Lipitor</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #3f4f64">In between: a pale band, with the colour in the top edge and the icon square, so each panel is still easy to spot.</p>
+</div>
+
+</div>
+<p style="margin: 0; font-size: 14px; color: #3f4f64; max-width: 1150px">Dark mode uses the same three colours, toned down (as 2.13 does with Clinibase Blue). A folded-away panel keeps its coloured heading, so you can still find it.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -20,7 +20,7 @@ export const CALLBACK_REASONS = [
   ['Not eligible now', 'Not eligible now (may be eligible later)'],
   ['', 'Other / no specific reason'],
 ];
-export const BUILD = 'RAYDAR 2.14';
+export const BUILD = 'RAYDAR 2.15';
 const FORMAT = 'RAYDAR-CALLBACK-CSV', FORMAT_VERSION = '1', PDF_DATA_NAME = 'raydar_prescreen_data.csv', MARK = 'record,study,key,value';
 const CSV_MAX_BYTES = 4e6, CSV_MAX_ROWS = 50000, CSV_MAX_CELL = 400000;
 
@@ -684,7 +684,7 @@ export async function importCallback(file) {
   }
   if (+meta.row_count !== rows.length) return { ok: false, msg: 'The data in this file is incomplete (' + rows.length + ' of ' + meta.row_count + ' rows). It may have been cut off or edited.' };
   const st = ST.find((x) => x.c === meta.study) || ST.find((x) => meta.study_file && x.file === meta.study_file) || null;
-  const keep = { fs: S.fs, sz: S.sz, col: S.col, lw: S.lw, rail: S.rail, dark: S.dark, tips: S.tips, focusMode: S.focusMode };
+  const keep = { fs: S.fs, fh: S.fh, sz: S.sz, col: S.col, lw: S.lw, rail: S.rail, dark: S.dark, tips: S.tips, focusMode: S.focusMode };
   const N = Object.assign(fresh(S.call + 1), keep);
   N.pid = String(meta.pid || '');
   const changed = [], dropped = [];

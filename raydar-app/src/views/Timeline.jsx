@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { S, upd, act, emPlan, fmtR, tipAway } from '../engine/store.js';
 import { earliestScreen, iso, winText } from '../esource/schedule.js';
 import { A, Ic, B } from './ui.jsx';
+import { fz } from './fz.js';
 
 const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -16,7 +17,7 @@ const WORD = { free: 'Free', part: 'Partly unavailable, still attendable', clash
  */
 export function VisitTimeline({ s }) {
   const P = emPlan(s);
-  if (!P) return <p className="mut" style={{ fontSize: 12 }}>No visit schedule is loaded for this study.</p>;
+  if (!P) return <p className="mut" style={{ fontSize: fz(12) }}>No visit schedule is loaded for this study.</p>;
   const scr = S.scr || earliestScreen(s.site), min = earliestScreen(s.site);
   const head = P.screenClosed
     ? ['bad', 'The screening date is closed (' + (P.screenClosed === 'away' ? 'they are away' : P.screenClosed === 'weekend' ? 'a weekend' : P.screenClosed) + ')', 'Pick another screening date.']
@@ -25,12 +26,12 @@ export function VisitTimeline({ s }) {
         : ['bad', 'Not a fit from this screening date', 'No Day 1 lets them attend every visit. Try a later screening date, or check their away dates.'];
   return (
     <div className="vt" style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 8 }}>
-      <div className="mut" style={{ fontSize: 12 }}>{P.sched.label} · {s.siteLabel} · Day 1 can fall {P.sched.screenMinToD1} to {P.sched.screenMaxToD1} days after screening. Weekends and {/sydney/i.test(s.site) ? 'NSW' : 'Victoria'} public holidays are closed days.</div>
+      <div className="mut" style={{ fontSize: fz(12) }}>{P.sched.label} · {s.siteLabel} · Day 1 can fall {P.sched.screenMinToD1} to {P.sched.screenMaxToD1} days after screening. Weekends and {/sydney/i.test(s.site) ? 'NSW' : 'Victoria'} public holidays are closed days.</div>
       <div style={{ display: 'flex', gap: 14, alignItems: 'flex-end', flexWrap: 'wrap' }}>
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: 12, fontWeight: 600 }}>Screening date
-          <input type="date" value={scr} min={min} style={{ height: 32, fontSize: 13 }} onChange={(e) => act('scr:' + e.target.value)} />
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: fz(12), fontWeight: 600 }}>Screening date
+          <input type="date" value={scr} min={min} style={{ height: 32, fontSize: fz(13) }} onChange={(e) => act('scr:' + e.target.value)} />
         </label>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: 12, fontWeight: 600 }}>Away
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: fz(12), fontWeight: 600 }}>Away
           <span style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', fontWeight: 400 }}>
             {S.away.map((a, i) => (
               <span key={a[0] + a[1]} className="pill bad bdg" style={{ padding: '3px 8px' }} data-tip={tipAway(a)}>{fmtR(a[0], a[1])} <button className="pill ib" {...A('awdel:' + i)} aria-label="Remove away dates" style={{ padding: '0 2px', color: 'inherit' }}><Ic n="ti-x" /></button></span>
@@ -40,32 +41,32 @@ export function VisitTimeline({ s }) {
             <button className="pill" {...A('awadd')} disabled={!S.awF} style={{ height: 30 }}>Add</button>
           </span>
         </div>
-        <span className="mut" style={{ fontSize: 12, paddingBottom: 6 }}>Earliest screening: {day(new Date(min + 'T12:00:00'))} (48 hours' notice)</span>
+        <span className="mut" style={{ fontSize: fz(12), paddingBottom: 6 }}>Earliest screening: {day(new Date(min + 'T12:00:00'))} (48 hours' notice)</span>
       </div>
 
       <div className={'pill ' + head[0]} role="status" style={{ display: 'block', padding: '10px 12px', borderRadius: 10, cursor: 'default' }}>
-        <div style={{ fontSize: 15, fontWeight: 700 }}>{head[1]}</div>
-        <div style={{ fontSize: 13, marginTop: 2, color: 'var(--text-primary)' }}>{head[2]}</div>
+        <div style={{ fontSize: fz(15), fontWeight: 700 }}>{head[1]}</div>
+        <div style={{ fontSize: fz(13), marginTop: 2, color: 'var(--text-primary)' }}>{head[2]}</div>
       </div>
 
       {P.okD.length ? (
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', fontSize: 12 }}>
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', fontSize: fz(12) }}>
           <span className="mut">Day 1 that works:</span>
           {P.okD.slice(0, 16).map((d) => (
-            <button key={iso(d)} className={'pill ' + (iso(d) === iso(P.D1) ? 'tag' : '')} aria-pressed={iso(d) === iso(P.D1)} {...A('d1:' + iso(d))} style={{ cursor: 'pointer', fontSize: 12 }}>{day(d)}</button>
+            <button key={iso(d)} className={'pill ' + (iso(d) === iso(P.D1) ? 'tag' : '')} aria-pressed={iso(d) === iso(P.D1)} {...A('d1:' + iso(d))} style={{ cursor: 'pointer', fontSize: fz(12) }}>{day(d)}</button>
           ))}
           {P.okD.length > 16 ? <span className="mut">+{P.okD.length - 16} more</span> : null}
         </div>
       ) : null}
 
       <VisitTrack P={P} />
-      <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontSize: 12 }} className="mut">
+      <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontSize: fz(12) }} className="mut">
         {['free', 'part', 'clash', 'phone'].map((k) => <span key={k}><span className="dot" style={{ background: COLOUR[k] }} />{WORD[k]}</span>)}
         <span><span className="dot" style={{ background: 'var(--bg-danger)', outline: '1px solid var(--border-danger)' }} />Away</span>
         <span>Bar = the visit's window</span>
       </div>
 
-      <div style={{ fontSize: 13, fontWeight: 600 }}>Visits if Day 1 is {day(P.D1)}</div>
+      <div style={{ fontSize: fz(13), fontWeight: 600 }}>Visits if Day 1 is {day(P.D1)}</div>
       <div className="vt-tablewrap">
       <table>
         <thead><tr><th>Visit</th><th>Day</th><th>Window</th><th>Dates</th><th>Status</th></tr></thead>
@@ -84,7 +85,7 @@ export function VisitTimeline({ s }) {
         </tbody>
       </table>
       </div>
-      {P.sched.note ? <p className="mut" style={{ fontSize: 12, margin: 0 }}>Schedule: {P.sched.note}</p> : null}
+      {P.sched.note ? <p className="mut" style={{ fontSize: fz(12), margin: 0 }}>Schedule: {P.sched.note}</p> : null}
     </div>
   );
 }
@@ -126,7 +127,7 @@ export function VisitTrack({ P }) {
   const H = 150;
   return (
     <div>
-      <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 4, fontSize: 12 }}>
+      <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 4, fontSize: fz(12) }}>
         <span className="seg" role="tablist" aria-label="Timeline zoom">
           <button role="tab" aria-selected={zoom === 'weeks'} className={zoom === 'weeks' ? 'sel' : ''} onClick={() => setZoom('weeks')}>Weeks</button>
           <button role="tab" aria-selected={zoom === 'all'} className={zoom === 'all' ? 'sel' : ''} onClick={() => setZoom('all')}>Whole study</button>

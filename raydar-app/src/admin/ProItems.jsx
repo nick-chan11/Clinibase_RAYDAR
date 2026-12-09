@@ -11,6 +11,7 @@ import { TextBox } from './TextBox.jsx';
 import { itemKey, itemFor, prefill, windowWords, itemMatches, checkMed, checkHx, hxWords, UNIT_WORDS, coverWords } from '../medicines/items.js';
 import { suggest, groupName, dictionary, cap, routeWords, dictVersion, isCommon, membersOf, ingName, commonBrands } from '../medicines/dict.js';
 import { ADDED } from '../esource/proextra.js';
+import { fz } from '../views/fz.js';
 
 const Ic = ({ n }) => <i className={'ti ' + n} aria-hidden="true" />;
 const FORMS = [['', 'Any form'], ['ios', 'Taken by mouth or injected (systemic)'], ['o', 'By mouth only'], ['t', 'On the skin only'], ['n', 'Nasal only']];
@@ -389,7 +390,7 @@ function ItemEditor({ b, s, p }) {
   return (
     <div className="ad-pro2-ed">
       <div className="ad-row" style={{ justifyContent: 'space-between' }}>
-        <b style={{ fontSize: 15, minWidth: 0, overflowWrap: 'anywhere' }}>{p.n}</b>
+        <b style={{ fontSize: fz(15), minWidth: 0, overflowWrap: 'anywhere' }}>{p.n}</b>
         <span className={'ad-tag ' + (it.conf ? 'ok' : 'acc')}>{it.conf ? 'Confirmed' + (it.by ? ' by ' + it.by : '') + (it.at ? ', ' + it.at : '') : 'Pre-filled by RAYDAR'}</span>
       </div>
       <div className="ad-quote ad-small"><span className="ad-mut">From the eSource:</span> <i>"{p.n}"</i>{p.w ? <> · under <i>"{p.w}"</i></> : null}</div>
