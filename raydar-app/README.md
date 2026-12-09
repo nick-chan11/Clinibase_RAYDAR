@@ -2,34 +2,29 @@
 
 A component-based port of `RAYDAR_2.2.html`, built to use the full charles-ux-animation skill.
 
-## New in 2.16: the question panel (B1 and L3) and Lexend
+## New in 2.16: long eSource notes move down, and Lexend
 
 Chosen from the mockups in `mockups/2026-12 RAYDAR question panel/` (https://claude.ai/artifact/U9AERFr5EpMUbcRUFMQV8m,
-"Question panel" page): B, then B1 (answers side by side) and L3 (long notes), with Lexend for the question. Built as
-the all-in-one file only.
+"Question panel" page): E, the 2.15 question layout with the slim section row and long notes moved down, and Lexend for
+the question. (B, B1 and L3 were built first and then set aside for E.) Built as the all-in-one file only.
 
-- **Question on the left, "For you only" on the right (B1).** The left column is the question, then the answers side by
-  side (two answers make two buttons, three make three, four or more wrap into rows of two), each with its key first
-  and a coloured bottom edge for where it leads (green continue, amber Dr check, red exclude). Then Back, Park for
-  later and Skip to next on one line, and your note for the question under them, in the same place on every
-  question. The eSource's recruiter notes, its notes before and after the question and travel sit in an amber column
-  on the right. A question with no recruiter note uses the full width. On a narrow window the amber column moves under
-  the question. (`OneMode`, `QNote`, `src/views/PreScreen.jsx`; `.qb` styles at the end of `src/styles.css`.)
-- **Long eSource notes go under the answers (L3).** When the eSource's notes would make the amber column taller than the
-  question side (SELENE 1 and 2's list of about 40 exclusionary conditions, KT502, PRA-216-201), they move into a
-  full-width amber band under the answers, in three columns. The recruiter note stays beside the question with "The
-  rest of the eSource's notes for this question are under the answers". RAYDAR measures this itself, once per question
-  and text size, before the page is drawn; nothing is hidden and the study admin doesn't change.
-- **The question sits higher.** "Say" (or "Note from the eSource", "Recruiter check, don't read out") and "Question 3 of
-  53" share one line above the question; the section name isn't repeated there (it's the heading above). The question
-  has no box round it any more. "Previous question" is now "Back", so the three buttons fit on one line.
+- **The question layout is 2.15's.** The blue Say box and the amber recruiter note side by side, the answers across
+  the full width underneath, then Notes for this question and Previous question / Park for later / Skip to next.
+  The slim row of section buttons stays on top (2.15).
+- **Long eSource notes go under the buttons.** In 2.15 a long eSource note made the Say box stretch to the same height
+  (SELENE 1 and 2's list of about 40 exclusionary conditions: about 1,300 pixels), so the answers ended up off the
+  screen. Now, when the eSource's notes would make the amber box more than twice as tall as the Say box (and over 320
+  pixels), they move into a full-width amber band under the Previous / Park / Skip buttons, in three columns. The
+  recruiter note (the short line from the eSource) stays beside the question with "The rest of the eSource's notes for
+  this question are under the answers". RAYDAR measures this itself, once per question and text size, before the page
+  is drawn; nothing is hidden and the study admin doesn't change. (`OneMode`, `src/views/PreScreen.jsx`; `.qb-band`
+  at the end of `src/styles.css`.)
 - **Lexend for the words you say** (was Atkinson Hyperlegible), a font made for easy reading. It's built into the file
   like Fira Sans (`src/fonts.css`, `@fontsource/lexend`), so it works offline; RAYDAR no longer loads anything from
   Google Fonts. The study admin's question box uses it too. The Body text and Headings sliders work as before.
 - **Study admin:** no change. Wording, answers and notes still come from the eSource exactly as written.
-- `npm run test:headings` also checks the new panel: Say and the question number on one line, Lexend loaded, the amber
-  column on the right, answers side by side with their key first, your note under the buttons, full width without a
-  note, and SELENE 1's long list in three columns under the answers.
+- `npm run test:headings` also checks: the question in Lexend, a short note beside the Say box, and SELENE 1's long
+  list in three columns under the buttons with the Say box keeping its own size.
 
 ## New in 2.15: headings, text size and Tools
 

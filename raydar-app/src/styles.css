@@ -545,32 +545,9 @@ body.tm::after{content:"";position:fixed;inset:0;border:4px solid var(--tm-line)
 #rd .sec-head .sec-name{font-size:var(--fh,19px)}
 @media (prefers-reduced-motion:reduce){#rd .sec-bar>span{transition:none}}
 
-/* 2.16 question panel (layout B): what you say and what they answer on the left, what only you see on the right */
-#rd .qb{margin-top:8px}
-#rd .qb.has-info{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
-#rd .qb-main{display:flex;flex-direction:column;gap:12px;min-width:0}
-#rd .qb-side{border:1px solid var(--rec-line);background:var(--rec-bg);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
-#rd .qb-side .qinfo-h{margin-bottom:0}
-#rd .qb-r{white-space:pre-line;font-size:max(12px,calc(14px*var(--k,1)));line-height:1.55}
-#rd .qb-main>.qnote{margin-top:0}
-#rd .say.plain{background:none;border:0;padding:0;border-radius:0}
-#rd .say.plain .say-t{margin-top:4px}
-#rd .ansrow.side{gap:8px}
-#rd .ansrow.side .ans{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 14px;min-height:54px;font-size:max(12px,calc(16px*var(--k,1)));font-weight:500;border-bottom-width:4px}
-#rd .ansrow.side .ans[data-o="c"]{border-bottom-color:var(--border-success)}
-#rd .ansrow.side .ans[data-o="d"]{border-bottom-color:var(--border-warning)}
-#rd .ansrow.side .ans[data-o="x"]{border-bottom-color:var(--border-danger)}
-#rd .ansrow.side .ans .k{margin:0;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:6px;flex-shrink:0}
-#rd .ansrow.side .ans-t{flex:1;min-width:0}
-#rd .ansrow.side .ans-s{display:block;font-size:max(12px,calc(12px*var(--k,1)));font-weight:400}
-#rd .qb-ptr{font-size:max(12px,calc(13px*var(--k,1)));color:var(--text-warning);border-top:1px solid var(--rec-line);padding-top:8px}
+/* 2.16 (E): a long eSource note moves under the buttons into a full-width band with columns (OneMode) */
+#rd .qb-ptr{font-size:max(12px,calc(13px*var(--k,1)));color:var(--text-warning);border-top:1px solid var(--rec-line);padding-top:8px;margin-top:4px}
 #rd .qb-band{margin-top:14px;border:1px solid var(--rec-line);background:var(--rec-bg);border-radius:12px;padding:14px 16px}
 #rd .qb-cols{columns:3 220px;column-gap:28px;margin-top:6px}
 #rd .qb-cols .esrc-b>*:first-child{margin-top:0}
 #rd .qb-cols li{break-inside:avoid}
-@media (max-width:1000px){#rd .qb.has-info{grid-template-columns:minmax(0,1fr)}}
-#rd .qline{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:6px}
-#rd .qline .say-l{display:inline-flex}
-#rd .qline .say-l.alt{color:var(--text-secondary);text-transform:none;letter-spacing:0;font-weight:500}
-#rd .qb .say.plain .say-t{margin-top:0}
-#rd .qb .qnav{gap:6px}
