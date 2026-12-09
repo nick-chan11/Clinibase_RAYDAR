@@ -44,7 +44,7 @@ export function Header() {
     <div className="bar">
       <span className="cblogo"><ClinibaseLogo /></span>
       <span className="brand" title={RAYDAR_VERSION}>
-        RAYDAR <span className="ver">2.15</span>
+        RAYDAR <span className="ver">2.16</span>
       </span>
       {S.tm ? (
         <span className="pill tmpill" style={{ cursor: 'default' }}>

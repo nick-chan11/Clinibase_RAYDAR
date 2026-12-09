@@ -214,8 +214,8 @@ body.dk .trial-banner{background:#3d2a0a;color:#f5c272;border-color:#b9791c}
 #rd.dk .site-sydney{--sb:#3d2712;--st:#f3b98a}
 #rd .sitechip.on{border:1px solid var(--sc);background:var(--sb);color:var(--st)}
 #rd .sitetag{font-size:max(12px,calc(12px*var(--k,1)));padding:1px 7px;border-radius:999px;background:var(--sb);color:var(--st);white-space:nowrap;font-family:var(--font-sans);font-weight:400}
-/* Spoken words (option 2): a light blue card in Atkinson Hyperlegible, a font made for fast, accurate reading */
-:root{--font-say:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;--say-bg:#f2fafe;--say-line:#9fdcf7;--say-ink:#0d3060;--rec-bg:#fff7e8;--rec-line:#efc77c}
+/* Spoken words: Lexend (2.16; was Atkinson Hyperlegible), a font made for easy reading, built into the file */
+:root{--font-say:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;--say-bg:#f2fafe;--say-line:#9fdcf7;--say-ink:#0d3060;--rec-bg:#fff7e8;--rec-line:#efc77c}
 #rd.dk{--say-bg:#0d2540;--say-line:#1f6f99;--say-ink:#eef4fb;--rec-bg:#2a2010;--rec-line:#8a6a2a}
 #rd .say{background:var(--say-bg);border:1px solid var(--say-line);border-radius:12px;padding:14px 18px}
 #rd .say-l{font-size:max(12px,calc(12px*var(--k,1)));font-weight:700;letter-spacing:.06em;color:var(--text-accent);display:flex;gap:5px;align-items:center;text-transform:uppercase}
@@ -442,7 +442,7 @@ body.tm::after{content:"";position:fixed;inset:0;border:4px solid var(--tm-line)
 #rd .sn{width:22px;height:22px;font-size:max(12px,calc(12px*var(--k,1)))}
 #rd .sn.cur{background:var(--step-cur);color:var(--step-cur-ink)}
 /* Say: a big question reads as a heading, so its lines sit closer */
-#rd .say-t.big{font-size:calc(var(--fh,19px) + 3px);font-weight:600;line-height:1.25}
+#rd .say-t.big{font-size:calc(var(--fh,19px) + 3px);font-weight:500;line-height:1.3}
 /* Dark mode: eSource text with its own near-black colour (src/esource/html.js marks it) takes the page's text colour.
    Other eSource colours and all wording stay as written. */
 #rd.dk [data-ink="dark"]{color:var(--text-primary)!important}
@@ -544,3 +544,30 @@ body.tm::after{content:"";position:fixed;inset:0;border:4px solid var(--tm-line)
 #rd .sec-grid .secb-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #rd .sec-head .sec-name{font-size:var(--fh,19px)}
 @media (prefers-reduced-motion:reduce){#rd .sec-bar>span{transition:none}}
+
+/* 2.16 question panel (layout B): what you say and what they answer on the left, what only you see on the right */
+#rd .qb{margin-top:8px}
+#rd .qb.has-info{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+#rd .qb-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+#rd .qb-side{border:1px solid var(--rec-line);background:var(--rec-bg);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+#rd .qb-side .qinfo-h{margin-bottom:0}
+#rd .qb-r{white-space:pre-line;font-size:max(12px,calc(14px*var(--k,1)));line-height:1.55}
+#rd .qb-side .qnote{border-top:1px solid var(--rec-line);padding-top:10px;margin-top:2px}
+#rd .qb-main>.qnote{margin-top:0}
+#rd .say.plain{background:none;border:0;padding:0;border-radius:0}
+#rd .say.plain .say-t{margin-top:4px}
+#rd .ansrow.stack{grid-template-columns:minmax(0,1fr);gap:8px}
+#rd .ansrow.stack.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#rd .ansrow.stack .ans{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 16px;min-height:52px;font-size:max(12px,calc(16px*var(--k,1)));font-weight:500;border-left-width:4px}
+#rd .ansrow.stack .ans[data-o="c"]{border-left-color:var(--border-success)}
+#rd .ansrow.stack .ans[data-o="d"]{border-left-color:var(--border-warning)}
+#rd .ansrow.stack .ans[data-o="x"]{border-left-color:var(--border-danger)}
+#rd .ansrow.stack .ans .k{margin:0;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:6px;flex-shrink:0}
+#rd .ansrow.stack .ans-t{flex:1;min-width:0}
+#rd .ansrow.stack .ans-s{font-size:max(12px,calc(12px*var(--k,1)));font-weight:400}
+@media (max-width:1000px){#rd .qb.has-info{grid-template-columns:minmax(0,1fr)}}
+#rd .qline{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:6px}
+#rd .qline .say-l{display:inline-flex}
+#rd .qline .say-l.alt{color:var(--text-secondary);text-transform:none;letter-spacing:0;font-weight:500}
+#rd .qb .say.plain .say-t{margin-top:0}
+#rd .qb .qnav{gap:6px}

@@ -2,6 +2,28 @@
 
 A component-based port of `RAYDAR_2.2.html`, built to use the full charles-ux-animation skill.
 
+## New in 2.16: the question panel (layout B) and Lexend
+
+Chosen from the mockups in `mockups/2026-12 RAYDAR question panel/` (https://claude.ai/artifact/U9AERFr5EpMUbcRUFMQV8m,
+"Question panel" page): B, with Lexend for the question. Built as the all-in-one file only.
+
+- **Question on the left, "For you only" on the right.** The left column is what you say and what they answer: the
+  question, then the answers stacked as full-width rows with their key first and a coloured left edge for where each
+  leads (green continue, amber Dr check, red exclude), then Back, Park for later and Skip to next. The eSource's recruiter
+  notes, its notes before and after the question, travel and your own note for the question sit in an amber column on
+  the right. A question with no recruiter note uses the full width, and your note goes under the buttons. Six or more
+  answers go in two columns. On a narrow window the amber column moves under the question. (`OneMode`, `QNote`,
+  `src/views/PreScreen.jsx`; `.qb` styles at the end of `src/styles.css`.)
+- **The question sits higher.** "Say" (or "Note from the eSource", "Recruiter check, don't read out") and "Question 3 of
+  53" share one line above the question; the section name isn't repeated there (it's the heading above). The question
+  has no box round it any more. "Previous question" is now "Back", so the three buttons fit on one line.
+- **Lexend for the words you say** (was Atkinson Hyperlegible), a font made for easy reading. It's built into the file
+  like Fira Sans (`src/fonts.css`, `@fontsource/lexend`), so it works offline; RAYDAR no longer loads anything from
+  Google Fonts. The study admin's question box uses it too. The Body text and Headings sliders work as before.
+- **Study admin:** no change. Wording, answers and notes still come from the eSource exactly as written.
+- `npm run test:headings` also checks the new panel: Say and the question number on one line, Lexend loaded, the amber
+  column with the note box on the right, answers stacked with their key first, and full width when there's no note.
+
 ## New in 2.15: headings, text size and Tools
 
 Chosen from the mockups in `mockups/2026-12 RAYDAR 2.15 headings/` (https://claude.ai/artifact/U9AERFr5EpMUbcRUFMQV8m):

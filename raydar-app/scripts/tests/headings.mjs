@@ -1,4 +1,4 @@
-// Headings, text size and Tools (RAYDAR 2.15): the two text size sliders reach every part of the page and are kept
+// Headings, text size, Tools (RAYDAR 2.15) and the question panel (2.16): the two text size sliders reach every part of the page and are kept
 // for next time; the steps say what a click does; the sections jump; Tools drops down wherever you've scrolled to.
 // npm run test:headings
 import { playwright, startRaydar, openPage } from './lib.mjs';
@@ -79,6 +79,23 @@ await page.fill('#qSearch', ''); await page.waitForTimeout(200);
 await page.click('[data-toolbtn="guide"]'); await page.waitForTimeout(300);
 await page.mouse.click(300, 700); await page.waitForTimeout(300);
 check(await page.evaluate(() => !window.raydar.S.tool), 'a click outside closes Guide', await page.evaluate(() => window.raydar.S.tool));
+
+// 7. the question panel (2.16, layout B): Say and the question number on one line, the question in Lexend, answers
+//    stacked with their key first, and a question with a recruiter note gets the amber "For you only" column
+await page.evaluate(() => { const R = window.raydar; R.act('mode:one'); const z = R.qset().find((z) => z.r && z.kind !== 'note' && !z.ro); R.act('goq:' + z.id); R.commit(); });
+await page.waitForTimeout(500);
+const qb = await page.evaluate(async () => { await document.fonts.ready; const t = document.querySelector('.qb .say-t.big'), side = document.querySelector('.qb.has-info .qb-side'), main = document.querySelector('.qb-main');
+  const ans = [...document.querySelectorAll('.qb .ansrow.stack .ans')].map((a) => Math.round(a.getBoundingClientRect().left));
+  return { line: document.querySelector('.qline')?.textContent.replace(/\s+/g, ' ').trim(), font: getComputedStyle(t).fontFamily, lexend: document.fonts.check('500 20px Lexend'),
+    side: !!side, note: !!(side && side.querySelector('textarea[data-f="note"]')), sideRight: side && main ? side.getBoundingClientRect().left > main.getBoundingClientRect().right - 1 : false,
+    stacked: ans.length > 1 && ans.every((x) => x === ans[0]), keyFirst: !!document.querySelector('.qb .ansrow.stack .ans > .k:first-child') }; });
+check(/^Say ?· Question \d+ of \d+/.test(qb.line), 'Say and the question number share one line', qb.line);
+check(/Lexend/.test(qb.font) && qb.lexend, 'the question is in Lexend, built into the file', qb);
+check(qb.side && qb.note && qb.sideRight, 'a recruiter note puts the "For you only" column, with your note box, to the right', qb);
+check(qb.stacked && qb.keyFirst, 'answers are stacked with their key first', qb);
+await page.evaluate(() => { const R = window.raydar; const z = R.qset().find((z) => !z.r && !z.before && !z.after && z.kind !== 'note'); R.act('goq:' + z.id); R.commit(); });
+await page.waitForTimeout(400);
+check(await page.evaluate(() => !document.querySelector('.qb.has-info') && !!document.querySelector('.qb-main > .qnote textarea')), 'without a recruiter note the question takes the full width and your note goes under it', null);
 check(!errors.length, 'no page errors', errors);
 
 await browser.close();

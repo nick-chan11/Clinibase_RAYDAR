@@ -1,7 +1,7 @@
 {
   "name": "raydar-app",
   "private": true,
-  "version": "2.15.0",
+  "version": "2.16.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -30,6 +30,7 @@
   },
   "dependencies": {
     "@fontsource/fira-sans": "^5.3.0",
+    "@fontsource/lexend": "^5.3.1",
     "jspdf": "^2.5.2",
     "motion": "^12.43.0",
     "react": "^18.3.1",

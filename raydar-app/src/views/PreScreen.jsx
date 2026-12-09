@@ -165,12 +165,12 @@ function PreQ({ s }) {
 export function SayBlock({ z, big }) {
   return z.ro ? (
     <>
-      <div style={{ fontSize: fz(12), fontWeight: 500, color: 'var(--text-secondary)', margin: '6px 0 2px' }}><Ic n="ti-eye-off" /> Recruiter check, don't read out</div>
+      {big ? null : <div style={{ fontSize: fz(12), fontWeight: 500, color: 'var(--text-secondary)', margin: '6px 0 2px' }}><Ic n="ti-eye-off" /> Recruiter check, don't read out</div>}
       <p style={{ fontSize: fz(big ? 15 : 13), fontWeight: 500, margin: 0, lineHeight: 1.45 }}><Emph t={z.t} /></p>
     </>
   ) : (
-    <div className="say" style={big ? null : { marginTop: 6 }}>
-      <div className="say-l"><Ic n="ti-microphone" /> Say</div>
+    <div className={'say' + (big ? ' plain' : '')} style={big ? null : { marginTop: 6 }}>
+      {big ? null : <div className="say-l"><Ic n="ti-microphone" /> Say</div>}
       <p className={'say-t' + (big ? ' big' : '')} style={big ? null : { fontSize: fz(16), fontWeight: 400, lineHeight: 1.5 }}><Emph t={z.t} nums /></p>
     </div>
   );
@@ -335,6 +335,15 @@ function AnsKey({ q, j }) {
   return <span className={'k' + (slot === 0 ? ' k1' : '')}>{keyName('ans' + (slot + 1))}</span>;
 }
 
+/** The recruiter's own note for a question (goes into the PDF). */
+function QNote({ q, label }) {
+  return (
+    <label className="qnote">{label}
+      <textarea data-f="note" placeholder="Anything the coordinator should know. No names, phone numbers or emails." value={S.note[q.id] || ''} onChange={(e) => upd(() => (S.note[q.id] = e.target.value))} />
+    </label>
+  );
+}
+
 function OneMode({ L, i, q }) {
   useSyncExternalStore(subscribe, getVersion); // keeps the leaving copy current while it slides out
   const s = S.study, o = S.out[q.id], w = S.why[q.id] || [], P = primaryIdx(q);
@@ -343,9 +352,11 @@ function OneMode({ L, i, q }) {
   const info = !!(q.r || (q.before || []).some(noteShows) || (q.after || []).some(noteShows));
   return (
     <>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, marginTop: 4 }}>
-        <span style={{ fontSize: fz(12), color: 'var(--text-secondary)' }}>
-          {q.sec} · <B style={{ color: 'var(--text-primary)', fontSize: fz(14) }}>Question {i + 1}</B> of {L.length}
+      {/* 2.16: what to do with it (Say, a note, a recruiter check) and the question number on one line above the question */}
+      <div className="qline">
+        <span className={'say-l' + (q.kind === 'note' || q.ro ? ' alt' : '')}>{q.kind === 'note' ? <><Ic n="ti-info-circle" /> Note from the eSource</> : q.ro ? <><Ic n="ti-eye-off" /> Recruiter check, don't read out</> : <><Ic n="ti-microphone" /> Say</>}</span>
+        <span style={{ fontSize: fz(12), color: 'var(--text-secondary)', flex: 1 }}>
+          · <B style={{ color: 'var(--text-primary)' }}>Question {i + 1}</B> of {L.length}
           {q.only ? <> · <i style={{ color: 'var(--text-accent)' }}>cohort-specific</i></> : null}
           {S.tm && isHiddenQ(q.id) ? <> · <span className="pill bdg tmhid" title="Test mode shows it; in a real call earlier answers hide it">Hidden in a real call</span></> : null}
           {q.when && L.some((z) => z.id === q.when.id) ? <> · <span className="pill bdg tag"><Ic n="ti-corner-down-right" /> Follow-up to Q{L.findIndex((z) => z.id === q.when.id) + 1}{S.ans[q.when.id] ? ' (' + short(S.ans[q.when.id], 30) + ')' : ''}</span></> : null}
@@ -357,68 +368,65 @@ function OneMode({ L, i, q }) {
           </span>
         ) : S.park[q.id] ? <span className="pill bdg warn"><Ic n="ti-bookmark" /> Parked</span> : null}
       </div>
-      {/* 2.6 (your layout): the spoken question and the recruiter information side by side on top;
-          answers, notes and buttons across the full width underneath. Notes always show in full. */}
-      <div className={info ? 'qtop' : ''} style={{ marginTop: 6 }}>
-        <div style={{ minWidth: 0 }}>
-          {q.kind === 'note' ? <><div className="notehead"><Ic n="ti-info-circle" /> Note from the eSource</div><HtmlBlocks blocks={q.html} /></> : <SayBlock z={q} big />}
-        </div>
-        {info ? (
-          <aside className="qinfo" aria-label="Recruiter only">
-            <div className="qinfo-h">Recruiter only · from the eSource</div>
-            {q.r ? <div style={{ whiteSpace: 'pre-line', fontSize: fz(13), lineHeight: 1.55, marginBottom: 6 }}><Emph t={q.r} /></div> : null}
-            {q.before ? <HtmlBlocks blocks={q.before} /> : null}
-            {q.after ? <HtmlBlocks blocks={q.after} style={{ marginTop: q.before ? 6 : 0 }} /> : null}
-            <QuestionTravel q={q} s={s} />
-          </aside>
-        ) : null}
-      </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 10 }}>
-        <Extra q={q} s={s} />
-        {q.carry ? <MedLog c={q.carry} /> : null}
-        {q.crit ? (
-          <>
-            <button className="lnk" {...A('critopen')} aria-expanded={critOpen} style={{ fontSize: fz(12), alignSelf: 'flex-start' }}>
-              {critOpen ? 'Hide' : 'Show'} exclusion reasons ({q.crit.length}){w.length ? ' · ' + w.length + ' ticked' : ''}
-            </button>
-            <Expander open={critOpen}>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {q.crit.map((c, j) => (
-                  <button key={c} className={'pill ' + (w.includes(c) ? 'bad' : '')} aria-pressed={w.includes(c)} {...A('crit:' + j)}>{w.includes(c) ? <><Ic n="ti-check" /> </> : null}{c}</button>
-                ))}
-              </div>
-            </Expander>
-          </>
-        ) : null}
-        {S.tips ? <div style={{ fontSize: fz(12) }} className="mut"><i>{q.kind === 'multi' ? <>Tick what applies (keys {keyName('ans1')} to {keyName('ans4')}), then press <b style={{ fontWeight: 500 }}>{keyName('cont')}</b> to record.</> : q.kind === 'text' ? <>Type their answer and press <b style={{ fontWeight: 500 }}>Enter</b>.</> : q.kind === 'note' ? <>Read the note, then press <b style={{ fontWeight: 500 }}>{keyName('ans1')}</b>.</> : <>Tap an answer or press its key. <b style={{ fontWeight: 500 }}>{keyName('ans1')}</b> picks the {P.why === 'suggested' ? 'suggested answer' : 'answer that moves on'}.</>}</i></div> : null}
-        {q.kind === 'multi' ? <MultiPick q={q} /> : q.kind === 'text' ? <TextAns q={q} focus /> : (
-        <div className="ansrow">
-          {q.a.map((b, j) => {
-            const isS = P.why === 'suggested' && P.i === j;
-            const picked = o && S.ans[q.id] === b[0];
-            return (
-              <button key={j} {...A('ans:' + j)} className={'ans ' + (picked ? ocls(b[1]) : '')} aria-pressed={!!picked}
-                aria-keyshortcuts={ansSlot(q, j) < 4 ? keyName('ans' + (ansSlot(q, j) + 1)) : undefined}
-                style={isS ? { outline: '2px solid var(--border-' + (b[1] === 'x' ? 'danger' : b[1] === 'd' ? 'warning' : 'success') + ')', outlineOffset: 1 } : null}>
-                {picked ? <><Ic n="ti-check pop" /> </> : null}{b[0]}{S.tips ? <AnsKey q={q} j={j} /> : null}
-                {isS ? <><br /><span style={{ fontSize: fz(12) }} className="mut">suggested</span></> : null}
+      {/* 2.16 (layout B): what you say and what they answer on the left; what only the recruiter sees
+          (the eSource's recruiter notes, travel, your own note) in the amber column on the right. Without a
+          recruiter note the left column takes the full width and your note goes under the buttons. */}
+      <div className={'qb' + (info ? ' has-info' : '')}>
+        <div className="qb-main">
+          {q.kind === 'note' ? <HtmlBlocks blocks={q.html} /> : <SayBlock z={q} big />}
+          <Extra q={q} s={s} />
+          {q.carry ? <MedLog c={q.carry} /> : null}
+          {q.crit ? (
+            <>
+              <button className="lnk" {...A('critopen')} aria-expanded={critOpen} style={{ fontSize: fz(12), alignSelf: 'flex-start' }}>
+                {critOpen ? 'Hide' : 'Show'} exclusion reasons ({q.crit.length}){w.length ? ' · ' + w.length + ' ticked' : ''}
               </button>
-            );
-          })}
-        </div>
-        )}
-        <Err msg={S.err.t} />
-        <FuHint q={q} />
-        <div className="qfoot">
-          <label className="qnote">Notes for this question
-            <textarea data-f="note" placeholder="Anything the coordinator should know. No names, phone numbers or emails." value={S.note[q.id] || ''} onChange={(e) => upd(() => (S.note[q.id] = e.target.value))} />
-          </label>
+              <Expander open={critOpen}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  {q.crit.map((c, j) => (
+                    <button key={c} className={'pill ' + (w.includes(c) ? 'bad' : '')} aria-pressed={w.includes(c)} {...A('crit:' + j)}>{w.includes(c) ? <><Ic n="ti-check" /> </> : null}{c}</button>
+                  ))}
+                </div>
+              </Expander>
+            </>
+          ) : null}
+          {S.tips ? <div style={{ fontSize: fz(12) }} className="mut"><i>{q.kind === 'multi' ? <>Tick what applies (keys {keyName('ans1')} to {keyName('ans4')}), then press <b style={{ fontWeight: 500 }}>{keyName('cont')}</b> to record.</> : q.kind === 'text' ? <>Type their answer and press <b style={{ fontWeight: 500 }}>Enter</b>.</> : q.kind === 'note' ? <>Read the note, then press <b style={{ fontWeight: 500 }}>{keyName('ans1')}</b>.</> : <>Tap an answer or press its key. <b style={{ fontWeight: 500 }}>{keyName('ans1')}</b> picks the {P.why === 'suggested' ? 'suggested answer' : 'answer that moves on'}.</>}</i></div> : null}
+          {q.kind === 'multi' ? <MultiPick q={q} /> : q.kind === 'text' ? <TextAns q={q} focus /> : (
+          <div className={'ansrow stack' + (q.a.length > 5 ? ' two' : '')}>
+            {q.a.map((b, j) => {
+              const isS = P.why === 'suggested' && P.i === j;
+              const picked = o && S.ans[q.id] === b[0];
+              return (
+                <button key={j} {...A('ans:' + j)} className={'ans ' + (picked ? ocls(b[1]) : '')} aria-pressed={!!picked} data-o={b[1]}
+                  aria-keyshortcuts={ansSlot(q, j) < 4 ? keyName('ans' + (ansSlot(q, j) + 1)) : undefined}
+                  style={isS ? { outline: '2px solid var(--border-' + (b[1] === 'x' ? 'danger' : b[1] === 'd' ? 'warning' : 'success') + ')', outlineOffset: 1 } : null}>
+                  {S.tips ? <AnsKey q={q} j={j} /> : null}
+                  <span className="ans-t">{picked ? <><Ic n="ti-check pop" /> </> : null}{b[0]}</span>
+                  {isS ? <span className="ans-s mut">suggested</span> : null}
+                </button>
+              );
+            })}
+          </div>
+          )}
+          <Err msg={S.err.t} />
+          <FuHint q={q} />
           <div className="qnav">
-            <button className="navbtn" {...A('prev')} style={i ? null : { visibility: 'hidden' }}><Ic n="ti-chevron-left" /> Previous question <span className="k">{keyName('prev')}</span></button>
+            <button className="navbtn" {...A('prev')} style={i ? null : { visibility: 'hidden' }}><Ic n="ti-chevron-left" /> Back <span className="k">{keyName('prev')}</span></button>
             {o ? null : <button className="navbtn quiet" {...A('park')}><Ic n="ti-bookmark" /> Park for later <span className="k">{keyName('park')}</span></button>}
             <button className="navbtn" {...A('next')} style={i < L.length - 1 ? null : { visibility: 'hidden' }}>Skip to next <span className="k">{keyName('next')}</span> <Ic n="ti-chevron-right" /></button>
           </div>
+          {info ? null : <QNote q={q} label="Notes for this question" />}
         </div>
+        {info ? (
+          <aside className="qb-side" aria-label="For you only">
+            <div className="qinfo-h">For you only · from the eSource</div>
+            {q.r ? <div className="qb-r"><Emph t={q.r} /></div> : null}
+            {q.before ? <HtmlBlocks blocks={q.before} /> : null}
+            {q.after ? <HtmlBlocks blocks={q.after} style={{ marginTop: q.before ? 6 : 0 }} /> : null}
+            <QuestionTravel q={q} s={s} />
+            <QNote q={q} label="Your note for this question" />
+          </aside>
+        ) : null}
       </div>
       {S.focusMode ? null : <UpNext L={L} i={i} />}
     </>
