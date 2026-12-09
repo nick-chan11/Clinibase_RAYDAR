@@ -2,18 +2,24 @@
 
 A component-based port of `RAYDAR_2.2.html`, built to use the full charles-ux-animation skill.
 
-## New in 2.16: the question panel (layout B) and Lexend
+## New in 2.16: the question panel (B1 and L3) and Lexend
 
 Chosen from the mockups in `mockups/2026-12 RAYDAR question panel/` (https://claude.ai/artifact/U9AERFr5EpMUbcRUFMQV8m,
-"Question panel" page): B, with Lexend for the question. Built as the all-in-one file only.
+"Question panel" page): B, then B1 (answers side by side) and L3 (long notes), with Lexend for the question. Built as
+the all-in-one file only.
 
-- **Question on the left, "For you only" on the right.** The left column is what you say and what they answer: the
-  question, then the answers stacked as full-width rows with their key first and a coloured left edge for where each
-  leads (green continue, amber Dr check, red exclude), then Back, Park for later and Skip to next. The eSource's recruiter
-  notes, its notes before and after the question, travel and your own note for the question sit in an amber column on
-  the right. A question with no recruiter note uses the full width, and your note goes under the buttons. Six or more
-  answers go in two columns. On a narrow window the amber column moves under the question. (`OneMode`, `QNote`,
-  `src/views/PreScreen.jsx`; `.qb` styles at the end of `src/styles.css`.)
+- **Question on the left, "For you only" on the right (B1).** The left column is the question, then the answers side by
+  side (two answers make two buttons, three make three, four or more wrap into rows of two), each with its key first
+  and a coloured bottom edge for where it leads (green continue, amber Dr check, red exclude). Then Back, Park for
+  later and Skip to next on one line, and your note for the question under them, in the same place on every
+  question. The eSource's recruiter notes, its notes before and after the question and travel sit in an amber column
+  on the right. A question with no recruiter note uses the full width. On a narrow window the amber column moves under
+  the question. (`OneMode`, `QNote`, `src/views/PreScreen.jsx`; `.qb` styles at the end of `src/styles.css`.)
+- **Long eSource notes go under the answers (L3).** When the eSource's notes would make the amber column taller than the
+  question side (SELENE 1 and 2's list of about 40 exclusionary conditions, KT502, PRA-216-201), they move into a
+  full-width amber band under the answers, in three columns. The recruiter note stays beside the question with "The
+  rest of the eSource's notes for this question are under the answers". RAYDAR measures this itself, once per question
+  and text size, before the page is drawn; nothing is hidden and the study admin doesn't change.
 - **The question sits higher.** "Say" (or "Note from the eSource", "Recruiter check, don't read out") and "Question 3 of
   53" share one line above the question; the section name isn't repeated there (it's the heading above). The question
   has no box round it any more. "Previous question" is now "Back", so the three buttons fit on one line.
@@ -22,7 +28,8 @@ Chosen from the mockups in `mockups/2026-12 RAYDAR question panel/` (https://cla
   Google Fonts. The study admin's question box uses it too. The Body text and Headings sliders work as before.
 - **Study admin:** no change. Wording, answers and notes still come from the eSource exactly as written.
 - `npm run test:headings` also checks the new panel: Say and the question number on one line, Lexend loaded, the amber
-  column with the note box on the right, answers stacked with their key first, and full width when there's no note.
+  column on the right, answers side by side with their key first, your note under the buttons, full width without a
+  note, and SELENE 1's long list in three columns under the answers.
 
 ## New in 2.15: headings, text size and Tools
 

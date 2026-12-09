@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   S, upd, quiet, curQ, srcQ, selC, selTypes, avl, cStat, cKey, rk, fmt, fmtR, age, bmi, sugQ, ocls, oc,
@@ -348,8 +348,21 @@ function OneMode({ L, i, q }) {
   useSyncExternalStore(subscribe, getVersion); // keeps the leaving copy current while it slides out
   const s = S.study, o = S.out[q.id], w = S.why[q.id] || [], P = primaryIdx(q);
   const critOpen = !!(S.critOpen || w.length);
-  // 2.6 (layout 1B): the question and answers on the left, the recruiter-only information beside them
-  const info = !!(q.r || (q.before || []).some(noteShows) || (q.after || []).some(noteShows));
+  // 2.16 (B1): the question and answers on the left, the recruiter-only information beside them
+  const notes = (q.before || []).some(noteShows) || (q.after || []).some(noteShows);
+  // 2.16 (L3): when the eSource's notes would make the amber column taller than the question side, they move under
+  // the answers into a full-width band with columns. Measured once per question and text size, before it's drawn.
+  const mainRef = useRef(null), sideRef = useRef(null);
+  const fit = q.id + '|' + S.fs + '|' + S.fh;
+  const [long, setLong] = useState({});
+  const isLong = notes && long[fit] === true;
+  useLayoutEffect(() => {
+    if (!notes || long[fit] != null || !mainRef.current || !sideRef.current) return;
+    if (innerWidth <= 1000) return; // one column: the notes already sit under the question
+    const tall = sideRef.current.offsetHeight > mainRef.current.offsetHeight + 24; // read now, not later in an updater
+    setLong((m) => (m[fit] != null ? m : { ...m, [fit]: tall }));
+  });
+  const info = !!(q.r || (notes && !isLong));
   return (
     <>
       {/* 2.16: what to do with it (Say, a note, a recruiter check) and the question number on one line above the question */}
@@ -368,11 +381,11 @@ function OneMode({ L, i, q }) {
           </span>
         ) : S.park[q.id] ? <span className="pill bdg warn"><Ic n="ti-bookmark" /> Parked</span> : null}
       </div>
-      {/* 2.16 (layout B): what you say and what they answer on the left; what only the recruiter sees
-          (the eSource's recruiter notes, travel, your own note) in the amber column on the right. Without a
-          recruiter note the left column takes the full width and your note goes under the buttons. */}
+      {/* 2.16 (B1): what you say and what they answer on the left, answers side by side, your note under the
+          buttons; what only the recruiter sees (the eSource's recruiter notes, travel) in the amber column on the
+          right. Without a recruiter note the left column takes the full width. Long notes: the band below (L3). */}
       <div className={'qb' + (info ? ' has-info' : '')}>
-        <div className="qb-main">
+        <div className="qb-main" ref={mainRef}>
           {q.kind === 'note' ? <HtmlBlocks blocks={q.html} /> : <SayBlock z={q} big />}
           <Extra q={q} s={s} />
           {q.carry ? <MedLog c={q.carry} /> : null}
@@ -392,7 +405,7 @@ function OneMode({ L, i, q }) {
           ) : null}
           {S.tips ? <div style={{ fontSize: fz(12) }} className="mut"><i>{q.kind === 'multi' ? <>Tick what applies (keys {keyName('ans1')} to {keyName('ans4')}), then press <b style={{ fontWeight: 500 }}>{keyName('cont')}</b> to record.</> : q.kind === 'text' ? <>Type their answer and press <b style={{ fontWeight: 500 }}>Enter</b>.</> : q.kind === 'note' ? <>Read the note, then press <b style={{ fontWeight: 500 }}>{keyName('ans1')}</b>.</> : <>Tap an answer or press its key. <b style={{ fontWeight: 500 }}>{keyName('ans1')}</b> picks the {P.why === 'suggested' ? 'suggested answer' : 'answer that moves on'}.</>}</i></div> : null}
           {q.kind === 'multi' ? <MultiPick q={q} /> : q.kind === 'text' ? <TextAns q={q} focus /> : (
-          <div className={'ansrow stack' + (q.a.length > 5 ? ' two' : '')}>
+          <div className="ansrow side" style={{ gridTemplateColumns: 'repeat(' + (q.a.length <= 3 ? q.a.length : 2) + ', minmax(0, 1fr))' }}>
             {q.a.map((b, j) => {
               const isS = P.why === 'suggested' && P.i === j;
               const picked = o && S.ans[q.id] === b[0];
@@ -401,8 +414,7 @@ function OneMode({ L, i, q }) {
                   aria-keyshortcuts={ansSlot(q, j) < 4 ? keyName('ans' + (ansSlot(q, j) + 1)) : undefined}
                   style={isS ? { outline: '2px solid var(--border-' + (b[1] === 'x' ? 'danger' : b[1] === 'd' ? 'warning' : 'success') + ')', outlineOffset: 1 } : null}>
                   {S.tips ? <AnsKey q={q} j={j} /> : null}
-                  <span className="ans-t">{picked ? <><Ic n="ti-check pop" /> </> : null}{b[0]}</span>
-                  {isS ? <span className="ans-s mut">suggested</span> : null}
+                  <span className="ans-t">{picked ? <><Ic n="ti-check pop" /> </> : null}{b[0]}{isS ? <span className="ans-s mut">suggested</span> : null}</span>
                 </button>
               );
             })}
@@ -415,19 +427,30 @@ function OneMode({ L, i, q }) {
             {o ? null : <button className="navbtn quiet" {...A('park')}><Ic n="ti-bookmark" /> Park for later <span className="k">{keyName('park')}</span></button>}
             <button className="navbtn" {...A('next')} style={i < L.length - 1 ? null : { visibility: 'hidden' }}>Skip to next <span className="k">{keyName('next')}</span> <Ic n="ti-chevron-right" /></button>
           </div>
-          {info ? null : <QNote q={q} label="Notes for this question" />}
+          <QNote q={q} label="Your note for this question" />
         </div>
         {info ? (
-          <aside className="qb-side" aria-label="For you only">
+          <aside className="qb-side" aria-label="For you only" ref={sideRef}>
             <div className="qinfo-h">For you only · from the eSource</div>
             {q.r ? <div className="qb-r"><Emph t={q.r} /></div> : null}
-            {q.before ? <HtmlBlocks blocks={q.before} /> : null}
-            {q.after ? <HtmlBlocks blocks={q.after} style={{ marginTop: q.before ? 6 : 0 }} /> : null}
+            {isLong ? <div className="qb-ptr">The rest of the eSource's notes for this question are under the answers <Ic n="ti-arrow-down" /></div> : <>
+              {q.before ? <HtmlBlocks blocks={q.before} /> : null}
+              {q.after ? <HtmlBlocks blocks={q.after} style={{ marginTop: q.before ? 6 : 0 }} /> : null}
+            </>}
             <QuestionTravel q={q} s={s} />
-            <QNote q={q} label="Your note for this question" />
           </aside>
         ) : null}
       </div>
+      {isLong ? (
+        <section className="qb-band" aria-label="For you only, from the eSource">
+          <div className="qinfo-h">For you only · from the eSource</div>
+          {q.r ? null : <QuestionTravel q={q} s={s} />}
+          <div className="qb-cols">
+            {q.before ? <HtmlBlocks blocks={q.before} /> : null}
+            {q.after ? <HtmlBlocks blocks={q.after} /> : null}
+          </div>
+        </section>
+      ) : null}
       {S.focusMode ? null : <UpNext L={L} i={i} />}
     </>
   );
