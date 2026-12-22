@@ -1,4 +1,4 @@
-/* The Clinibase logo (from Clinibase Branding/Logos Red Bilby/Edited Clinibase logo/CLINIBASE LOGO BW.svg), coloured
+/* The Clinibase logo (src/assets/clinibase-logo-bw.svg), coloured
    to the brand guidelines: the CB circle always in Clinibase Blue with a white motif; the letters in the text
    colour (navy on light, light on dark, which the guidelines allow when the circle stays blue). Never alter its shape. */
 const T = 'matrix(0.13333333,0,0,-0.13333333,0,301.46667)';

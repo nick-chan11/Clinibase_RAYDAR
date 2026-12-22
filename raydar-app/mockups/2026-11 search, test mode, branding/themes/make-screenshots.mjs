@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { playwright, startRaydar } from '/home/user/Clinibase_RAYDAR/raydar-app/scripts/tests/lib.mjs';
 const SP = '<scratchpad>';
-const svg = fs.readFileSync('/home/user/Clinibase_RAYDAR/Clinibase Branding/Logos Red Bilby/Edited Clinibase logo/CLINIBASE LOGO BW.svg', 'utf8');
+const svg = fs.readFileSync(new URL('../../../src/assets/clinibase-logo-bw.svg', import.meta.url), 'utf8');
 // the official colours: CB circle in Clinibase Blue with a white motif; letters in the text colour
 const logo = (ink) => svg.replace(/<\?xml[^>]*>|<!--[^>]*-->/g, '')
   .replace('style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:none"', 'style="fill:#00aff5;fill-rule:evenodd;stroke:none"')

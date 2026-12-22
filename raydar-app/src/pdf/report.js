@@ -26,8 +26,8 @@ const CSV_MAX_BYTES = 4e6, CSV_MAX_ROWS = 50000, CSV_MAX_CELL = 400000;
 
 export { protoCode } from '../esource/codes.js';
 import { protoCode, qhash } from '../esource/codes.js';
-// 2.10: the Clinibase logo on page 1 (from Clinibase Branding), built into the file
-import LOGO from '../../../Clinibase Branding/Logos Red Bilby/CLINIBASE LOGO/Logos/CLINIBASE-LOGO-BLACK-BLUE300x58.png?inline';
+// 2.10: the Clinibase logo on page 1 (src/assets), built into the file
+import LOGO from '../assets/clinibase-logo-black-blue-300x58.png?inline';
 
 export function fnPart(s, max) {
   let t = String(s || '').replace(/&[a-z]+;/gi, ' ').replace(/[^a-z0-9]+/gi, '_').replace(/^_+|_+$/g, '');
